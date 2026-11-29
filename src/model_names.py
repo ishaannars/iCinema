@@ -22,7 +22,8 @@ PICKING = (
     "Personal logistic regression",
 )
 ODDS = "Isotonic calibration"
-MODELS_TOTAL = len(PICKING) + 1      # 11
+SERVICES = "Service fit (expected loves per service)"
+MODELS_TOTAL = len(PICKING) + 2      # 12: 10 pick, 1 sets the odds, 1 fits your services
 
 
 def odds_model_on():

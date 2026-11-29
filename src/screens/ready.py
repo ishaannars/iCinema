@@ -68,7 +68,7 @@ def _off_note(models):
 
 
 def _models_running(models):
-    """How many of the 11 models are on: the fan row holds three when the ranker runs."""
+    """How many of the models are on: the fan row holds three when the ranker runs."""
     return sum(3 if tech == "item-kNN · RP3beta · EASE" else 1 for _nm, tech, _job in models)
 
 

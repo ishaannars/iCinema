@@ -110,7 +110,7 @@ def test_new_styles_only_touch_what_they_name():
     css = (ROOT / "src" / "ui" / "styles.css").read_text()
     block = re.sub(r"/\*.*?\*/", "", css[css.index("/* ==== Batch 60"):], flags=re.S)
     own = (r'\.st-key-|\[class\*="st-key-|\.(q-|step2|ready|search-|selection|sel-|pcard|genre|hero|home|live-hit|'
-           r'why-|mix-|svc-|services-|data-|poster|watch-|ratings|profile-|shero-|pc-|plike-|showroom-|hit-|pf-|imp-|rs-)')
+           r'why-|mix-|svc-|services-|data-|poster|watch-|ratings|profile-|shero-|pc-|plike-|showroom-|hit-|pf-|imp-|rs-|sf-)')
     allowed = {"body:has(.q-block) .block-container"}
     for group in re.findall(r"([^{}]+)\{", block):
         for sel in (x.strip() for x in group.split(",")):
@@ -237,9 +237,9 @@ def test_step1_is_one_tap_to_like():
     assert "like_search_result" in shelf
 
 
-def test_every_page_counts_the_same_eleven_models():
+def test_every_page_counts_the_same_models():
     from src.model_names import MODELS_TOTAL, PICKING
-    assert MODELS_TOTAL == 11 and len(PICKING) == 10
+    assert MODELS_TOTAL == 12 and len(PICKING) == 10
     for path in ("app.py", "src/screens/home.py", "src/screens/ready.py"):
         src = (ROOT / path).read_text()
         assert "10 + 1" not in src and "models picking" not in src
@@ -263,7 +263,7 @@ def test_show_cards_print_a_percent_only_when_calibrated():
 
 def test_profile_shows_one_section_at_a_time():
     src = _app_src()
-    assert '["Your Likes", "How It Works", "Privacy"]' in src and "Reset your profile?" in src
+    assert '["Your Likes", "Your Services", "How It Works", "Privacy"]' in src and "Reset your profile?" in src
     assert '"Edit My Likes"' not in src
 
 
@@ -291,8 +291,8 @@ def test_avoiding_violence_is_never_quietly_undone():
 
 def test_home_says_what_it_does_first():
     src = (ROOT / "src" / "screens" / "home.py").read_text()
-    assert "Every service." in src and "home-pillars" in src and "Free · No account" in src
-    assert "Ranked for You" in src and "All Your Services" in src and "Sharper Every Time" in src
+    assert "Your next favorite movie" in src and "Free · No account" in src
+    assert "ranks movies across every streaming app" in src          # the promise in one sentence (no pillar pills)
     assert "taste" not in src.lower().replace("taste_", "")          # the word stays out of iCinema copy
     assert '"Max": "HBO Max"' in src and '"Apple TV+": "Apple TV"' in src
 
@@ -342,9 +342,9 @@ def test_value_proposition_is_on_every_surface():
     """Every service. Ranked for you.: front page pillars, README opening and founder table, and the Showroom
     showing it learns (one line per founder question: painful, shared, recurring)."""
     home = (ROOT / "src" / "screens" / "home.py").read_text()
-    assert "Every service." in home and all(p in home for p in ("Ranked for You", "All Your Services", "Sharper Every Time"))
+    assert "Your next favorite movie" in home and "on any service" in home
     readme = (ROOT / "README.md").read_text()
-    assert "**Every service. Ranked for you.**" in readme and "**Recurring?**" in readme and "Sharper every time" in readme
+    assert "**Your next favorite movie, on any service.**" in readme and "**Recurring?**" in readme
     assert "pf-readout" in _app_src()      # what it has learned from you: "Based on …" in Your Likes
 
 
@@ -372,7 +372,7 @@ def test_batch96_screens_follow_the_feedback():
     """Profile has three sections (no Activity); How It Works opens on the active models; the popup hint is
     "Tap a bar for its method"; the learning line is gone; the "+ Add" tile is gone; the edit button covers likes."""
     src = _app_src()
-    assert '["Your Likes", "How It Works", "Privacy"]' in src and "Tap a bar for its method" in src
+    assert '["Your Likes", "Your Services", "How It Works", "Privacy"]' in src and "Tap a bar for its method" in src
     assert "Learning from" not in src and "add_like_tile" not in src and "Edit Your Answers & Likes" in src
     assert '"models": models_html + methodology_html' in src
 
@@ -385,4 +385,32 @@ def test_batch97_feedback():
     src = _app_src()
     assert "card_undo_wrap_" in src and "def render_profile_tab():" in src and "render_profile_tab()" in src
     assert "ready-pill" in (ROOT / "src" / "screens" / "ready.py").read_text()
-    assert "home-pill" in (ROOT / "src" / "screens" / "home.py").read_text()
+    assert "home-pill" not in (ROOT / "src" / "screens" / "home.py").read_text()   # pillar pills removed (Batch 98)
+
+
+def test_seen_and_saved_keep_the_showroom_title_art():
+    """Seen showed plain backdrops with typed titles instead of the movie's own title art from the Showroom."""
+    body = _fn_src("app.py", "_art_for")
+    assert body.index('art.get(f"tmdb:') < body.index('m.get("backdrop_url")')
+    tiles = _fn_src("app.py", "_render_search_tiles")
+    assert tiles.index('art.get(f"tmdb:') < tiles.index('m.get("backdrop_url")')   # search tiles match too
+
+
+def test_service_fit_shows_numbers_only_when_tested():
+    """Your Services: expected loves per service appear only if the service-fit model passed its test;
+    otherwise plain pick counts. It is worded as loving, never watching."""
+    src = _fn_src("app.py", "_render_service_fit")
+    assert "tested = _sf.passed()" in src and "you’d likely love" in src and "predicts loving, not watching" in src
+    from src.service_fit import fit
+    rows = fit([("A", .6), ("B", .5)], {"A": {"p": ["n"]}, "B": {"p": ["n", "h"]}}, ["n", "h"],
+               lambda a, name: name in ((a or {}).get("p") or []))
+    assert rows[0] == ("n", 1.1, 2) and rows[1] == ("h", 0.5, 1)
+
+
+def test_popup_bars_add_up_and_services_ignore_searches():
+    """Each bar names how many models it holds (the fan bar holds 4 with the ranker), so the bars add up to
+    "N of 12 models"; Your Services scores your usual picks, never a search or mood."""
+    src = _app_src()
+    assert "why-model-count" in src and "for n, t, sh in mix[:5]" in src
+    assert "st.session_state.sf_base=dict(payloads)" in src and 'st.session_state.get("sf_base")' in src
+    assert "Movies only · US" in src

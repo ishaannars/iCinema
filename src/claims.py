@@ -1,6 +1,6 @@
 """Every model claim on the front page, checked against the result file that proves it.
 
-The front page says how many of the 11 models passed their test against a simpler option. That number is
+The front page says how many of the models passed their test against a simpler option. That number is
 counted here from the files in data/, never typed by hand, so the page can't claim more than was shown.
 """
 import json
@@ -22,6 +22,7 @@ EVIDENCE = (
     ("TV model", "tv_blend_confirm.json", "beat the most popular shows on held-out people"),
     ("Personal model", "seen_thumbs_confirm.json", "learned saves and skips better than chance"),
     ("Isotonic calibration", "love_chance.json", "odds within 3 points and better than guessing the average"),
+    ("Service fit", "service_fit_confirm.json", "pointed to the service holding the most future loves, vs catalog size"),
 )
 
 

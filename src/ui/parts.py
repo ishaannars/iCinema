@@ -112,6 +112,7 @@ def _sat_out(used, payload):
         ("mood", "Mood search", "No mood searched."),
         ("tv", "TV model", "This is a movie."),
         ("personal", "Your personal model", "Turns on after 50 saves and skips."),
+        ("servicefit", "Service fit", "Sizes your services in Profile; it doesn't pick movies."),
     ]
     try:
         if learning_model_for(st.session_state.get("analytics_events") or []).ready:

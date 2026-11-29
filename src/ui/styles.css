@@ -5952,3 +5952,84 @@ div[data-testid="stPopoverBody"] .rs-line{font-family:var(--ui-font);font-size:.
 .st-key-pf_seg{margin:16px 0 24px !important;}
 .profile-wrap.pf .pf-readout{margin:0 0 24px !important;}
 .profile-wrap.pf .pf-title{margin:0 0 12px !important;}
+
+/* ==== Batch 98: the 43 spacing and formatting fixes, each aimed at the exact element ==== */
+/* Home (1–11) */
+.home-problem{margin:24px 0 16px !important;}
+.hero-subtitle{margin:12px 0 24px !important;}
+.home-free{margin:12px 0 0 !important;}
+.home-proof{margin:32px 0 0 !important;}
+.home-svcs{margin:16px 0 0 !important;align-items:center !important;}
+.home-svcs-k{line-height:36px !important;}
+.home-strip-k{margin:48px 0 8px !important;}
+/* Step 1 (12–17) */
+body:has(.st-key-step1_shelf) .page-top-subtitle{margin:8px 0 24px !important;}
+[class*="st-key-shelf_card_"]{margin-bottom:24px !important;}
+[class*="st-key-shelf_card_"] .poster-caption{margin:8px 0 0 !important;}
+[class*="st-key-shelf_actions_"]{margin-top:-8px !important;}
+.st-key-step1_search{margin-top:32px !important;}
+.st-key-import_card{margin:16px 0 0 !important;}
+.st-key-import_card [data-testid="stColumn"]{align-items:center !important;}
+.st-key-nav_row_rate{margin-top:32px !important;}
+.st-key-nav_row_rate [data-testid="stColumn"]{display:flex !important;align-items:center !important;}
+/* Step 2 (18–25) */
+.step2-header{margin-bottom:32px !important;}
+.st-key-review_scale div.stButton > button[kind="primary"],.st-key-adventure_scale div.stButton > button[kind="primary"]{
+    background:rgba(243,240,234,.12) !important;border-color:rgba(243,240,234,.22) !important;}
+.st-key-review_scale div.stButton > button[kind="primary"] p,.st-key-adventure_scale div.stButton > button[kind="primary"] p{color:var(--kinari) !important;}
+.st-key-genre_chips div.stButton > button[kind="primary"]{background:rgba(139,125,58,.18) !important;border-color:rgba(139,125,58,.85) !important;}
+.st-key-onb_services{margin-top:32px !important;}
+.st-key-onb_services .st-key-svc_grid{display:flex !important;flex-wrap:wrap !important;gap:8px !important;grid-template-columns:none !important;}
+.st-key-onb_services .st-key-svc_grid > div{width:auto !important;flex:0 0 auto !important;}
+.st-key-onb_services .st-key-svc_grid [class*="st-key-svc_tile_"]{width:auto !important;min-width:max-content !important;padding:0 18px !important;}
+.st-key-onb_services .st-key-svc_grid .svc-name{white-space:nowrap !important;}
+@media (max-width:900px){.st-key-onb_services .st-key-svc_grid{grid-template-columns:none !important;}}
+[class*="st-key-pcard_"]{padding:16px 20px !important;}
+/* Ready (26–30) */
+.ready-pills{flex-wrap:wrap !important;justify-content:flex-end !important;min-width:0 !important;max-width:100% !important;}
+.ready-pill{white-space:normal !important;height:auto !important;min-height:30px;padding:4px 12px !important;text-align:center;}
+.ready-spec-row{padding:12px 0 !important;gap:16px !important;}
+.ready-spec-row > span:first-child{flex:0 0 6rem !important;}
+.ready-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.3fr) !important;align-items:start !important;}
+/* Showroom (31–38) */
+.st-key-mood_box{margin:16px 0 0 !important;}
+.st-key-mood_under{margin:8px 0 0 !important;}
+.showroom-row-header.tonight-row-header{margin-top:24px !important;}
+.st-key-services_picker{margin-left:auto !important;}
+[class*="st-key-tonight_hero_"]{padding:16px !important;}
+[class*="st-key-tonight_actions_"]{margin:8px 0 0 !important;}
+[class*="st-key-showroom_controls_"]{margin-bottom:-8px !important;}
+[class*="st-key-movie_actions_"]{margin-top:-4px !important;}
+/* Seen (39) and Your Likes (40) */
+.st-key-seen_tab_header,.st-key-saved_tab_header{margin-bottom:16px !important;}
+.profile-wrap.pf.pf-one{margin-top:-8px !important;}
+.pf-taste .profile-label{flex:0 0 9rem !important;width:9rem !important;}
+/* How It Works (41) */
+.profile-wrap.pf .pf-model{display:grid !important;grid-template-columns:16px minmax(0,1.3fr) 3rem minmax(0,2fr) !important;
+    align-items:start !important;gap:0 12px !important;padding:12px 0 !important;}
+.profile-wrap.pf .pf-model-share{text-align:right !important;}
+.profile-wrap.pf .pf-foot{margin:12px 0 32px !important;}
+/* Privacy (42–43) */
+.st-key-privacy_card{margin-left:0 !important;}
+.st-key-privacy_row_share,.st-key-privacy_row_move,.st-key-privacy_row_reset{height:56px !important;min-height:56px !important;}
+.st-key-privacy_card [data-testid="stColumn"]{display:flex !important;align-items:center !important;}
+
+/* Your Services: one row per service, the name on the left, the key number in a moss pill on the right. */
+.profile-wrap.pf.sf .pf-section{margin-top:0 !important;}
+.profile-wrap.pf.sf .pf-title{margin:0 0 4px !important;}
+.profile-wrap.pf.sf .pf-sub{margin:0 0 16px !important;}
+.sf-list{border-top:1px solid var(--border);}
+.sf-row{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--border);font-family:var(--ui-font);}
+.sf-name{flex:1 1 auto;font-size:.92rem;font-weight:650;color:var(--kinari);}
+.sf-seen{font-size:.78rem;color:var(--muted2);}
+.sf-pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid rgba(139,125,58,.55);border-radius:999px;
+    font-size:.8rem;font-weight:650;color:var(--kinari);white-space:nowrap;}
+.sf-k{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);margin:24px 0 0;}
+[class*="st-key-sf_other_"]{border-bottom:1px solid var(--border) !important;}
+[class*="st-key-sf_other_"] .sf-row{border-bottom:0 !important;}
+[class*="st-key-sf_other_"] [data-testid="stHorizontalBlock"]{align-items:center !important;}
+[class*="st-key-sf_add_"] button{height:36px !important;min-height:36px !important;border-radius:999px !important;}
+.sf-foot,.sf-empty{font-family:var(--ui-font);font-size:.76rem;color:var(--muted2);line-height:1.45;margin:16px 0 0;}
+.st-key-pf_seg [data-testid="stHorizontalBlock"] button p{white-space:nowrap !important;}
+/* Popup bars say how many models each holds, quietly, beside the name. */
+div[data-testid="stPopoverBody"] .why-model-count{margin-left:8px;font-size:.68rem;font-weight:500;color:var(--muted2);}

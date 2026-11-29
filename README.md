@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/ishaannars/iCinema/actions/workflows/tests.yml/badge.svg)](https://github.com/ishaannars/iCinema/actions/workflows/tests.yml)
 
-**Every service. Ranked for you.** iCinema brings together what's on the services you pay for, ranks it around what you like, and gets sharper with every save and skip. Ten tested recommendation models, plus a calibrated model for the odds. First pick loved 48% more often than the most popular movie, and 39% more loved movies in each row, on 3,000 movie fans the models never saw. No account needed.
+**Your next favorite movie, on any service.** iCinema ranks movies across every streaming app by how likely you are to love them, and gets sharper with every save and skip. Ten tested recommendation models, a calibrated model for the odds, and a service-fit model that shows which of your services carry the movies you'd love most. First pick loved 48% more often than the most popular movie, and 39% more loved movies in each row, on 3,000 movie fans the models never saw. No account needed.
 
 I built iCinema because I had this recurring problem of spending too much time deciding what to watch. Every model in it was tested on viewers it had never seen before it shipped, and the ones that didn't beat a simple baseline are reported below too.
 

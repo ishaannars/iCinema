@@ -33,7 +33,7 @@ def main():
     # The front page says what iCinema does first, and service pills are names (never outdated logo images).
     page = " ".join(str(m.value) for m in at.markdown)
     svcs = page[page.find('class="home-svcs"'):] if 'class="home-svcs"' in page else ""
-    good = "Every service." in page and "Sharper Every Time" in page and svcs != "" and "<img" not in svcs[:1500]
+    good = "Your next favorite movie" in page and svcs != "" and "<img" not in svcs[:1500]
     print(f"{'Home: value prop + pills':<28} {'OK' if good else 'ERROR: headline or service pills wrong'}")
     ok &= good
     at.session_state["likes"] = {"Spirited Away"}
@@ -76,7 +76,7 @@ def main():
         if found:
             found[0].click().run(); ok &= check(at, f"Tab refresh ({key})")
     # Profile shows one section at a time: draw each one.
-    for sec in ("How It Works", "Privacy", "Your Likes"):
+    for sec in ("How It Works", "Your Services", "Privacy", "Your Likes"):
         at.session_state["pf_section_v"] = sec
         at.run(); ok &= check(at, f"Profile: {sec}")
         if sec == "How It Works":

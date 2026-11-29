@@ -40,7 +40,7 @@ def _services_row():
     for n in (x for x in STREAMING_SERVICES if not x.startswith("Free")):
         # Names only: logo images from data providers can lag a rebrand; a name is always current.
         pills.append(f'<span class="home-svc">{html.escape(SERVICE_NAMES.get(n, n))}</span>')
-    pills.append('<span class="home-svc">Free with ads</span>')
+    pills.append('<span class="home-svc">Free with Ads</span>')
     return f'<div class="home-svcs"><span class="home-svcs-k">Works with</span>{"".join(pills)}</div>'
 
 
@@ -66,23 +66,22 @@ def render_home(ctx):
     both = isinstance(cfh, (int, float)) and isinstance(poph, (int, float))
     sharper = _learning_curve_passed()
 
-    # Minimal, wabi-sabi: the problem in one quiet line, the promise, one short sentence, the button, three pillars
-    # (one per founder question) as plain lines, and one proof line. Every number is read from the result files.
+    # Minimal, wabi-sabi: the problem in one quiet line, the promise, one sentence, the button, one proof line.
+    # Every number is read from the result files.
     st.markdown('<div class="home-problem">US viewers spend 12 minutes deciding what to watch.</div>'
-                '<div class="hero-title">Every service.<br>Ranked for you.</div>'
-                '<div class="hero-subtitle">Your streaming services in one place, ranked around what you like.</div>',
+                '<div class="hero-title">Your next favorite movie,<br>on any service.</div>'
+                '<div class="hero-subtitle">iCinema ranks movies across every streaming app by how likely you are to love them.</div>',
                 unsafe_allow_html=True)
     st.button("Start Personalizing →", type="primary", key="start_personalizing", on_click=ctx["go"], args=("shelf",))
     st.markdown('<div class="home-free">Free · No account · Nothing personal stored</div>', unsafe_allow_html=True)
 
-    # The three pillars as three quiet pills (one per founder question), then one proof line with its baseline.
-    pills = ["Ranked for You", "All Your Services", "Sharper Every Time"]
-    proof = (f"Tested on {tested:,} movie fans: first picks loved {lift:.0f}% more often than the most popular movie."
-             if isinstance(lift, (int, float)) and isinstance(tested, int) else "")
-    st.markdown('<div class="home-pillars">' + "".join(f'<span class="home-pill">{html.escape(t)}</span>' for t in pills)
-                + '</div>'
-                + (f'<div class="home-proof"><span class="pf-dot on home-dot"></span>{html.escape(proof)}</div>' if proof else ""),
-                unsafe_allow_html=True)
+    # One proof line with its baseline (the headline and subtitle carry the promise; no pillar pills).
+    who = f"{int(tested):,} movie fans" if isinstance(tested, (int, float)) else "movie fans the models never saw"
+    proof = (f"Tested on {who}: first picks loved {lift:.0f}% more often than the most popular movie."
+             if isinstance(lift, (int, float)) else "")
+    if proof:
+        st.markdown(f'<div class="home-proof"><span class="pf-dot on home-dot"></span>{html.escape(proof)}</div>',
+                    unsafe_allow_html=True)
     _ = (sharper, rows_lift, cfh, poph, ece, both)   # read for the README; the minimal page shows one proof line
     st.markdown(_services_row(), unsafe_allow_html=True)
 
