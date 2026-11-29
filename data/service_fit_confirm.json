@@ -1,0 +1,23 @@
+{
+ "viewers": 3000,
+ "pool": 3000,
+ "top_n": 40,
+ "catalog_leader": "Prime Video",
+ "popularity_leader": "Paramount+",
+ "hit_service_fit": 0.3577,
+ "hit_catalog": 0.2833,
+ "hit_popularity": 0.359,
+ "hit_random": 0.1524,
+ "hit_service_fit_top20": 0.327,
+ "hit_service_fit_top80": 0.381,
+ "validity_baseline_vs_random_ci_low": 0.1157,
+ "valid": true,
+ "diff_vs_catalog": 0.0743,
+ "ci95": [
+  0.0477,
+  0.0987
+ ],
+ "relative_gain": 0.2624,
+ "min_relative_gain": 0.02,
+ "ships": true
+}
