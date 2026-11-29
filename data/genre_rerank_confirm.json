@@ -1,0 +1,17 @@
+{
+ "viewers": 3000,
+ "lambda": 0.05,
+ "validity_signal_ci_low": 0.1624,
+ "valid": true,
+ "ndcg_fans": 0.0804,
+ "ndcg_rerank": 0.0815,
+ "ndcg_diff_ci95": [
+  0.0001,
+  0.0019
+ ],
+ "noninferiority_bound": -0.0016,
+ "genre_share_fans": 0.6432,
+ "genre_share_rerank": 0.7086,
+ "genre_gain": 0.0654,
+ "ships": false
+}
