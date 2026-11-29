@@ -88,7 +88,7 @@ def render_ready_summary(ctx):
     count_note = f"{n} movie{'s' if n != 1 else ''} you like"
     # Your answers: every genre you chose (in the order picked), then the other three answers.
     genres = list(ss.get("genres") or [])
-    genre_text = _plain_list(genres, 5) or "Every genre"
+    genre_text = _plain_list(genres, 5) or "None chosen, so every genre counts"
     rp, adv = int(ss.get("review_priority") or 50), int(ss.get("adventure") or 50)
     # Same words as the Step 2 buttons, so the answer reads back exactly as it was given.
     reviews = ("Great reviews" if rp < 24 else "Lean great reviews" if rp < 41 else "Balanced" if rp <= 59
@@ -97,7 +97,13 @@ def render_ready_summary(ctx):
                  else "More new" if adv <= 76 else "Surprise me")
     more = list(ss.get("more_of") or [])
     spec = [("Genres", genre_text), ("Priority", reviews), ("Adventure", discovery), ("More of", _plain_list(more, 3) or "Nothing extra")]
-    spec_html = "".join(f'<div class="ready-spec-row"><span>{html.escape(k)}</span><span>{html.escape(v)}</span></div>' for k, v in spec)
+    # Your answers as pills: the label in plain text, each answer you gave as its own pill.
+    def _pills(v):
+        parts = ([str(v)] if str(v).startswith("None chosen") else
+                 [x.strip() for x in str(v).replace(" and ", ", ").split(",") if x.strip()])
+        return "".join(f'<span class="ready-pill">{html.escape(x)}</span>' for x in parts) or html.escape(str(v))
+    spec_html = "".join(f'<div class="ready-spec-row"><span>{html.escape(k)}</span><span class="ready-pills">{_pills(v)}</span></div>'
+                        for k, v in spec)
     # How picks are made: only the models running now, each with its technique and a five-word job.
     models = _ready_models(ctx)
     models_html = "".join(
@@ -110,7 +116,7 @@ def render_ready_summary(ctx):
         '<div class="ready-grid">'
         '<div class="ready-card"><div class="ready-kicker">Starting from</div>'
         + (f'<div class="ready-posters">{stack}</div>' if stack else "")
-        + f'<div class="ready-value">{html.escape(count_note)}</div></div>'
+        + f'<div class="ready-value"><span class="ready-pill">{html.escape(count_note)}</span></div></div>'
         '<div class="ready-card"><div class="ready-kicker">Your answers</div>'
         f'<div class="ready-spec">{spec_html}</div></div>'
         f'<div class="ready-card"><div class="ready-kicker">{_models_running(models)} of {MODELS_TOTAL} models running</div>'

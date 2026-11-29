@@ -76,14 +76,15 @@ def main():
         if found:
             found[0].click().run(); ok &= check(at, f"Tab refresh ({key})")
     # Profile shows one section at a time: draw each one.
-    for sec in ("How It Works", "Activity", "Privacy", "Your Likes"):
+    for sec in ("How It Works", "Privacy", "Your Likes"):
         at.session_state["pf_section_v"] = sec
         at.run(); ok &= check(at, f"Profile: {sec}")
         if sec == "How It Works":
             # Checked by what's on screen: the answer ("Does It Work?") comes before the model list.
             page = " ".join(str(m.value) for m in at.markdown)
-            good = "Does It Work?" in page and page.find("Does It Work?") < page.find("See all 11 models")
-            print(f"{'How It Works: answer first':<28} {'OK' if good else 'ERROR: model list shows before the answer'}")
+            good = ("Models Active for You" in page and "Does It Work?" in page
+                    and page.find("Models Active for You") < page.find("Does It Work?"))
+            print(f"{'How It Works: models first':<28} {'OK' if good else 'ERROR: active models are not shown first'}")
             ok &= good
     saves = [b for b in at.button if (b.key or "").startswith("save_")]
     if saves:

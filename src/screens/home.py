@@ -2,7 +2,7 @@
 
 Every number is read from the results files, so it always matches the README. The page leads with the
 one result an everyday visitor cares about (first picks loved more often); the rest of the testing sits
-behind "How We Tested" for anyone who wants it.
+in the README and the Profile tab for anyone who wants it.
 """
 import html
 import json
@@ -66,53 +66,25 @@ def render_home(ctx):
     both = isinstance(cfh, (int, float)) and isinstance(poph, (int, float))
     sharper = _learning_curve_passed()
 
-    # The value proposition: one headline, one sentence, then three pillars, one per founder question
-    # (painful: ranked for you; shared: all your services; recurring: sharper every time). Each pillar
-    # carries its own proof, read from the result files, and says nothing the tests didn't show.
-    st.markdown('<div class="hero-title">Every service.<br>Ranked for you.</div>'
-                '<div class="hero-subtitle">iCinema brings together what’s on the services you pay for, ranks it around '
-                'what you like, and gets sharper with every save and skip.</div>', unsafe_allow_html=True)
+    # Minimal, wabi-sabi: the problem in one quiet line, the promise, one short sentence, the button, three pillars
+    # (one per founder question) as plain lines, and one proof line. Every number is read from the result files.
+    st.markdown('<div class="home-problem">US viewers spend 12 minutes deciding what to watch.</div>'
+                '<div class="hero-title">Every service.<br>Ranked for you.</div>'
+                '<div class="hero-subtitle">Your streaming services in one place, ranked around what you like.</div>',
+                unsafe_allow_html=True)
     st.button("Start Personalizing →", type="primary", key="start_personalizing", on_click=ctx["go"], args=("shelf",))
     st.markdown('<div class="home-free">Free · No account · Nothing personal stored</div>', unsafe_allow_html=True)
 
-    rank_proof = (f"First pick loved {lift:.0f}% more often, and {rows_lift:.0f}% more loved movies in each row."
-                  if isinstance(lift, (int, float)) and isinstance(rows_lift, (int, float)) else
-                  f"First pick loved {lift:.0f}% more often than the most popular movie." if isinstance(lift, (int, float)) else "")
-    pillars = [
-        ("Ranked for You", "Your best match first, then a Showroom of strong backups, each with your odds and why.", rank_proof),
-        ("All Your Services", "See where every pick is streaming, or switch to only what\u2019s on the services you pay for.",
-         "Netflix, HBO Max, Hulu, Prime Video, Disney+, Apple TV, Peacock, Paramount+, and free apps."),
-        ("Sharper Every Time", "Saves, skips, moods, and what you’ve seen teach it what you love.",
-         "Tested: picks improved as viewers made more choices." if sharper else "Your own model joins after 50 choices."),
-    ]
-    st.markdown('<div class="home-pillars">' + "".join(
-        f'<div class="home-pillar"><div class="home-pillar-t">{html.escape(t)}</div>'
-        f'<div class="home-pillar-d">{html.escape(d)}</div>'
-        + (f'<div class="home-pillar-p"><span class="pf-dot on home-dot"></span>{html.escape(pr)}</div>' if pr else "")
-        + '</div>' for t, d, pr in pillars) + '</div>'
-        '<div class="home-why">US viewers spend 12 minutes deciding what to watch (Gracenote, 2025).</div>',
-        unsafe_allow_html=True)
-
-    parts = []
-    # Counted from the result files (src/claims.py), so this line can never claim more than the tests showed.
-    from src.claims import models_passed
-    _np = models_passed()
-    _pass = ("Each passed a test against a simpler option before it shipped." if _np == MODELS_TOTAL
-             else f"{_np} of {MODELS_TOTAL} have a passing test on file; the README lists every result.")
-    rows = [("Models", f"{MODELS_TOTAL} models: {MODELS_TOTAL - 1} pick movies, 1 turns the score into your odds. " + _pass)]
-    if isinstance(tested, int):
-        rows.append(("Who", f"{tested:,} movie fans the models never saw, each starting from just 3 likes."))
-    if both:
-        rows.append(("First pick", f"{cfh * 1000:.0f} in 1,000 test fans loved iCinema’s first pick, vs {poph * 1000:.0f} "
-                                   "in 1,000 for the most popular movie."))
-    if isinstance(ece, float):
-        rows.append(("Odds", f"Each “chance you’ll love it” is off by {max(ece * 100, 0.1):.1f} points on average "
-                             "from what test viewers did."))
-    rows.append(("Rule", "Every model is tested against a simpler option, and every result is in the README, including the content model, which stays at 20% so your answers count."))
-    parts.append('<details class="home-tested"><summary><span class="pf-dot on home-dot"></span>How We Tested</summary>'
-                 + "".join(f'<div class="home-tested-row"><span>{html.escape(k)}</span>{html.escape(v)}</div>' for k, v in rows)
-                 + '</details>')
-    st.markdown("".join(parts), unsafe_allow_html=True)
+    # The three pillars as three quiet pills (one per founder question), then one proof line with its baseline.
+    pills = ["Ranked for You", "All Your Services", "Sharper Every Time"]
+    proof = (f"Tested on {tested:,} movie fans: first picks loved {lift:.0f}% more often than the most popular movie."
+             if isinstance(lift, (int, float)) and isinstance(tested, int) else "")
+    st.markdown('<div class="home-pillars">' + "".join(f'<span class="home-pill">{html.escape(t)}</span>' for t in pills)
+                + '</div>'
+                + (f'<div class="home-proof"><span class="pf-dot on home-dot"></span>{html.escape(proof)}</div>' if proof else ""),
+                unsafe_allow_html=True)
+    _ = (sharper, rows_lift, cfh, poph, ece, both)   # read for the README; the minimal page shows one proof line
+    st.markdown(_services_row(), unsafe_allow_html=True)
 
     # What's popular right now, refreshed as new movies trend: shows the product without a word.
     hits = ctx["current_hits"](6, set())
@@ -121,4 +93,3 @@ def render_home(ctx):
         st.markdown('<div class="home-strip-k">Popular right now</div><div class="home-strip">' + "".join(
             f'<img src="{html.escape(str(m["poster_url"]), quote=True)}" alt="{html.escape(str(m.get("title", "")))}">'
             for m in imgs) + '</div>', unsafe_allow_html=True)
-    st.markdown(_services_row(), unsafe_allow_html=True)

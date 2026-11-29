@@ -59,7 +59,7 @@ def test_love_chance_reads_the_rank_it_was_tested_on():
 
 def test_home_shows_the_baseline_next_to_the_lift():
     src = (ROOT / "src" / "screens" / "home.py").read_text()
-    assert "in 1,000" in src and "for the most popular movie" in src and "current_hits" in src   # the baseline sits next to the lift
+    assert "than the most popular movie" in src and "current_hits" in src   # the baseline sits next to the lift
 
 
 def test_ready_page_lists_only_running_models_with_five_word_jobs():
@@ -110,7 +110,7 @@ def test_new_styles_only_touch_what_they_name():
     css = (ROOT / "src" / "ui" / "styles.css").read_text()
     block = re.sub(r"/\*.*?\*/", "", css[css.index("/* ==== Batch 60"):], flags=re.S)
     own = (r'\.st-key-|\[class\*="st-key-|\.(q-|step2|ready|search-|selection|sel-|pcard|genre|hero|home|live-hit|'
-           r'why-|mix-|svc-|services-|data-|poster|watch-|ratings|profile-|shero-|pc-|plike-|showroom-|hit-|pf-|imp-)')
+           r'why-|mix-|svc-|services-|data-|poster|watch-|ratings|profile-|shero-|pc-|plike-|showroom-|hit-|pf-|imp-|rs-)')
     allowed = {"body:has(.q-block) .block-container"}
     for group in re.findall(r"([^{}]+)\{", block):
         for sel in (x.strip() for x in group.split(",")):
@@ -263,7 +263,7 @@ def test_show_cards_print_a_percent_only_when_calibrated():
 
 def test_profile_shows_one_section_at_a_time():
     src = _app_src()
-    assert '["Your Likes", "How It Works", "Activity", "Privacy"]' in src and "Reset Everything" in src
+    assert '["Your Likes", "How It Works", "Privacy"]' in src and "Reset your profile?" in src
     assert '"Edit My Likes"' not in src
 
 
@@ -328,7 +328,7 @@ def test_front_page_model_claim_is_counted_from_result_files():
     from src.model_names import MODELS_TOTAL
     assert len(EVIDENCE) == MODELS_TOTAL and len(audit()) == MODELS_TOTAL
     body = _fn_src("src/screens/home.py", "render_home")
-    assert "models_passed()" in body and "_np == MODELS_TOTAL" in body
+    assert ("Each passed a test" not in body) or ("models_passed()" in body)   # never claimed without the count
 
 
 def test_horror_and_war_always_leave_under_nothing_too_violent():
@@ -345,7 +345,7 @@ def test_value_proposition_is_on_every_surface():
     assert "Every service." in home and all(p in home for p in ("Ranked for You", "All Your Services", "Sharper Every Time"))
     readme = (ROOT / "README.md").read_text()
     assert "**Every service. Ranked for you.**" in readme and "**Recurring?**" in readme and "Sharper every time" in readme
-    assert "showroom-learning" in _app_src()
+    assert "pf-readout" in _app_src()      # what it has learned from you: "Based on …" in Your Likes
 
 
 def test_only_my_services_filters_every_row():
@@ -366,3 +366,23 @@ def test_quick_reuse_never_keeps_off_service_rows():
     "Only show movies on my services" was turned on. Reuse now requires the same services, switch, and search."""
     src = _app_src()
     assert 'st.session_state.get("_slots_hard_key") == _hard' in src and '"_slots_hard_key": _hard' in src
+
+
+def test_batch96_screens_follow_the_feedback():
+    """Profile has three sections (no Activity); How It Works opens on the active models; the popup hint is
+    "Tap a bar for its method"; the learning line is gone; the "+ Add" tile is gone; the edit button covers likes."""
+    src = _app_src()
+    assert '["Your Likes", "How It Works", "Privacy"]' in src and "Tap a bar for its method" in src
+    assert "Learning from" not in src and "add_like_tile" not in src and "Edit Your Answers & Likes" in src
+    assert '"models": models_html + methodology_html' in src
+
+
+def test_batch97_feedback():
+    """A mood narrows rows (no comedy under "dark and tense"); Undo lives in the card's action row; the Profile
+    tab is its own fragment, so switching sections doesn't rebuild the Showroom; key answers are pills."""
+    mood = _fn_src("app.py", "_render_showroom")
+    assert "_clash_words" in mood and "return hit+near" in mood
+    src = _app_src()
+    assert "card_undo_wrap_" in src and "def render_profile_tab():" in src and "render_profile_tab()" in src
+    assert "ready-pill" in (ROOT / "src" / "screens" / "ready.py").read_text()
+    assert "home-pill" in (ROOT / "src" / "screens" / "home.py").read_text()

@@ -59,7 +59,7 @@ def _render_profile_likes():
     ss = st.session_state
     liked = [t for t in (ss.get("selection_order") or []) if t in ss.likes] + sorted(set(ss.likes) - set(ss.get("selection_order") or []))
     st.markdown(f'<div class="profile-likes-head">Your Likes</div>'
-                f'<div class="profile-likes-copy">{len(liked)} movie{"s" if len(liked) != 1 else ""}. Every pick starts from these.</div>',
+                f'<div class="profile-likes-copy">{len(liked)} movie{"s" if len(liked) != 1 else ""}. Every pick starts from these, and your 3 most recent shape “What you liked last.”</div>',
                 unsafe_allow_html=True)
     if liked:
         ms = [get_movie(t, ss.external_movies) or {"title": t} for t in liked]
@@ -79,10 +79,6 @@ def _render_profile_likes():
                         if len(liked) > 1:   # × is always visible; the last like stays so picks have a start
                             st.button("×", key=f"remove_selection_p{i}",
                                       on_click=_remove_like_from_profile, args=(t,))
-            with cols[len(liked) % 12]:
-                # The last tile adds more: the same search as Step 1, with your likes filled in.
-                with st.container(key="profile_add_like"):
-                    st.button("+ Add", key="add_like_tile", use_container_width=True, on_click=go, args=("shelf",))
 
 
 def _render_more_choices():

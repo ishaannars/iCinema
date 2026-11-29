@@ -5798,3 +5798,157 @@ div[data-testid="stPopoverBody"] .why-pop-head,div[data-testid="stPopoverBody"] 
 /* Only show movies on my services: a quiet switch under the service tiles. */
 .st-key-only_mine_wrap{margin:1rem 0 .5rem !important;padding-top:1rem !important;border-top:1px solid rgba(169,173,183,.14) !important;}
 .st-key-only_mine_wrap label p{font-family:var(--ui-font) !important;font-size:.84rem !important;font-weight:600 !important;color:var(--kinari) !important;}
+
+/* ==== Batch 96: one spacing scale (8 · 16 · 24 · 32 · 48 px) and one pill style, everywhere ==== */
+/* Showroom header: title, subtitle, tabs, search, mood pills, then Tonight's Show, on the scale. */
+.showroom-learning{margin:16px 0 0 !important;}
+.st-key-mood_box{margin:16px 0 0 !important;}
+.st-key-mood_under{margin:16px 0 0 !important;}
+.showroom-row-header{margin:32px 0 16px !important;padding:0 !important;}
+.showroom-row-header.tonight-row-header{margin-top:32px !important;}
+.showroom-row-header .showroom-row-title{margin:0 0 8px !important;line-height:1.15 !important;}
+.showroom-row-header .row-model-note{margin:0 !important;}
+.st-key-services_picker{align-self:center !important;}
+.st-key-services_picker div[data-testid="stPopover"] button{height:40px !important;min-height:40px !important;padding:0 20px !important;
+    border-radius:999px !important;width:auto !important;}
+.st-key-services_picker div[data-testid="stPopover"] button p{font-size:.85rem !important;font-weight:650 !important;}
+/* Tonight's Show: poster and text share one top line; one rhythm inside; actions match the card buttons. */
+[class*="st-key-tonight_hero_"]{padding:16px !important;}
+[class*="st-key-tonight_hero_"] [data-testid="stHorizontalBlock"]{align-items:flex-start !important;gap:24px !important;}
+[class*="st-key-tonight_hero_"] .tonight-stack > div{margin:0 0 8px !important;}
+[class*="st-key-tonight_hero_"] .tonight-badges{margin:8px 0 16px !important;}
+[class*="st-key-tonight_actions_"]{margin-top:16px !important;}
+[class*="st-key-tonight_actions_"] button{height:40px !important;min-height:40px !important;border-radius:999px !important;}
+[class*="st-key-tonight_actions_"] button p{font-size:.85rem !important;font-weight:650 !important;}
+/* Cards: the odds and Skip pills sit on their poster (8px), same height, same case; info lines then actions. */
+[class*="st-key-showroom_controls_"]{margin:0 0 8px !important;width:100% !important;max-width:100% !important;}
+[class*="st-key-showroom_controls_"] div[data-testid="stPopover"] button,
+[class*="st-key-showroom_controls_"] div.stButton > button{height:36px !important;min-height:36px !important;}
+[class*="st-key-showroom_controls_"] div[data-testid="stPopover"] button p,
+[class*="st-key-showroom_controls_"] div.stButton > button p{text-transform:none !important;letter-spacing:0 !important;font-size:.8rem !important;}
+[class*="st-key-movie_actions_"]{margin-top:12px !important;}
+[class*="st-key-movie_actions_"] button{height:40px !important;min-height:40px !important;}
+
+/* Popup: the count opens the list; one quiet hint underneath. */
+div[data-testid="stPopoverBody"] .why-hint{text-align:center;font-family:var(--ui-font);font-size:.7rem;color:var(--muted2);margin:8px 0 0;}
+div[data-testid="stPopoverBody"] .why-out-head{font-family:var(--ui-font);font-size:.72rem;color:var(--muted);margin:8px 0 4px;}
+div[data-testid="stPopoverBody"] .why-rank{display:none !important;}
+
+/* Profile: segment bar, then content 24px below; sections 32px apart. */
+.st-key-pf_seg{margin:16px 0 24px !important;}
+.profile-wrap.pf .pf-readout{margin:0 0 24px !important;}
+.profile-wrap.pf .pf-section{margin-top:32px !important;}
+.profile-wrap.pf.pf-one .pf-section:first-child,.profile-wrap.pf.pf-one .pf-readout + .pf-section{margin-top:0 !important;}
+.profile-wrap.pf .pf-row-k,.profile-wrap.pf .pf-label{width:8.5rem !important;min-width:8.5rem !important;}
+.profile-likes-head{margin:32px 0 8px !important;}
+.profile-likes-copy{margin:0 0 16px !important;}
+.st-key-profile_likes .sel-cap .sel-title{-webkit-line-clamp:3 !important;font-size:.7rem !important;}
+.st-key-pf_taste_actions{margin-top:24px !important;}
+/* Privacy: every row the same height, label and control on one center line. */
+.st-key-privacy_card{margin-top:0 !important;padding:0 16px !important;}
+.st-key-privacy_row_share,.st-key-privacy_row_move,.st-key-privacy_row_reset{min-height:56px !important;display:flex !important;align-items:center !important;}
+.st-key-privacy_row_share [data-testid="stHorizontalBlock"],.st-key-privacy_row_move [data-testid="stHorizontalBlock"],
+.st-key-privacy_row_reset [data-testid="stHorizontalBlock"]{align-items:center !important;width:100% !important;}
+.st-key-privacy_card .pc-label{margin:0 !important;line-height:1.3 !important;}
+.st-key-privacy_card .pc-hr{margin:0 !important;}
+.st-key-privacy_card div[data-testid="stToggle"]{display:flex !important;justify-content:flex-end !important;margin:0 !important;}
+/* Reset: a plain question, one line, one small red button. */
+div[data-testid="stPopoverBody"] .rs-title{font-family:var(--ui-font);font-size:.95rem;font-weight:700;color:var(--kinari);margin:0 0 4px;}
+div[data-testid="stPopoverBody"] .rs-line{font-family:var(--ui-font);font-size:.8rem;color:var(--muted);line-height:1.45;margin:0 0 12px;}
+.st-key-reset_profile_tab{display:flex !important;justify-content:flex-end !important;}
+.st-key-reset_profile_tab button{height:36px !important;min-height:36px !important;padding:0 20px !important;width:auto !important;}
+
+/* Home: minimal. A quiet problem line, the promise, the button, three plain pillars, one proof line. */
+.home-problem{font-family:var(--ui-font);font-size:.85rem;color:var(--muted2);margin:0 0 16px;}
+.home-pillars{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:0 !important;max-width:58rem;
+    margin:48px 0 0 !important;border-top:1px solid var(--border) !important;}
+.home-pillar{background:transparent !important;border:0 !important;border-radius:0 !important;padding:16px 24px 0 0 !important;}
+.home-pillar + .home-pillar{padding-left:24px !important;border-left:1px solid var(--border) !important;}
+.home-pillar-t{font-family:var(--ui-font);font-size:.95rem !important;font-weight:700 !important;color:var(--kinari);margin:0 0 4px !important;}
+.home-pillar-d{font-family:var(--ui-font);font-size:.85rem !important;color:var(--muted) !important;line-height:1.45 !important;}
+.home-proof{display:flex;align-items:center;gap:8px;font-family:var(--ui-font);font-size:.85rem;color:var(--muted);margin:24px 0 0;}
+.home-why,.home-pillar-p{display:none !important;}
+.home-svcs{margin:24px 0 0 !important;flex-wrap:wrap !important;gap:8px !important;}
+.home-tested{margin:16px 0 0 !important;}
+.home-tested > summary{display:inline-flex !important;align-items:center !important;height:36px !important;min-height:36px !important;
+    padding:0 16px !important;border:1px solid var(--border) !important;border-radius:999px !important;font-size:.85rem !important;}
+.home-strip-k{margin:48px 0 8px !important;}
+.home-strip{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:12px !important;max-width:100% !important;}
+.home-strip img{width:100% !important;height:auto !important;aspect-ratio:2/3;object-fit:cover;border-radius:10px;}
+@media (max-width:640px){
+    .home-pillars{grid-template-columns:1fr !important;}
+    .home-pillar,.home-pillar + .home-pillar{padding:16px 0 !important;border-left:0 !important;border-bottom:1px solid var(--border) !important;}
+    .home-strip{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+}
+
+/* Step 1: the year belongs to its poster and Like (8px); rows 32px apart; helper text centered on Continue. */
+[class*="st-key-shelf_card_"]{margin-bottom:32px !important;}
+[class*="st-key-shelf_card_"] .poster-caption{margin:8px 0 0 !important;min-height:0 !important;}
+[class*="st-key-shelf_actions_"]{margin-top:8px !important;}
+.st-key-nav_row_rate [data-testid="stHorizontalBlock"],.st-key-nav_row_taste [data-testid="stHorizontalBlock"],
+.st-key-nav_row_profile [data-testid="stHorizontalBlock"]{align-items:center !important;}
+.st-key-nav_row_rate button,.st-key-nav_row_taste button,.st-key-nav_row_profile button{height:48px !important;min-height:48px !important;}
+.st-key-import_card{margin:16px 0 0 !important;}
+.st-key-nav_row_rate{margin-top:32px !important;}
+/* Step 2: services as pills (names, no logo art), the same pill as everywhere else; the on state in moss. */
+.st-key-svc_grid{display:flex !important;flex-wrap:wrap !important;gap:8px !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_"]{width:auto !important;flex:0 0 auto !important;height:40px !important;min-height:40px !important;
+    padding:0 16px !important;border:1px solid rgba(169,173,183,.3) !important;border-radius:999px !important;display:flex !important;
+    align-items:center !important;justify-content:center !important;background:transparent !important;}
+.st-key-svc_grid .svc-art{display:none !important;}
+.st-key-svc_grid .svc-name{margin:0 !important;font-family:var(--ui-font);font-size:.85rem !important;font-weight:600 !important;color:var(--kinari) !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_on_"]{border-color:rgba(139,125,58,.85) !important;background:rgba(139,125,58,.14) !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_on_"] .svc-name::before{content:"\2713  ";color:var(--koke);}
+[class*="st-key-review_scale"] button[kind="primary"],[class*="st-key-adventure_scale"] button[kind="primary"]{background:rgba(243,240,234,.12) !important;}
+[class*="st-key-review_scale"] button[kind="primary"] p,[class*="st-key-adventure_scale"] button[kind="primary"] p{color:var(--kinari) !important;}
+/* Ready: cards keep their natural heights; Enter is the normal ivory primary button. */
+.ready-grid{align-items:start !important;}
+.st-key-enter_showroom button{background:var(--kinari) !important;border-color:var(--kinari) !important;}
+.st-key-enter_showroom button p{color:#111315 !important;}
+
+/* ==== Batch 97 ==== */
+/* Pills only on the texts that matter: the value-prop pillars, your answers, the count of your likes,
+   and the big result numbers. Everything else stays plain text. */
+.home-pillars{display:flex !important;flex-wrap:wrap !important;gap:8px !important;margin:32px 0 0 !important;border:0 !important;max-width:none !important;}
+.home-pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border:1px solid rgba(139,125,58,.55);border-radius:999px;
+    font-family:var(--ui-font);font-size:.85rem;font-weight:650;color:var(--kinari);}
+.home-proof{margin:16px 0 0 !important;}
+.home-svcs{margin:24px 0 0 !important;}
+.home-strip-k{margin:48px 0 8px !important;}
+.ready-pills{display:flex !important;flex-wrap:wrap !important;gap:6px !important;justify-content:flex-end !important;}
+.ready-pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid rgba(169,173,183,.28);border-radius:999px;
+    font-family:var(--ui-font);font-size:.82rem;font-weight:600;color:var(--kinari);white-space:nowrap;}
+.ready-spec-row{align-items:center !important;padding:10px 0 !important;}
+.ready-value .ready-pill{margin-top:8px;}
+.profile-wrap.pf .insight-value{display:inline-flex !important;align-items:center !important;height:36px;padding:0 14px !important;
+    border:1px solid rgba(139,125,58,.55) !important;border-radius:999px !important;font-size:1rem !important;margin:0 0 8px !important;}
+
+/* Showroom: Tonight's Show sits 32px above the next row; the Undo control lives in the card's action row. */
+[class*="st-key-tonight_hero_"]{margin-bottom:0 !important;}
+.showroom-row-header{margin-top:32px !important;}
+[class*="st-key-card_undo_wrap_"] div[data-testid="stPopover"] button{height:36px !important;min-height:36px !important;padding:0 !important;
+    border-radius:999px !important;}
+[class*="st-key-card_undo_wrap_"] div[data-testid="stPopover"] button [data-testid="stIconMaterial"]{margin:0 !important;}
+
+/* Step 1: search, import, and your selections on the same steps. */
+.st-key-step1_search .search-shell{margin:0 0 16px !important;}
+.st-key-step1_search div[data-testid="stTextInput"]{margin:0 !important;}
+.st-key-import_card{margin:16px 0 0 !important;}
+.selection-area-heading{margin:32px 0 8px !important;}
+.st-key-step1_selections{margin-top:0 !important;}
+
+/* Step 2: genre pills one height and style; Extra Rows cards even, check centered; Skip for Now is a pill. */
+.st-key-genre_chips [data-testid="stHorizontalBlock"]{flex-wrap:wrap !important;gap:8px !important;}
+.st-key-genre_chips button{height:40px !important;min-height:40px !important;padding:0 18px !important;border-radius:999px !important;}
+.st-key-genre_chips button[kind="primary"]{background:rgba(139,125,58,.18) !important;border-color:rgba(139,125,58,.85) !important;}
+.st-key-genre_chips button[kind="primary"] p{color:var(--kinari) !important;}
+[class*="st-key-pcard_"]{min-height:76px !important;display:flex !important;align-items:center !important;}
+[class*="st-key-pcard_"]::after{top:50% !important;transform:translateY(-50%) !important;}
+.st-key-nav_row_taste .st-key-skip_taste button{background:transparent !important;border:1px solid rgba(169,173,183,.35) !important;
+    border-radius:999px !important;height:48px !important;min-height:48px !important;padding:0 24px !important;}
+.st-key-nav_row_taste .st-key-skip_taste button p{color:var(--kinari) !important;font-weight:650 !important;}
+
+/* Profile: segment bar, then 24px to the first block; labels and chips aligned; no stray gaps. */
+.st-key-pf_seg{margin:16px 0 24px !important;}
+.profile-wrap.pf .pf-readout{margin:0 0 24px !important;}
+.profile-wrap.pf .pf-title{margin:0 0 12px !important;}

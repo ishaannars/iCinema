@@ -680,7 +680,7 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
             _foot += (f" The ranker beat a fixed mix on those viewers "
                       f"(NDCG@10 {_d['ndcg_learned']:.3f} vs {_d['ndcg_current_blend']:.3f}).")
     models_html = (
-        '<div class="pf-section"><div class="pf-title">How Your Picks Are Made</div>'
+        '<div class="pf-section"><div class="pf-title">Models Active for You</div>'
         f'<div class="pf-sub">{MODELS_TOTAL} models: {MODELS_TOTAL - 1} pick, 1 sets the odds. {_running} are running for you now (filled dot). '
         'The percent is each model’s weight in your picks.</div>'
         '<div class="pf-models">'
@@ -872,10 +872,8 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
     ) if _parts else ""
     _taste_html = f'<div class="pf-section"><div class="pf-title">What You Like</div><div class="pf-taste">{section_html}</div></div>'
     # The Profile tab shows one section at a time (Taste · Models · Stats), so each fits one screen.
-    # How It Works, in the order a person asks: does it work, how was that checked, then (on tap) all 11 models.
-    _models_tap = ('<details class="pf-collapse pf-models-tap"><summary>See all 11 models and what each one does</summary>'
-                   + models_html + '</details>')
-    _body = {"taste": _summary + _taste_html, "models": methodology_html + _models_tap, "stats": stats_html}.get(
+    # How It Works: first which models are working for you right now, then how it works and how it was tested.
+    _body = {"taste": _summary + _taste_html, "models": models_html + methodology_html, "stats": stats_html}.get(
         section, f'{_summary}{models_html}{_taste_html}{insights_section}')
     _page = f'<div class="profile-wrap pf{" pf-one" if section else ""}">{profile_heading_html}{_body}</div>'
     st.markdown(re.sub(r"\s*\n\s*", " ", _page), unsafe_allow_html=True)
@@ -916,7 +914,7 @@ def render_live_profile(section=None):
 def render_shelf_fragment():
     logo()
     st.markdown(
-        '<div class="page-top-heading">Step 1 of 2 — Rate the Shelf</div>'
+        '<div class="page-top-heading">Step 1 of 2: Like a Few Movies</div>'
         '<div class="page-top-subtitle">Choose a few titles you already like. Skip any you don’t know, or search for one you enjoy.</div>',
         unsafe_allow_html=True,
     )
@@ -2193,11 +2191,13 @@ def why_popup_html(payload, movie, reasons, live_rating, availability, match, ro
             + (f'<div class="why-models-label">What decided this pick</div><div class="why-models">{models}</div>' if models else "")
             + (f'<div class="why-extra" style="display:none"><strong>{html.escape(extra[0])}</strong>'
                + (f' · {html.escape(extra[1])}' if extra[1] else "") + '</div>' if extra else "")
-            + (f'<div class="why-rank">Top {max(1, int(_top))}% of everything scored for you</div>'
-               if isinstance((_top := payload.get("fit_top_pct")), (int, float)) else "")
-            + f'<details class="why-more-d"><summary>{len(_ids)} of {MODELS_TOTAL} models · tap a bar for its method</summary>'
+            + f'<details class="why-more-d"><summary>'
+            + (f'Top {max(1, int(_top))}% for you · ' if isinstance((_top := payload.get("fit_top_pct")), (int, float)) else "")
+            + f'{len(_ids)} of {MODELS_TOTAL} models ›</summary>'
+            + f'<div class="why-out-head">{len(_ids)} models shaped this pick. The other {MODELS_TOTAL - len(_ids)} do other jobs:</div>'
             + "".join(f'<div class="why-out"><span>{html.escape(k)}</span>{html.escape(v)}</div>' for k, v in _sat_out(_ids, payload))
-            + '</details>')
+            + '</details>'
+            + '<div class="why-hint">Tap a bar for its method</div>')
 
 
 def why_this_movie(reasons, rows, payload, movie, availability, fans_reason=None, limit=3):
@@ -2303,17 +2303,12 @@ def render_showroom_card_fragment(row_name, row_index, slot_index):
                       on_click=_answer_seen, args=(slot_key, ask_title, -1))
             st.button(":material/close:", key=f"rate_x_{row_index}_{slot_index}", help="Not now",
                       on_click=_answer_seen, args=(slot_key, ask_title, 0))
-    if undo_title:
-        # Undo sits on the art's corner, not in the pill row, so the pill row is always match + Skip
-        # and nothing in the row moves when it appears.
-        st.button(":material/undo:", key=f"card_undo_{row_index}_{slot_index}_{title}",
-                  on_click=undo_showroom_slot, args=(row_name, slot_index))
-        if undo_title not in (st.session_state.get("disliked") or set()):
-            # A Skip means "not tonight". This turns it into "never": hidden for good, and a stronger signal.
-            st.button("Never Show", key=f"card_never_{row_index}_{slot_index}_{title}",
-                      on_click=never_show_skipped, args=(undo_title,))
     with st.container(key=f"showroom_controls_{row_index}_{slot_index}_{title}"):
-        match_col, skip_col = st.columns([3.35,0.90], gap="small")
+        # One action row: odds and Skip, plus Undo right after a Skip (no floating buttons on the art).
+        if undo_title:
+            match_col, skip_col, undo_col = st.columns([3.0, 0.9, 0.62], gap="small")
+        else:
+            match_col, skip_col = st.columns([3.35, 0.90], gap="small")
         reasons = with_cf_reason(recommendation_explanation(
             with_live_ratings(movie, live_rating),p,st.session_state.adventure,st.session_state.review_priority,
             semantic_similarity=context.get("semantic_similarity"),
@@ -2352,6 +2347,18 @@ def render_showroom_card_fragment(row_name, row_index, slot_index):
                 on_click=skip_showroom_slot,
                 args=(row_name, slot_index),
             )
+        if undo_title:
+            with undo_col:
+                with st.container(key=f"card_undo_wrap_{row_index}_{slot_index}"):
+                    with st.popover(":material/undo:", use_container_width=True):
+                        st.markdown(f'<div class="rs-line">You skipped {html.escape(str(undo_title)[:40])}.</div>',
+                                    unsafe_allow_html=True)
+                        st.button("Bring It Back", key=f"card_undo_{row_index}_{slot_index}_{title}",
+                                  use_container_width=True, on_click=undo_showroom_slot, args=(row_name, slot_index))
+                        if undo_title not in (st.session_state.get("disliked") or set()):
+                            # A Skip means "not tonight"; this turns it into "never", a stronger signal.
+                            st.button("Never Show", key=f"card_never_{row_index}_{slot_index}_{title}",
+                                      use_container_width=True, on_click=never_show_skipped, args=(undo_title,))
 
     display_movie = dict(movie)
     display_movie["title"] = preferred_title(movie, identity.get("display_title") or display_movie.get("title", ""))
@@ -2828,6 +2835,78 @@ def _seen_tab():
     persist_from_fragment()
 
 
+@st.fragment
+@_with_app_rerun
+def render_profile_tab():
+    """The Profile tab as its own fragment: switching Your Likes / How It Works / Privacy reruns only this tab,
+    never the whole Showroom (that rebuild was the lag)."""
+    st.markdown('<div class="showroom-tab-start"></div>'
+                '<div class="profile-wrap pf"><div class="tab-primary-heading profile-heading-aligned">Your Cinema Profile</div></div>',
+                unsafe_allow_html=True)
+    # Same segmented control as Step 2's scales (one track, one selected segment), built from buttons.
+    # Named for what each holds: what iCinema knows you like, how picks are made, what you've done, your data.
+    _secs = ["Your Likes", "How It Works", "Privacy"]
+    _sec = st.session_state.get("pf_section_v") if st.session_state.get("pf_section_v") in _secs else "Your Likes"
+    with st.container(key="pf_seg"):
+        _cols = st.columns(len(_secs), gap="small")
+        for _i, _name in enumerate(_secs):
+            with _cols[_i]:
+                st.button(_name, key=f"pf_seg_{_i}", type="primary" if _name == _sec else "secondary",
+                          use_container_width=True, on_click=_set_profile_section, args=(_name,))
+    if _sec != "Privacy":
+        render_live_profile({"Your Likes": "taste", "How It Works": "models"}[_sec])
+    if _sec == "Your Likes":
+        _render_profile_likes()
+        with st.container(key="pf_taste_actions"):
+            st.button("Edit Your Answers & Likes", key="edit_preferences", on_click=go_from_fragment, args=("shelf",))
+    if _sec == "Privacy":
+        # Privacy and moving devices: one quiet card, two rows, each a label, one line of why, and its control.
+        try:
+            _host = st.context.headers.get("host") or "icinema.streamlit.app"
+        except Exception:
+            _host = "icinema.streamlit.app"
+        # Your data: drawn fresh with its own names, so none of the older card styles can reach it.
+        # Hairlines are their own elements between rows, so they can never touch the text.
+        with st.container(key="privacy_card"):
+            with st.container(key="privacy_row_share"):
+                txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
+                with txt:
+                    st.markdown('<div class="pc-label">Share Anonymous Usage Counts</div>', unsafe_allow_html=True)
+                with ctl:
+                    st.toggle("Share anonymous usage counts", value=not st.session_state.get("analytics_opt_out", False),
+                              key="_share_counts", on_change=_set_opt_out, label_visibility="collapsed")
+            st.markdown('<div class="pc-hr"></div>', unsafe_allow_html=True)
+            with st.container(key="privacy_row_move"):
+                txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
+                with txt:
+                    st.markdown('<div class="pc-label">Move to Another Device</div>', unsafe_allow_html=True)
+                with ctl:
+                    with st.container(key="privacy_link"):
+                        with st.popover("Get Link", use_container_width=True):
+                            st.markdown('<div class="why-pop-head" style="font-size:1rem">Open this link on your other device</div>'
+                                        '<div class="why-pop-line">Anyone with the link can load this profile, so share it only with yourself.</div>',
+                                        unsafe_allow_html=True)
+                            st.code(f"https://{_host}/?p={_encode_profile_link(profile_snapshot())}", language=None)
+            st.markdown('<div class="pc-hr"></div>', unsafe_allow_html=True)
+            with st.container(key="privacy_row_reset"):
+                txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
+                with txt:
+                    st.markdown('<div class="pc-label pc-danger">Reset Profile</div>', unsafe_allow_html=True)
+                with ctl:
+                    with st.container(key="privacy_reset"):
+                        # Destructive, so it asks once more before clearing anything.
+                        with st.popover("Reset", use_container_width=True):
+                            st.markdown('<div class="rs-title">Reset your profile?</div>'
+                                        '<div class="rs-line">Clears your likes, saves, Seen, and answers in this browser.</div>',
+                                        unsafe_allow_html=True)
+                            if st.button("Reset", key="reset_profile_tab"):
+                                reset_profile_state()
+                                st.rerun(scope="app")
+        st.markdown('<div class="pc-footer">Everything stays in this browser. No account, nothing personal. Usage counts are visits '
+                    'and saves with a random ID, never titles, names, email, or location. The link carries your likes, saves, '
+                    'and answers, so keep it to yourself.</div>', unsafe_allow_html=True)
+
+
 def render_showroom_fragment(p):
     _t = _time.perf_counter()
     try:
@@ -2959,18 +3038,39 @@ def _render_showroom(p):
             il_on=False      # a mood changes Top Matches on purpose, so the live test sits it out
         cf_user_knn=user_vector(_signals,force_knn=True) if il_on else None
 
+        _clash_words={"dark":{"Comedy","Animation","Family","Children","Musical"},
+                      "tense":{"Comedy","Animation","Family","Children","Musical"},
+                      "scary":{"Comedy","Animation","Family","Children","Musical"},
+                      "feel":{"Horror","War","Crime"}, "funny":{"Horror","War"}}
+        _clash=set().union(*(g for w,g in _clash_words.items() if w in str(_mood_q or "").lower())) if _mood_q else set()
+
+        def _genres_of(m):
+            out=set()
+            for g in (m.get("genres"), m.get("genre")):
+                if isinstance(g, str):
+                    out|={x.strip() for x in re.split(r"[|,/]", g) if x.strip()}
+                elif g:
+                    out|={str(x) for x in g}
+            return out
+
         def _mood_first(items):
-            """Movies fans describe the way the viewer did move to the front; the row keeps its own rules."""
+            """A mood narrows the row: movies fans describe that way first (top 20% of tag matches), then other
+            clear matches (top half). Movies fans never describe that way, or in a clashing genre (a comedy
+            under "dark and tense"), leave. A row can come out shorter rather than off-mood."""
             if _mood is None or not items:
                 return items
             import numpy as _np
             _pos=_mood[_mood>0]
             if not len(_pos):
                 return items
-            _thr=float(_np.quantile(_pos,0.8))
-            hit=[it for it in items if (i:=_cf_idx(it[1])) is not None and _mood[i]>=_thr]
-            hit_ids={id(it) for it in hit}
-            return hit+[it for it in items if id(it) not in hit_ids]
+            _hi=float(_np.quantile(_pos,0.8)); _mid=float(_np.quantile(_pos,0.5))
+            keep=[it for it in items if not (_genres_of(it[1]) & _clash)]
+            def _sc(it):
+                i=_cf_idx(it[1])
+                return float(_mood[i]) if i is not None else 0.0
+            hit=[it for it in keep if _sc(it)>=_hi]
+            near=[it for it in keep if _mid<=_sc(it)<_hi]
+            return hit+near
         content_memo={}
         # Recent movies MovieLens fans haven't rated: placed by the new-release model (if it passed).
         from src.new_releases import viewer as _nr_viewer, affinity as _nr_affinity
@@ -3710,74 +3810,7 @@ def _render_showroom(p):
         _seen_tab()
 
     with tabs[3]:
-        st.markdown('<div class="showroom-tab-start"></div>'
-                    '<div class="profile-wrap pf"><div class="tab-primary-heading profile-heading-aligned">Your Cinema Profile</div></div>',
-                    unsafe_allow_html=True)
-        # Same segmented control as Step 2's scales (one track, one selected segment), built from buttons.
-        # Named for what each holds: what iCinema knows you like, how picks are made, what you've done, your data.
-        _secs = ["Your Likes", "How It Works", "Activity", "Privacy"]
-        _sec = st.session_state.get("pf_section_v") if st.session_state.get("pf_section_v") in _secs else "Your Likes"
-        with st.container(key="pf_seg"):
-            _cols = st.columns(len(_secs), gap="small")
-            for _i, _name in enumerate(_secs):
-                with _cols[_i]:
-                    st.button(_name, key=f"pf_seg_{_i}", type="primary" if _name == _sec else "secondary",
-                              use_container_width=True, on_click=_set_profile_section, args=(_name,))
-        if _sec != "Privacy":
-            render_live_profile({"Your Likes": "taste", "How It Works": "models", "Activity": "stats"}[_sec])
-        if _sec == "Your Likes":
-            _render_profile_likes()
-            with st.container(key="pf_taste_actions"):
-                st.button("Edit My Answers", key="edit_preferences", on_click=go, args=("taste",))
-    if _sec == "Privacy":
-        with tabs[3]:
-            # Privacy and moving devices: one quiet card, two rows, each a label, one line of why, and its control.
-            try:
-                _host = st.context.headers.get("host") or "icinema.streamlit.app"
-            except Exception:
-                _host = "icinema.streamlit.app"
-            # Your data: drawn fresh with its own names, so none of the older card styles can reach it.
-            # Hairlines are their own elements between rows, so they can never touch the text.
-            st.markdown('<div class="pc-section">Privacy</div>', unsafe_allow_html=True)
-            with st.container(key="privacy_card"):
-                with st.container(key="privacy_row_share"):
-                    txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
-                    with txt:
-                        st.markdown('<div class="pc-label">Share Anonymous Usage Counts</div>', unsafe_allow_html=True)
-                    with ctl:
-                        st.toggle("Share anonymous usage counts", value=not st.session_state.get("analytics_opt_out", False),
-                                  key="_share_counts", on_change=_set_opt_out, label_visibility="collapsed")
-                st.markdown('<div class="pc-hr"></div>', unsafe_allow_html=True)
-                with st.container(key="privacy_row_move"):
-                    txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
-                    with txt:
-                        st.markdown('<div class="pc-label">Move to Another Device</div>', unsafe_allow_html=True)
-                    with ctl:
-                        with st.container(key="privacy_link"):
-                            with st.popover("Get Link", use_container_width=True):
-                                st.markdown('<div class="why-pop-head" style="font-size:1rem">Open this link on your other device</div>'
-                                            '<div class="why-pop-line">Anyone with the link can load this profile, so share it only with yourself.</div>',
-                                            unsafe_allow_html=True)
-                                st.code(f"https://{_host}/?p={_encode_profile_link(profile_snapshot())}", language=None)
-                st.markdown('<div class="pc-hr"></div>', unsafe_allow_html=True)
-                with st.container(key="privacy_row_reset"):
-                    txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
-                    with txt:
-                        st.markdown('<div class="pc-label pc-danger">Reset Profile</div>', unsafe_allow_html=True)
-                    with ctl:
-                        with st.container(key="privacy_reset"):
-                            # Destructive, so it asks once more before clearing anything.
-                            with st.popover("Reset", use_container_width=True):
-                                st.markdown('<div class="why-pop-head" style="font-size:1rem">Start over?</div>'
-                                            '<div class="why-pop-line">This clears your likes, saves, seen movies, and answers in this browser.</div>',
-                                            unsafe_allow_html=True)
-                                if st.button("Reset Everything", key="reset_profile_tab", use_container_width=True):
-                                    reset_profile_state()
-                                    st.rerun(scope="app")
-            st.markdown('<div class="pc-footer">Everything stays in this browser. No account, nothing personal. Usage counts are visits '
-                        'and saves with a random ID, never titles, names, email, or location. The link carries your likes, saves, '
-                        'and answers, so keep it to yourself.</div>', unsafe_allow_html=True)
-
+        render_profile_tab()
 
     # tabs9: counts beside the fixed tab labels, found by tab id (labels never change, so
     # the open tab stays), and a short fade so switching tabs feels smooth.
@@ -3835,20 +3868,10 @@ try:
             unsafe_allow_html=True
           )
           # "Sharper every time", made visible: how many choices it has learned from, and when your own model joins.
-          _ch = sum(1 for e in (st.session_state.get("analytics_events") or [])
-                    if e.get("event") in ("save", "skip", "seen", "dislike", "seen_up", "seen_down"))
-          try:
-              _own = bool(learning_model_for(st.session_state.get("analytics_events") or []).ready)
-          except Exception:
-              _own = False
-          _learn = (f"Your own model is on · learned from {_ch} choice{'s' if _ch != 1 else ''}" if _own else
-                    f"Learning from {_ch} choice{'s' if _ch != 1 else ''} · your own model joins at 50" if _ch else
-                    "Every save, skip, and Seen teaches it what you love")
           if st.session_state.get("only_mine") and st.session_state.get("streaming_services"):
               _n = len(st.session_state.get("streaming_services") or [])
-              _learn = f"Only your {_n} service{'s' if _n != 1 else ''} · " + _learn[0].lower() + _learn[1:]
-          st.markdown(f'<div class="showroom-learning"><span class="pf-dot on"></span>{html.escape(_learn)}</div>',
-                      unsafe_allow_html=True)
+              st.markdown(f'<div class="showroom-learning"><span class="pf-dot on"></span>Only your {_n} '
+                          f'service{"s" if _n != 1 else ""}</div>', unsafe_allow_html=True)
 
         with st.container(key="showroom_body"):
             render_showroom_fragment(p)
