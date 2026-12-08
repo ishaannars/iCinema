@@ -4,7 +4,7 @@ Moved out of app.py unchanged (behavior-preserving restructure)."""
 import html
 import streamlit as st
 from src.recommender import MORE_OF_OPTIONS, get_movie
-from src.tmdb_catalog import get_poster_batch
+from src.tmdb_catalog import get_poster_batch, get_landscape_batch
 from src.cf_model import preferred_title
 from src.ui.cards import fit_head, genre_pair
 from src.actions import _MORE_DESCRIPTIONS, _remove_like_from_profile, go, learning_model_for, save_movie, toggle_priority_choice, whats_next_another
@@ -63,19 +63,19 @@ def _render_profile_likes():
                 unsafe_allow_html=True)
     if liked:
         ms = [get_movie(t, ss.external_movies) or {"title": t} for t in liked]
-        need = tuple((m["title"], int(m.get("year") or 0)) for m in ms if not m.get("poster_url"))
-        pm = get_poster_batch(need) if need else {}
+        keys = tuple((m["title"], int(m.get("year") or 0), int(m.get("tmdb_id") or 0)) for m in ms)
+        art = get_landscape_batch(keys) if keys else {}
         with st.container(key="profile_likes"):
-            cols = st.columns(12, gap="small")
+            cols = st.columns(6, gap="small")
             for i, t in enumerate(liked):
-                u = str(ms[i].get("poster_url") or pm.get(t) or "")
-                with cols[i % 12]:
+                m = ms[i]
+                u = (art.get(f"tmdb:{int(m.get('tmdb_id') or 0)}") or art.get(f"{t} ({int(m.get('year') or 0)})")
+                     or m.get("backdrop_url") or art.get(t) or m.get("poster_url"))
+                with cols[i % 6]:
                     with st.container(key=f"selection_card_p{i}"):
-                        st.markdown('<div class="sel-poster">'
-                                    + (f'<img src="{html.escape(u, quote=True)}" alt="">' if u.startswith("https://")
-                                       else f'<div class="live-hit-blank">{html.escape(t[:24])}</div>')
-                                    + f'</div><div class="sel-cap"><span class="sel-title">{html.escape(t)}</span></div>',
-                                    unsafe_allow_html=True)
+                        # Same wide art and title treatment as a Showroom card, small, with no caption below.
+                        st.markdown('<div class="plike-art">' + movie_thumb(dict(m, year=""), u, landscape=True, return_html=True)
+                                    + '</div>', unsafe_allow_html=True)
                         if len(liked) > 1:   # × is always visible; the last like stays so picks have a start
                             st.button("×", key=f"remove_selection_p{i}",
                                       on_click=_remove_like_from_profile, args=(t,))

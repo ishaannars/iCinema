@@ -33,6 +33,9 @@ def restore_profile(data):
         st.session_state.external_movies = dict(data.get("external_movies") or {})
         st.session_state.analytics_events = list(data.get("analytics_events") or [])[-2000:]
         st.session_state.streaming_services = list(data.get("streaming_services") or [])
+        st.session_state.only_mine = bool(data.get("only_mine", False))
+        st.session_state.sf_last = {k: int(v) for k, v in (data.get("sf_last") or {}).items()}
+        st.session_state.sf_prices = {k: float(v) for k, v in (data.get("sf_prices") or {}).items() if v}
         # A reload opens your normal Showroom: a search is for this visit only, never restored.
         st.session_state.mood_active = ""
         st.session_state.pop("mood_input", None)

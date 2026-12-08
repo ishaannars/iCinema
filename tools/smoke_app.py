@@ -33,7 +33,7 @@ def main():
     # The front page says what iCinema does first, and service pills are names (never outdated logo images).
     page = " ".join(str(m.value) for m in at.markdown)
     svcs = page[page.find('class="home-svcs"'):] if 'class="home-svcs"' in page else ""
-    good = "Your next favorite movie" in page and svcs != "" and "<img" not in svcs[:1500]
+    good = "Your next favorite movie" in page and svcs != "" and svcs.count('class="home-svc"') >= 9
     print(f"{'Home: value prop + pills':<28} {'OK' if good else 'ERROR: headline or service pills wrong'}")
     ok &= good
     at.session_state["likes"] = {"Spirited Away"}
@@ -234,7 +234,7 @@ def main():
         good = len(at.session_state["dismissed"]) == n + 1 and not at.exception
         print(f"{'Skip a card':<28} {'OK' if good else 'ERROR: Skip did not record the movie'}")
         ok &= good
-        undos = [b for b in at.button if (b.key or "").startswith("card_undo_")]
+        undos = [b for b in at.button if (b.key or "").startswith("undo_back_")]
         if undos:
             undos[0].click().run(); ok &= check(at, "Undo a skip")
         else:

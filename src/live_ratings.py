@@ -41,6 +41,29 @@ def _parse_percent(value) -> Optional[int]:
 
 
 @st.cache_data(ttl=CACHE_SECONDS, show_spinner=False)
+def wikidata_rt(imdb_id: str) -> Optional[int]:
+    """Rotten Tomatoes Tomatometer from Wikidata (CC0), looked up by IMDb ID, for titles OMDb returns without one."""
+    if not imdb_id or not str(imdb_id).startswith("tt"):
+        return None
+    q = ('SELECT ?score ?method WHERE { ?f wdt:P345 "%s" . ?f p:P444 ?s . ?s ps:P444 ?score ; pq:P447 wd:Q105584 . '
+         'OPTIONAL { ?s pq:P459 ?method } }' % imdb_id)
+    try:
+        r = requests.get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"},
+                         headers={"User-Agent": "iCinema/1.0 (portfolio project)"}, timeout=4)
+        r.raise_for_status()
+        rows = r.json().get("results", {}).get("bindings", [])
+    except (requests.RequestException, ValueError):
+        return None
+    critics = [x for x in rows if "Q108403393" in str((x.get("method") or {}).get("value", ""))] or \
+              [x for x in rows if not x.get("method")]
+    for x in critics:
+        pct = _parse_percent((x.get("score") or {}).get("value"))
+        if pct is not None:
+            return pct
+    return None
+
+
+@st.cache_data(ttl=CACHE_SECONDS, show_spinner=False)
 def get_live_ratings(title: str, year: int = 0, imdb_id: str = "") -> Optional[dict]:
     """Fetch IMDb + Rotten Tomatoes from OMDb.
 
@@ -113,12 +136,16 @@ def get_live_ratings(title: str, year: int = 0, imdb_id: str = "") -> Optional[d
             rt = _parse_percent(rating.get("Value"))
             break
 
+    source = "OMDb"
+    if rt is None:
+        rt = wikidata_rt(payload.get("imdbID") or imdb_id)
+        source = "OMDb + Wikidata" if rt is not None else source
     return {
         "imdb": imdb,
         "rt": rt,
         "imdb_id": payload.get("imdbID"),
         "omdb_title": payload.get("Title"),
-        "source": "OMDb",
+        "source": source,
     }
 
 

@@ -13,6 +13,9 @@ from functools import lru_cache
 from src.secrets_util import safe_secret
 
 ALLOWED = {"visit", "save", "skip", "seen", "not_for_me", "seen_loved", "seen_not_for_me", "interleave_shown"}
+# Count-only events: no browser ID at all, just "+1" with the service name, so totals can never be tied to a
+# person or device (aggregate consumer information). Sent only when the viewer has usage counts turned on.
+COUNT_ONLY = {"worth_adding_tap", "service_added", "free_for_you_seen"}
 TEAMS = {"routed", "knn"}
 
 
@@ -55,5 +58,19 @@ def track(state, event, row=None, position=None, top_pct=None, model_version=Non
             props["il_team"] = il_team
     try:
         client.capture(distinct_id=anon_id(state), event=event, properties=props)
+    except Exception:
+        pass
+
+
+def count(state, event, service=None):
+    """+1 for an event, with no ID: the only thing recorded is the event and the service name."""
+    if event not in COUNT_ONLY or state.get("analytics_opt_out"):
+        return
+    client = _client()
+    if client is None:
+        return
+    try:
+        client.capture(distinct_id="aggregate", event=event,
+                       properties={"service": str(service or "")[:40], "$process_person_profile": False})
     except Exception:
         pass

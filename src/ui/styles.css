@@ -6033,3 +6033,182 @@ body:has(.st-key-step1_shelf) .page-top-subtitle{margin:8px 0 24px !important;}
 .st-key-pf_seg [data-testid="stHorizontalBlock"] button p{white-space:nowrap !important;}
 /* Popup bars say how many models each holds, quietly, beside the name. */
 div[data-testid="stPopoverBody"] .why-model-count{margin-left:8px;font-size:.68rem;font-weight:500;color:var(--muted2);}
+
+/* ==== Batch 99 ==== */
+/* Home: the promise, the problem, the sentence, the button, three small pills, then the proof and services. */
+.hero-title{margin:24px 0 0 !important;}
+.home-problem{margin:16px 0 4px !important;font-size:.9rem !important;}
+.hero-subtitle{margin:0 0 24px !important;}
+.home-free{display:flex !important;flex-wrap:wrap !important;gap:8px !important;margin:12px 0 0 !important;}
+.home-free-pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid rgba(169,173,183,.28);border-radius:999px;
+    font-family:var(--ui-font);font-size:.78rem;font-weight:600;color:var(--muted);}
+.home-proof{margin:24px 0 0 !important;}
+.home-svcs{margin:16px 0 0 !important;}
+.home-svc{display:inline-flex !important;align-items:center !important;gap:8px !important;}
+.home-svc-logo{width:20px;height:20px;border-radius:5px;object-fit:cover;flex:0 0 20px;}
+.home-strip-k{margin:40px 0 8px !important;}
+
+/* Step 1: posters → search (32), search → Import (16), Import → Continue (24); Import row centered. */
+.st-key-step1_shelf{margin-bottom:0 !important;}
+.st-key-step1_search{margin-top:24px !important;}
+.st-key-import_card{margin:16px 0 0 !important;padding:12px 16px !important;}
+.st-key-import_card [data-testid="stHorizontalBlock"]{align-items:center !important;}
+.st-key-import_card div.stButton{display:flex !important;justify-content:flex-end !important;}
+.st-key-import_card button{height:40px !important;min-height:40px !important;}
+.st-key-nav_row_rate{margin-top:24px !important;}
+
+/* Step 2: every question block the same 32px apart; selected genres and services readable. */
+.step2-question,.st-key-genre_chips,.st-key-pcards,.st-key-onb_services{margin-top:0 !important;}
+.st-key-review_scale_block,.st-key-adventure_scale_block,.st-key-genre_block,.st-key-more_block,.st-key-onb_services{margin-bottom:32px !important;}
+.st-key-genre_chips button[kind="primary"] *,.st-key-genre_chips button[kind="primary"]{color:var(--kinari) !important;}
+.st-key-genre_chips button[kind="primary"]{background:rgba(139,125,58,.22) !important;}
+[class*="st-key-pcard_"]{display:flex !important;align-items:center !important;}
+[class*="st-key-pcard_"] > div{width:100% !important;}
+[class*="st-key-pcard_"] .pcard-title,[class*="st-key-pcard_"] .pcard-desc{margin:0 !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_"]{gap:8px !important;padding:0 14px !important;height:40px !important;}
+.st-key-svc_grid .svc-art{display:inline-flex !important;width:20px !important;height:20px !important;margin:0 !important;}
+.st-key-svc_grid .svc-art img{width:20px !important;height:20px !important;border-radius:5px !important;object-fit:cover !important;}
+.st-key-svc_grid .svc-name{line-height:1 !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_on_"] .svc-name{color:var(--kinari) !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_on_"] .svc-name::before{content:"" !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_"]::after,.st-key-svc_grid [class*="st-key-svc_tile_"]::before{display:none !important;}
+
+/* Ready: every answer pill the same weight and color. */
+.ready-pills .ready-pill{color:var(--kinari) !important;font-weight:600 !important;opacity:1 !important;}
+
+/* Showroom: Undo is a small round pill in the action row (Tonight and cards alike). */
+[class*="st-key-undo_pop_"]{position:static !important;margin:0 !important;}
+[class*="st-key-undo_pop_"] div[data-testid="stPopover"] button{height:40px !important;min-height:40px !important;border-radius:999px !important;padding:0 !important;}
+[class*="st-key-showroom_controls_"] [class*="st-key-undo_pop_"] div[data-testid="stPopover"] button{height:36px !important;min-height:36px !important;}
+[class*="st-key-tonight_hero_"] .tonight-why-pill{display:inline-flex;align-items:center;height:28px;padding:0 12px;margin-right:8px;border:1px solid rgba(139,125,58,.55);
+    border-radius:999px;font-weight:700;color:var(--kinari);}
+
+/* Your Likes: one rhythm for every block. */
+.profile-wrap.pf.pf-one .pf-readout{margin:0 0 24px !important;}
+.profile-wrap.pf.pf-one .pf-section{margin:0 0 32px !important;}
+.profile-wrap.pf .pf-taste .profile-row,.profile-wrap.pf .pf-taste > div{margin:0 0 12px !important;}
+.profile-likes-head{margin:0 0 8px !important;}
+.st-key-pf_taste_actions{margin-top:24px !important;}
+
+/* Your Services: a table. Name · movies you'd likely love (pill) · seen there · Add. */
+.sf-head{margin:0 0 16px;}
+.sf-lead{font-family:var(--ui-font);font-size:.92rem;color:var(--muted);line-height:1.5;margin:4px 0 0;}
+.sf-lead strong{color:var(--kinari);}
+.sf-cols{display:grid;grid-template-columns:2.2fr 2.2fr 1.4fr 1.2fr;gap:16px;padding:0 0 8px;border-bottom:1px solid var(--border);
+    font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);}
+[class*="st-key-sf_row_"]{border-bottom:1px solid var(--border) !important;min-height:56px !important;}
+[class*="st-key-sf_row_"] [data-testid="stHorizontalBlock"]{align-items:center !important;min-height:56px !important;}
+[class*="st-key-sf_row_"] [data-testid="stMarkdownContainer"] p{margin:0 !important;}
+.sf-name{font-family:var(--ui-font);font-size:.92rem;font-weight:650;color:var(--kinari);}
+.sf-seen{font-family:var(--ui-font);font-size:.85rem;color:var(--muted);}
+.sf-pill{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:30px;padding:0 12px;
+    border:1px solid rgba(139,125,58,.55);border-radius:999px;font-family:var(--ui-font);font-size:.85rem;font-weight:700;color:var(--kinari);}
+[class*="st-key-sf_add_"] button{height:36px !important;min-height:36px !important;border-radius:999px !important;}
+.sf-k{margin:24px 0 0 !important;padding:0 0 8px;border-bottom:1px solid var(--border);}
+.sf-foot{margin:16px 0 0 !important;max-width:46rem;}
+
+/* Privacy: three rows, same height, label and control on one center line, controls right-aligned. */
+.st-key-privacy_card [data-testid="stMarkdownContainer"] p,.st-key-privacy_card .pc-label{margin:0 !important;line-height:1.3 !important;}
+.st-key-privacy_card div[data-testid="stElementContainer"]{margin:0 !important;}
+.st-key-privacy_row_share,.st-key-privacy_row_move,.st-key-privacy_row_reset{min-height:64px !important;display:flex !important;align-items:center !important;}
+.st-key-privacy_row_share > div,.st-key-privacy_row_move > div,.st-key-privacy_row_reset > div{width:100% !important;}
+.st-key-privacy_card [data-testid="stColumn"]{display:flex !important;align-items:center !important;}
+.st-key-privacy_card [data-testid="stColumn"]:last-child{justify-content:flex-end !important;}
+.st-key-privacy_card [data-testid="stColumn"]:last-child > div{width:auto !important;}
+.st-key-privacy_card button{height:40px !important;min-height:40px !important;min-width:112px !important;margin:0 !important;}
+.st-key-privacy_card div[data-testid="stToggle"]{margin:0 !important;justify-content:flex-end !important;}
+/* How It Works: every running model has an entry in the share column; words (in ranker, odds) quieter than %. */
+.profile-wrap.pf .pf-model-share{font-size:.8rem !important;white-space:nowrap !important;}
+/* Your Likes: chip rows 12px apart, not the older 1.4rem. */
+.profile-wrap.pf .pf-taste .profile-block + .profile-block{margin-top:12px !important;}
+.profile-wrap.pf .pf-taste .profile-block{margin-bottom:0 !important;}
+/* Step 2 services: pills start 12px under their helper line and wrap 8px apart. */
+.st-key-onb_services .st-key-svc_grid{margin-top:12px !important;padding-top:0 !important;row-gap:8px !important;column-gap:8px !important;}
+
+/* ==== Final batch (rebuilt from 99c): Tonight sizing, search, Your Likes, Privacy, Your Services ==== */
+[class*="st-key-tonight_hero_"]{padding:16px 20px !important;}
+[class*="st-key-tonight_hero_"] [data-testid="stColumn"]:first-child{flex:0 0 132px !important;max-width:132px !important;min-width:0 !important;}
+[class*="st-key-tonight_hero_"] [data-testid="stColumn"]:first-child img{width:100% !important;height:auto !important;border-radius:12px !important;}
+[class*="st-key-tonight_hero_"] .tonight-stack > div{margin:0 0 6px !important;}
+[class*="st-key-tonight_actions_"]{margin-top:8px !important;}
+[class*="st-key-tonight_actions_"] button{height:38px !important;min-height:38px !important;}
+.st-key-live_search_go{margin:16px 0 0 !important;}
+.live-hits-label{margin:24px 0 4px !important;}
+.live-hits-hint{font-family:var(--ui-font);font-size:.78rem;color:var(--muted2);margin:0 0 8px;}
+.profile-wrap.pf.pf-one .pf-section{margin-bottom:16px !important;}
+.profile-likes-head{margin-top:16px !important;}
+/* Privacy: columns stack top-down, so center them on the row's axis; labels left, controls right. */
+.st-key-privacy_card [data-testid="stColumn"]{display:flex !important;flex-direction:row !important;align-items:center !important;
+    justify-content:flex-start !important;min-height:64px !important;}
+.st-key-privacy_card [data-testid="stColumn"]:last-child{justify-content:flex-end !important;}
+.st-key-privacy_card [data-testid="stColumn"] > div{width:auto !important;flex:0 1 auto !important;}
+.st-key-privacy_card [data-testid="stColumn"]:first-child > div{flex:1 1 auto !important;}
+.st-key-privacy_card [data-testid="stMarkdownContainer"] p,.st-key-privacy_card .pc-label{margin:0 !important;}
+.st-key-privacy_link div[data-testid="stPopover"],.st-key-privacy_reset div[data-testid="stPopover"]{width:auto !important;}
+.st-key-privacy_link button,.st-key-privacy_reset button{width:120px !important;min-width:120px !important;height:40px !important;min-height:40px !important;}
+div[data-testid="stPopoverBody"]:has(.rs-title){max-width:520px !important;padding:16px !important;}
+/* Your Services: sentence rows, a thin moss bar, See Them on the right. */
+.sf-head{margin:0 0 8px;}
+.sf-lead{font-family:var(--ui-font);font-size:.92rem;color:var(--muted);line-height:1.5;margin:4px 0 0;}
+.sf-lead strong{color:var(--kinari);}
+.sf-svc{display:flex;flex-direction:column;gap:6px;padding:12px 0;}
+.sf-svc .sf-name{font-family:var(--ui-font);font-size:.95rem;font-weight:700;color:var(--kinari);}
+.sf-line{font-family:var(--ui-font);font-size:.86rem;color:var(--muted);}
+.sf-line strong{color:var(--kinari);}
+.sf-svc .sf-bar{display:block;max-width:22rem;height:6px;border-radius:999px;background:rgba(169,173,183,.16);overflow:hidden;}
+.sf-svc .sf-bar > span{display:block;height:100%;border-radius:999px;background:var(--koke);}
+[class*="st-key-sf_row_"]{border-bottom:1px solid var(--border) !important;min-height:64px !important;}
+[class*="st-key-sf_row_"] [data-testid="stHorizontalBlock"]{align-items:center !important;}
+[class*="st-key-sf_row_"] [data-testid="stMarkdownContainer"] p{margin:0 !important;}
+[class*="st-key-sf_row_"] div[data-testid="stPopover"] button,[class*="st-key-sf_add_"] button{height:34px !important;min-height:34px !important;border-radius:999px !important;}
+.sf-k{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);
+    margin:24px 0 0 !important;padding:0 0 8px;border-bottom:1px solid var(--border);}
+.sf-money{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--border);
+    font-family:var(--ui-font);font-size:.88rem;color:var(--muted);line-height:1.5;}
+.sf-money strong{color:var(--kinari);}
+div[data-testid="stPopoverBody"] .sf-movie{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--border);
+    font-family:var(--ui-font);font-size:.86rem;color:var(--kinari);}
+div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid rgba(139,125,58,.55);
+    border-radius:999px;font-size:.76rem;font-weight:700;}
+.st-key-sf_prices_wrap{margin:16px 0 0 !important;}
+.st-key-sf_prices_wrap button{height:36px !important;min-height:36px !important;border-radius:999px !important;}
+.st-key-sf_only_mine{margin:12px 0 0 !important;}
+.sf-proof{display:flex;align-items:flex-start;gap:8px;font-family:var(--ui-font);font-size:.8rem;color:var(--muted);line-height:1.5;margin:24px 0 0;}
+.sf-foot{font-family:var(--ui-font);font-size:.76rem;color:var(--muted2);line-height:1.45;margin:8px 0 0;}
+.sf-cols,.sf-list,.sf-row{display:none !important;}
+
+/* ==== Final batch, part 2 ==== */
+/* Your Likes: small wide art with the title in it, like a Showroom card; × in the corner; no caption. */
+.st-key-profile_likes .plike-art{position:relative;border-radius:10px;overflow:hidden;}
+.st-key-profile_likes .plike-art img{width:100% !important;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;}
+.st-key-profile_likes .sel-cap,.st-key-profile_likes .poster-caption{display:none !important;}
+.st-key-profile_likes [class*="st-key-remove_selection_p"]{position:absolute !important;top:6px !important;right:6px !important;z-index:5 !important;}
+.st-key-profile_likes [class*="st-key-selection_card_p"]{position:relative !important;}
+/* Your Likes page: one rhythm. Segment bar → 24 → readout → 24 → What You Like → 32 → Your Likes. */
+.st-key-pf_seg{margin:16px 0 24px !important;}
+.profile-wrap.pf .pf-readout{margin:0 0 24px !important;}
+.profile-wrap.pf .pf-title{margin:0 0 12px !important;}
+.profile-wrap.pf .pf-taste .profile-block + .profile-block{margin-top:12px !important;}
+.profile-likes-head{margin:32px 0 4px !important;}
+.profile-likes-copy{margin:0 0 16px !important;}
+.st-key-pf_taste_actions{margin-top:24px !important;}
+/* Privacy: three equal rows; every control vertically centered and flush right; toggle centered too. */
+.st-key-privacy_row_share,.st-key-privacy_row_move,.st-key-privacy_row_reset{min-height:64px !important;display:flex !important;align-items:center !important;}
+.st-key-privacy_card [data-testid="stHorizontalBlock"]{align-items:center !important;width:100% !important;}
+.st-key-privacy_card div[data-testid="stElementContainer"]{margin:0 !important;}
+.st-key-privacy_card div[data-testid="stToggle"]{display:flex !important;justify-content:flex-end !important;align-items:center !important;margin:0 !important;}
+.st-key-privacy_card div[data-testid="stToggle"] label{margin:0 !important;}
+/* Showroom: compact, Netflix-like rhythm so more fits on one screen. */
+[class*="st-key-showroom_controls_"]{margin:0 0 6px !important;}
+[class*="st-key-showroom_controls_"] div[data-testid="stPopover"] button,
+[class*="st-key-showroom_controls_"] div.stButton > button{height:32px !important;min-height:32px !important;}
+[class*="st-key-movie_actions_"]{margin-top:8px !important;}
+[class*="st-key-movie_actions_"] button{height:34px !important;min-height:34px !important;}
+.showroom-row-header{margin:24px 0 8px !important;}
+.showroom-row-header .showroom-row-title{margin:0 0 4px !important;}
+.poster-caption:not(.library-poster-caption){margin:6px 0 0 !important;}
+.ratings,.watch-availability{margin:2px 0 0 !important;line-height:1.3 !important;}
+[class*="st-key-undo_pop_"]{position:static !important;margin:0 !important;}
+[class*="st-key-undo_pop_"] div[data-testid="stPopover"] button{height:32px !important;min-height:32px !important;border-radius:999px !important;padding:0 !important;}
+/* Your Services: quiet movement since your last visit, and your own activity by service. */
+.sf-moved{margin-left:8px;font-size:.76rem;font-weight:600;color:var(--koke);}

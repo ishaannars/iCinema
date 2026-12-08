@@ -75,10 +75,34 @@ def _meaning(query):
     return movies @ (q / norm) if norm else None
 
 
+# Fans tag movies with specific words ("courtroom", "lawyers"), rarely the word a viewer types ("legal").
+# Each typed word also searches the words fans actually use for it.
+MOOD_SYNONYMS = {
+    "legal": ["courtroom", "lawyer", "lawyers", "trial", "court", "attorney", "law", "justice"],
+    "lawyer": ["courtroom", "lawyers", "trial", "court", "attorney", "legal"],
+    "courtroom": ["lawyer", "lawyers", "trial", "court", "attorney", "legal"],
+    "funny": ["comedy", "hilarious", "humor", "witty"],
+    "scary": ["horror", "creepy", "terrifying"],
+    "romantic": ["romance", "love", "relationships"],
+    "sad": ["tearjerker", "emotional", "melancholy"],
+    "heist": ["robbery", "caper", "crime"],
+    "spy": ["espionage", "secret agent"],
+    "space": ["astronaut", "outer space", "sci-fi"],
+    "sports": ["baseball", "football", "boxing", "basketball"],
+    "music": ["musician", "band", "music"],
+}
+
+
+def expand(text):
+    ws = words(text)
+    return " ".join(ws + [x for w in ws for x in MOOD_SYNONYMS.get(w, [])])
+
+
 def scores(query):
     """Match of every movie (rows of data/cf_knn.npz) to the words, or None if no word is known.
-    Fan-tag TF-IDF; if the meaning test passed, half TF-IDF and half word-meaning, exactly as tested."""
-    q = " ".join(words(query))
+    Fan-tag TF-IDF; if the meaning test passed, half TF-IDF and half word-meaning, exactly as tested.
+    Typed words are widened with the words fans use for them (MOOD_SYNONYMS)."""
+    q = expand(query)
     s, m = _scores(q), _meaning(q)
     if m is None:
         return s

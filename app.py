@@ -130,6 +130,9 @@ def profile_snapshot():
         "seen_rating": dict(st.session_state.get("seen_rating") or {}),
         "anon_id": st.session_state.get("anon_id"),
         "analytics_opt_out": bool(st.session_state.get("analytics_opt_out")),
+        "only_mine": bool(st.session_state.get("only_mine")),
+        "sf_last": {k: int(v) for k, v in (st.session_state.get("sf_last") or {}).items()},
+        "sf_prices": {k: float(v) for k, v in (st.session_state.get("sf_prices") or {}).items() if v},
         "last_visit": st.session_state.get("last_visit"),
         "last_shown": list(st.session_state.get("last_shown") or [])[:40],
         "taste_reset_at": st.session_state.get("taste_reset_at"),
@@ -557,6 +560,19 @@ def training_scale():
 CONTENT_WEIGHT, WHATS_NEXT_SIM = _tested_blend_weights()
 
 
+def _content_answers_shipped():
+    try:
+        return bool(json.loads((Path(__file__).parent / "data" / "content_answers_confirm.json").read_text()).get("ships"))
+    except Exception:
+        return False
+
+
+# Option C: the content test with your answers failed (it cost 15% NDCG), so the main rows rank on the fan and
+# order models alone, the simpler option that won. Content still places new releases, feeds the learned ranker,
+# and drives the "More of what you asked for" row, so your answers keep a visible place of their own.
+MAIN_CONTENT_WEIGHT = CONTENT_WEIGHT if _content_answers_shipped() else 0.0
+
+
 _KNOBS = _tested_knobs()
 
 
@@ -616,8 +632,8 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
                 "RP3beta (less mainstream likes)" if _rk is not None and _rk is _cfm._load_rank() and _rk is not _cfm._load() else
                 "item-kNN")
     _p_share = 0.22 if learned.ready else 0.0
-    _fans = round((1 - CONTENT_WEIGHT) * (1 - _p_share) * 100)
-    _cont = round(CONTENT_WEIGHT * (1 - _p_share) * 100)
+    _fans = round((1 - MAIN_CONTENT_WEIGHT) * (1 - _p_share) * 100)
+    _cont = round(MAIN_CONTENT_WEIGHT * (1 - _p_share) * 100)
     _mood_on = bool(_mood_spec().get("mood"))
     _short_cf = _cf_name.split(" (")[0]
     _why_cf = {"EASE": "you’ve rated a lot, and EASE won the test for long histories",
@@ -639,9 +655,9 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
     _mq = _mood_spec()["mood"] if _mood_on else ""
     # The ranker's three fan models, shown on their own lines so every model doing work is visible.
     _fans_n = f"{scale['users']:,}" if isinstance(scale.get("users"), int) else (scale.get("users") or "MovieLens")
-    _inside = ([(True, "Fans like you", "Inside the ranker · item-kNN", "", f"Movies the same {_fans_n} fans loved together."),
-                (True, "Fans with less mainstream likes", "Inside the ranker · RP3beta", "", "A random-walk model that finds less obvious fan favorites."),
-                (True, "Fans with long histories", "Inside the ranker · EASE", "", "Learns from viewers who rated many movies, for detailed profiles.")]
+    _inside = ([(True, "Fans like you", "Inside the ranker · item-kNN", "in ranker", f"Movies the same {_fans_n} fans loved together."),
+                (True, "Fans with less mainstream likes", "Inside the ranker · RP3beta", "in ranker", "A random-walk model that finds less obvious fan favorites."),
+                (True, "Fans with long histories", "Inside the ranker · EASE", "in ranker", "Learns from viewers who rated many movies, for detailed profiles.")]
                if _ltr_on else [])
     from src import seq_model as _seqp
     _order_row = []
@@ -658,25 +674,25 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
         first,
         *_inside,
         *_order_row,
-        (True, "What each movie is like", "Content model · TF-IDF + SVD", f"{_cont}%",
+        (True, "What each movie is like", "Content model · TF-IDF + SVD", f"{_cont}%" if _cont else "in ranker",
          "Matches your answers to each movie’s genres and fan tags."),
         (learned.ready, "Your own choices", f"Personal model · {(learned.model_name if learned.ready else 'logistic regression').lower()}",
          f"{round(_p_share * 100)}%" if learned.ready else "",
          "Trained on your saves and skips, and retrained after each new one." if learned.ready else _personal_need(learned, decisions)),
-        (_nr_on(), "New releases", "Cold-start model · ridge regression", "",
+        (_nr_on(), "New releases", "Cold-start model · ridge regression", "new films" if _nr_on() else "",
          "Places brand-new movies by their director, cast, and studio."),
-        (_tv_on(), "Shows", "TV model · item-kNN + popularity", "",
+        (_tv_on(), "Shows", "TV model · item-kNN + popularity", "shows" if _tv_on() else "",
          "Finds shows loved by fans of your movies."),
         (_mood_on, "Mood search", "Fan-tag TF-IDF", "",
          (f"Using “{_mq[:30]}” right now." if _mq else "Off: your search is a title, not a mood.") if _mood_on
          else "Off until you type a mood in the Showroom."),
-        (odds_model_on(), "Your odds", "Calibration · isotonic regression", "",
+        (odds_model_on(), "Your odds", "Calibration · isotonic regression", "odds" if odds_model_on() else "",
          "Turns each score into a chance you’ll love it, checked against what test viewers did."),
-        (service_fit_passed(), "Your services", "Service fit · expected loves", "",
+        (service_fit_passed(), "Your services", "Service fit · expected loves", "services" if service_fit_passed() else "",
          "Adds up your chance of loving your top picks on each service, to show where your movies are."),
     ]
     _running = sum(1 for it in items if it[0])      # each row is one model; the ranker's three fan models have their own rows
-    _foot = "Weights were set in tests on movie fans the models never saw."
+    _foot = ""
     if _ltr_on:
         _d = _ltr_mod.result() or {}
         if isinstance(_d.get("ndcg_learned"), (int, float)) and isinstance(_d.get("ndcg_current_blend"), (int, float)):
@@ -684,15 +700,17 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
                       f"(NDCG@10 {_d['ndcg_learned']:.3f} vs {_d['ndcg_current_blend']:.3f}).")
     models_html = (
         '<div class="pf-section"><div class="pf-title">Models Active for You</div>'
-        f'<div class="pf-sub">{MODELS_TOTAL} models: {MODELS_TOTAL - 2} pick, 1 sets the odds, 1 fits your services. {_running} are running for you now (filled dot). '
-        'The percent is each model’s weight in your picks.</div>'
+        f'<div class="pf-sub">{MODELS_TOTAL} models: {MODELS_TOTAL - 2} pick, 1 sets the odds, 1 fits your services. '
+        f'{_running} are running for you now (filled dot), and every filled model helps decide what you see: the three fan '
+        'models feed the ranker, the ranker and your recent likes are blended into one score, new releases and shows have '
+        'their own models, then your odds are set.</div>'
         '<div class="pf-models">'
         + "".join(f'<div class="pf-model"><span class="pf-dot{" on" if on else ""}"></span>'
                   f'<div class="pf-model-main"><div class="pf-model-name">{html.escape(name)}</div>'
                   f'<div class="pf-model-tech">{html.escape(tech)}</div></div>'
                   f'<div class="pf-model-share">{share}</div>'
                   f'<div class="pf-model-note">{html.escape(note)}</div></div>' for on, name, tech, share, note in items)
-        + f'</div><div class="pf-foot">{html.escape(_foot)}</div></div>'
+        + '</div></div>'
     )
     if not include_insights:
         # Before the Showroom, keep this page short: the model list opens on tap (it's always on the Profile tab).
@@ -797,8 +815,8 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
                                 "Reshuffles of the test people in which iCinema still beat the most popular movie."))
             proof_html = (
                 '<div class="pf-subtitle">Does It Work?</div>'
-                f'<div class="pf-sub">We hid what {users:,} real movie fans went on to love, gave iCinema just 3 of their likes, '
-                'and checked its picks against what they actually loved.</div>'
+                f'<div class="pf-sub">We tested iCinema on {users:,} real movie fans it had never seen. From just 3 movies each person liked, '
+                'it guessed what they’d love next, and we checked those guesses against what they actually loved.</div>'
                 '<div class="pf-stats pf-proof">' + "".join(_stat(v, t, n) for v, t, n in cards_p) + '</div>'
             )
 
@@ -828,7 +846,7 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
          "item-kNN · RP3beta · EASE · TF-IDF + SVD · gradient boosting · logistic regression"),
         ("Testing", "How it was checked",
          "Before launch, every model was scored on movie fans it had never seen, starting from just 3 likes each. "
-         "Each model is tested against a simpler option. One, the content model, kept a fixed 20% share so your answers count, even though it didn’t beat fans alone; the README says so.",
+         "Each model is tested against a simpler option. When one lost, the simpler option stayed: the content model didn’t beat fans alone, so it no longer adds a fixed share to your main rows; the README lists every result.",
          "held-out viewers · NDCG@10 · Recall@10 · bootstrap significance"),
         ("Showroom", "What you see",
          "Each row has one job, there’s one movie per series, and “chance you’ll love it” is calibrated on test "
@@ -945,7 +963,6 @@ def render_shelf_fragment():
                 st.button(
                     "×",
                     key=f"shelfskip_{i}_{movie.get('tmdb_id') or title}",
-                    help="Haven’t seen it? Show another.",
                     on_click=skip_shelf_movie,
                     args=(i,),
                 )
@@ -1363,7 +1380,8 @@ def _avoid_filter(items, spec):
 
     # Some genres are violent by definition: asked for "nothing too violent", Horror and War always leave, even
     # when fans never wrote the word (Train to Busan, The Wailing slipped through on zero violence tags).
-    always_out = {"violent": {"Horror", "War"}, "gory": {"Horror", "War"}, "scary": {"Horror"}}
+    # Crime joins them (Batman Begins slipped through on few violence tags, as GoodFellas once did).
+    always_out = {"violent": {"Horror", "War", "Crime"}, "gory": {"Horror", "War"}, "scary": {"Horror"}}
     out_genres = set().union(*(always_out.get(w, set()) for w in words))
 
     def _keep(m):
@@ -1530,8 +1548,8 @@ def render_top_result(row_name=None, row_index=None, beside=None):
     answers "How was it?", and the card shrinks to one line so "More Like ..." moves up, re-ranked
     with their answer. Anyone who already told the app (liked or seen) lands on that one line."""
     src = _like_source()
-    if not src:
-        return
+    if not src or st.session_state.get("search_origin") == "search":
+        return      # the button shows movies like X directly; the card opens only from a poster
     ss = st.session_state
     title, year, tid = src.get("title", ""), int(src.get("year") or 0), int(src.get("tmdb_id") or 0)
     ident = (get_movie_identity_batch(((title, year, tid),)) or {}).get(title) or {}
@@ -1551,15 +1569,7 @@ def render_top_result(row_name=None, row_index=None, beside=None):
     name = html.escape(ident.get("display_title") or title)
 
     if (seen or liked) and not asking:
-        # Already answered: one quiet line, so the matches below are the focus.
-        state = ("Loved it" if (liked or rating == 1) else "Not for me" if rating == -1 else "Seen")
-        thumb = f'<img src="{html.escape(poster, quote=True)}" alt="">' if poster.startswith("https://") else ""
-        with st.container(key="shero_done_row"):
-            st.markdown(f'<div class="shero-done">{thumb}<span class="shero-done-title">{name}</span>'
-                        f'<span class="shero-done-state">{html.escape(state)}</span></div>', unsafe_allow_html=True)
-            # Change your answer: the "How was it?" question comes back in place (no hover tooltip).
-            st.button("Change", key="fork_change", on_click=_fork_seen, args=(title,))
-        return
+        return      # already answered: the card steps aside so the matches lead (your answer lives in Seen)
 
     with st.container(key="search_hero"):
         pcol, icol = st.columns([1, 4.2], gap="medium")
@@ -1894,6 +1904,7 @@ def _merged_search(typed, exact_title=None):
 
 def _commit_search(text):
     """Run a search from the live field or a suggestion, then rebuild the Showroom around it."""
+    st.session_state.search_origin = "search"     # the button means "movies like this": the movie's card stays closed
     st.session_state.mood_input = _merged_search(text)
     _apply_mood()
     st.session_state._mood_ver = int(st.session_state.get("_mood_ver") or 0) + 1   # the field shows the tidy text
@@ -1902,6 +1913,7 @@ def _commit_search(text):
 
 def _commit_exact(text, movie=None):
     """A tapped poster: search for exactly that film (title and year), with no typo correction."""
+    st.session_state.search_origin = "tile"       # a poster tap opens that movie with Save / Seen
     if movie and movie.get("title"):
         st.session_state.external_movies.setdefault(movie["title"], dict(movie))
         memo = dict(st.session_state.get("_exact_pick") or {})
@@ -1952,7 +1964,6 @@ def render_search_box():
 
 def _render_live_suggestions(typed):
     """Under the field while typing: "Search for …" first, then up to four movies with posters."""
-    st.button(f"Search “{typed[:60]}”", key="live_search_go", type="primary", on_click=_commit_search, args=(typed,))
     from src.ui.mood_time import parse
     spec = parse(typed)
     q = spec.get("like") or spec.get("mood") or ""
@@ -1962,9 +1973,15 @@ def _render_live_suggestions(typed):
             hits = [m for m in (search_movies(q, 8) or []) if m.get("poster_url")][:6]
         except Exception:
             hits = []
+    # Two actions, each saying what it does: the button finds movies LIKE a title (or searches a mood);
+    # tapping a poster opens THAT movie to save it or mark it seen.
+    exact = next((m for m in hits if str(m.get("title", "")).casefold() == q.strip().casefold()), None)
+    label = f"Movies Like {exact['title'][:50]}" if exact else f"Search “{typed[:60]}”"
+    st.button(label, key="live_search_go", type="primary", on_click=_commit_search, args=(typed,))
     if not hits:
         return
-    st.markdown(f'<div class="live-hits-label">Movies titled “{html.escape(q[:40])}”</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="live-hits-label">Movies titled “{html.escape(q[:40])}”</div>'
+                '<div class="live-hits-hint">Tap a poster to save it or mark it seen.</div>', unsafe_allow_html=True)
     _render_search_tiles(hits[:4], "live_hit", lambda m: (("like " if spec.get("like") else "")
                          + (f'{m["title"]} ({m["year"]})' if m.get("year") else m["title"]), m), _commit_exact)
 
@@ -2148,7 +2165,7 @@ def why_popup_html(payload, movie, reasons, live_rating, availability, match, ro
         "Mood search": (f"Fans describe it as “{_mood_spec().get('mood')}” more than most movies"
                         if _mood_spec().get("mood") else "Fans tag it close to the words you searched"),
     }
-    mix = [(n, t, sh) for n, t, sh in score_mix(payload, CONTENT_WEIGHT) if sh > 0.005]
+    mix = [(n, t, sh) for n, t, sh in score_mix(payload, MAIN_CONTENT_WEIGHT) if sh > 0.005]
     if any(r.get("label") == "Fits your mood" for r in reasons or []):
         # In a mood search, rows are ordered half by your fit and half by the mood model's match (tested blend).
         mix = [(n, t, sh * 0.5) for n, t, sh in mix] + [("Mood search", "fan-tag TF-IDF", 0.5)]
@@ -2200,8 +2217,7 @@ def why_popup_html(payload, movie, reasons, live_rating, availability, match, ro
             + (f'<div class="why-extra" style="display:none"><strong>{html.escape(extra[0])}</strong>'
                + (f' · {html.escape(extra[1])}' if extra[1] else "") + '</div>' if extra else "")
             + f'<details class="why-more-d"><summary>'
-            + (f'Top {max(1, int(_top))}% for you · ' if isinstance((_top := payload.get("fit_top_pct")), (int, float)) else "")
-            + f'{len(_ids)} of {MODELS_TOTAL} models ›</summary>'
+            + f'{len(_ids) - 1} model{"s" if len(_ids) != 2 else ""} picked it · 1 set your odds · {len(_ids)} of {MODELS_TOTAL} ›</summary>'
             + f'<div class="why-out-head">{len(_ids)} models shaped this pick. The other {MODELS_TOTAL - len(_ids)} do other jobs:</div>'
             + "".join(f'<div class="why-out"><span>{html.escape(k)}</span>{html.escape(v)}</div>' for k, v in _sat_out(_ids, payload))
             + '</details>'
@@ -2221,7 +2237,7 @@ def why_this_movie(reasons, rows, payload, movie, availability, fans_reason=None
     if fans_reason:
         add(fans_reason["label"], fans_reason.get("text") or "")
     anchor = next((r["label"] for r in reasons or [] if str(r.get("label", "")).startswith("Loved by fans of")), None)
-    mix = {n: sh for n, _t, sh in score_mix(payload, CONTENT_WEIGHT)}
+    mix = {n: sh for n, _t, sh in score_mix(payload, MAIN_CONTENT_WEIGHT)}
     model_lines = []
     fans_text = rows.get("Fans like you") or rows.get("All models")
     if fans_text:
@@ -2357,11 +2373,11 @@ def render_showroom_card_fragment(row_name, row_index, slot_index):
             )
         if undo_title:
             with undo_col:
-                with st.container(key=f"card_undo_wrap_{row_index}_{slot_index}"):
+                with st.container(key=f"undo_pop_{row_index}_{slot_index}"):
                     with st.popover(":material/undo:", use_container_width=True):
                         st.markdown(f'<div class="rs-line">You skipped {html.escape(str(undo_title)[:40])}.</div>',
                                     unsafe_allow_html=True)
-                        st.button("Bring It Back", key=f"card_undo_{row_index}_{slot_index}_{title}",
+                        st.button("Bring It Back", key=f"undo_back_{row_index}_{slot_index}_{title}",
                                   use_container_width=True, on_click=undo_showroom_slot, args=(row_name, slot_index))
                         if undo_title not in (st.session_state.get("disliked") or set()):
                             # A Skip means "not tonight"; this turns it into "never", a stronger signal.
@@ -2458,8 +2474,8 @@ def _render_services_grid(services):
             on = name in services
             short = _SERVICE_SHORT.get(name, name)
             imgs = [u for u in (logos.get(name) or []) if str(u).startswith("https://")][:3]
-            art = ("".join(f'<img src="{html.escape(u, quote=True)}" alt="">' for u in imgs) if imgs
-                   else f'<span class="svc-word">{html.escape(short)}</span>')
+            art = ("".join(f'<img src="{html.escape(u, quote=True)}" alt="">' for u in imgs[:1]) if imgs
+                   else "")
             with st.container(key=f"svc_tile_{'on_' if on else ''}{i}"):
                 st.markdown(f'<div class="svc-art{" multi" if len(imgs) > 1 else ""}">{art}</div>'
                             f'<div class="svc-name">{html.escape(short)}</div>', unsafe_allow_html=True)
@@ -2536,6 +2552,9 @@ def render_tonight_pick_fragment():
         # Prefer a match not already shown in a row; a row duplicate beats a wrong pick.
         fits = [t for t in on_services if t not in in_rows] + [t for t in on_services if t in in_rows]
     ordered = fits + [t for t in pool if t not in fits]
+    # Under a narrow mood, every close match may already sit in a row. Better a row's best match than "no pick".
+    _row_dupes = [t for t in (st.session_state.get("tonight_pool") or []) if t in payloads and t not in acted]
+    ordered += [t for t in _row_dupes if t not in ordered]
     if services and st.session_state.get("only_mine"):
         ordered = fits          # "Only show movies on my services": Tonight's Show never falls back off-service
 
@@ -2552,8 +2571,8 @@ def render_tonight_pick_fragment():
     if services:
         shown = ", ".join(_SERVICE_SHORT.get(x, x) for x in services[:2]) + (f" +{len(services) - 2}" if len(services) > 2 else "")
         note = (f"{base} on {shown}" if fits else
-                f"Nothing {'like ' + _src['title'] if _src else 'in your top matches'} streams on {shown} right now, "
-                "so here’s the best overall")
+                (f"Nothing {'like ' + _src['title'] if _src else 'in your top matches'} streams on {shown} right now, "
+                 "so here’s the best overall") if ordered else base)
     else:
         note = base
     head, picker = st.columns([3.4, 1.1], gap="medium", vertical_alignment="bottom")
@@ -2571,7 +2590,8 @@ def render_tonight_pick_fragment():
     if not ordered:
         st.caption("Nothing on your services fits right now. Add a service, or turn off “Only show movies on my services.”"
                    if (services and st.session_state.get("only_mine")) else
-                   "No pick available right now. Try adding more services or refreshing.")
+                   (f"Nothing closely matches “{_words}” yet. Try fewer or different words." if _words else
+                    "No pick available right now. Try refreshing."))
         return
 
     title = ordered[0]
@@ -2640,8 +2660,8 @@ def render_tonight_pick_fragment():
         if str(r.get("label", "")).startswith("Loved by fans") and "loved" in t.casefold():
             return " · similar tone too" if "similar tone" in t else ""
         return f" · {t}" if t else ""
-    why_html = "".join(f'<div class="tonight-why"><strong>{html.escape(r["label"])}</strong>{html.escape(_why_text(r))}</div>'
-                       for r in reasons[:1])        # one reason keeps the card compact; the rest live in the popups
+    why_html = "".join(f'<div class="tonight-why"><span class="tonight-why-pill">{html.escape(r["label"])}</span>'
+                       f'{html.escape(_why_text(r))}</div>' for r in reasons[:1])        # one reason keeps the card compact; the rest live in the popups
 
     _love = love_line(_love_pct(payload))
     _love_short = _love.replace("If you watch it: about ", "About ").replace(" chance you'll love it", " chance you’ll love it") if _love else ""
@@ -2687,11 +2707,14 @@ def render_tonight_pick_fragment():
                               on_click=tonight_skip, args=(title, movie))
                 with cols[3]:
                     if last_skip:
-                        st.button("Undo", key=f"tonight_undo_{title}", use_container_width=True, on_click=tonight_undo)
-                with cols[4]:
-                    if last_skip and last_skip not in (st.session_state.get("disliked") or set()):
-                        st.button("Never Show", key=f"tonight_never_{title}", use_container_width=True,
-                                  on_click=never_show_skipped, args=(last_skip,))
+                        with st.container(key=f"undo_pop_tonight"):
+                            with st.popover(":material/undo:", use_container_width=True):
+                                st.markdown(f'<div class="rs-line">You skipped {html.escape(str(last_skip)[:40])}.</div>',
+                                            unsafe_allow_html=True)
+                                st.button("Bring It Back", key=f"tonight_undo_{title}", use_container_width=True, on_click=tonight_undo)
+                                if last_skip not in (st.session_state.get("disliked") or set()):
+                                    st.button("Never Show", key=f"tonight_never_{title}", use_container_width=True,
+                                              on_click=never_show_skipped, args=(last_skip,))
     persist_from_fragment()
     _ver_mark()
 
@@ -2843,6 +2866,13 @@ def _seen_tab():
     persist_from_fragment()
 
 
+def _add_from_services(name):
+    """Add a service from Your Services, and count the tap (no ID) if usage counts are on."""
+    toggle_streaming_service(name)
+    from src.telemetry import count as _count
+    _count(st.session_state, "worth_adding_tap", service=name)
+
+
 def _render_service_fit():
     """Your Services: where the movies you'd most likely love are streaming, and what you've marked Seen there.
     Expected numbers appear only if the service-fit model passed its test; otherwise plain pick counts."""
@@ -2874,33 +2904,145 @@ def _render_service_fit():
     mine = list(st.session_state.get("streaming_services") or [])
     tested = _sf.passed()
 
-    def _row(name, expected, count):
-        val = (f"~{expected:g} you’d likely love" if tested and expected is not None else f"{count} of your top {_sf.TOP_N}")
-        seen_txt = f'<span class="sf-seen">{seen_on[name]} Seen</span>' if seen_on.get(name) else ""
-        return (f'<div class="sf-row"><span class="sf-name">{html.escape(_SERVICE_SHORT.get(name, name))}</span>'
-                f'{seen_txt}<span class="sf-pill">{html.escape(val)}</span></div>')
+    # Plain sentences whose numbers add up: the first service shows all its matches, each next one only the
+    # ones it adds, so the bold numbers sum to the headline. Order comes from the tested model. Money appears
+    # only from prices you type (saved with your profile).
+    short = lambda n: _SERVICE_SHORT.get(n, n)
+    top_titles = [t for t, _c in picks]
+    n_top = len(top_titles)
+    counts = {n: cnt for n, _e, cnt in rows}
+    yours = [r for r in rows if r[0] in mine] if mine else []
+    covered, adds = set(), {}
+    for n, _e, _c in yours:
+        here = {t for t in top_titles if on(cache.get(t), n)}
+        adds[n] = len(here - covered)
+        covered |= here
+    watchable = len(covered)
+    unlock = {n: sum(1 for t in top_titles if t not in covered and on(cache.get(t), n)) for n, _e, _c in rows}
+    others = sorted([r for r in rows if r[0] not in mine and not r[0].startswith("Free") and unlock.get(r[0], 0) > 0],
+                    key=lambda r: -unlock[r[0]])[:4]
+    prices = dict(st.session_state.get("sf_prices") or {})
+    per = {n: prices[n] / counts[n] for n in mine if prices.get(n) and counts.get(n)}
+    lead = (f"Of the {n_top} movies iCinema ranks highest for you, <strong>{watchable}</strong> stream on your services."
+            if mine else f"Choose your services to see how many of your top {n_top} matches you can watch.")
+    # A mirror of your activity: how your matches moved since your last visit (your saves and skips reshape them).
+    if "sf_baseline" not in st.session_state:
+        st.session_state.sf_baseline = dict(st.session_state.get("sf_last") or {})
+    base = st.session_state.sf_baseline
+    moved = {n: counts.get(n, 0) - base[n] for n in counts if n in base and counts.get(n, 0) != base[n]}
+    st.session_state.sf_last = {n: counts.get(n, 0) for n in counts}
+    st.markdown('<div class="sf-head"><div class="pf-title">Your Services</div>'
+                f'<div class="sf-lead">{lead}</div></div>', unsafe_allow_html=True)
 
-    head = ('<div class="pf-title">Your Services</div>'
-            '<div class="pf-sub">Where the movies you’d most likely love are streaming.</div>')
-    yours = [r for r in rows if r[0] in mine] if mine else rows
-    others = [r for r in rows if mine and r[0] not in mine and r[2] > 0][:3]
-    body = "".join(_row(*r) for r in yours)
-    st.markdown(f'<div class="profile-wrap pf pf-one sf"><div class="pf-section">{head}<div class="sf-list">{body}</div></div></div>',
-                unsafe_allow_html=True)
-    if others:
-        st.markdown('<div class="sf-k">Not on your list</div>', unsafe_allow_html=True)
-        for i, (name, expected, count) in enumerate(others):
-            with st.container(key=f"sf_other_{i}"):
-                c1, c2 = st.columns([5, 1], vertical_alignment="center")
-                with c1:
-                    st.markdown(_row(name, expected, count), unsafe_allow_html=True)
-                with c2:
+    def _see(name):
+        all_here = [(t, c) for t, c in picks if on(cache.get(t), name)]
+        here = sorted(all_here, key=lambda tc: -(tc[1] or 0))[:5]
+        avg = [c for _t, c in all_here if isinstance(c, (int, float))]
+        typical = int(sum(avg) / len(avg) * 100 // 5 * 5) if avg else None
+        with st.popover("See Them", use_container_width=True):
+            st.markdown(f'<div class="rs-title">Your matches on {html.escape(short(name))}</div>'
+                        + (f'<div class="rs-line">On average, about a {typical}% chance you’ll love each one.</div>'
+                           if typical is not None else "")
+                        + "".join(f'<div class="sf-movie"><span>{html.escape(t)}</span>'
+                                  f'<span class="sf-chance">{int((c or 0) * 100 // 5 * 5)}%</span></div>' for t, c in here)
+                        + '<div class="rs-line">% = the models’ odds you’ll love it.</div>', unsafe_allow_html=True)
+
+    def _svc(name, line, frac):
+        return (f'<div class="sf-svc"><div class="sf-name">{html.escape(short(name))}</div>'
+                f'<div class="sf-line">{line}</div>'
+                f'<div class="sf-bar"><span style="width:{max(2, min(100, round(frac * 100)))}%"></span></div></div>')
+
+    for i, (name, _e, _c) in enumerate(yours if mine else rows[:5]):
+        if mine and i > 0:
+            before = " or ".join(short(r[0]) for r in yours[:i])
+            line = (f"<strong>{counts.get(name, 0)}</strong> matches · "
+                    + (f"{adds[name]} not on {html.escape(before)}" if adds[name] else f"all also on {html.escape(before)}"))
+        else:
+            line = f"<strong>{counts.get(name, 0)}</strong> matches"
+        if name in moved:
+            d = moved[name]
+            line += f' <span class="sf-moved">{"▲" if d > 0 else "▼"} {abs(d)} since your last visit</span>'
+        with st.container(key=f"sf_row_{i}"):
+            cols = st.columns([5, 1.2] if mine else [5, 1.2, 1], vertical_alignment="center")
+            with cols[0]:
+                st.markdown(_svc(name, line, counts.get(name, 0) / max(1, n_top)), unsafe_allow_html=True)
+            with cols[1]:
+                _see(name)
+            if not mine:
+                with cols[2]:
                     st.button("Add", key=f"sf_add_{i}", on_click=toggle_streaming_service, args=(name,), use_container_width=True)
-    st.markdown('<div class="sf-foot">' + (
-        f"Movies only · US. Expected loves: your top {_sf.TOP_N} picks, each counted by its chance you’ll love it. "
-        "It predicts loving, not watching."
-        if tested else f"Movies only · US. Counts of your top {_sf.TOP_N} picks on each service. Seen counts come from what you marked Seen.")
-        + '</div>', unsafe_allow_html=True)
+    if mine and others:
+        st.markdown('<div class="sf-k">Worth Adding</div>', unsafe_allow_html=True)
+        for k, (name, _e, _c) in enumerate(others):
+            with st.container(key=f"sf_row_{100 + k}"):
+                c1, c2, c3 = st.columns([5, 1.2, 1], vertical_alignment="center")
+                with c1:
+                    st.markdown(_svc(name, f"<strong>{unlock[name]}</strong> new matches", unlock[name] / max(1, n_top)),
+                                unsafe_allow_html=True)
+                with c2:
+                    _see(name)
+                with c3:
+                    st.button("Add", key=f"sf_add_{100 + k}", on_click=_add_from_services, args=(name,), use_container_width=True)
+    free_names = [n for n in STREAMING_SERVICES if n.startswith("Free")]
+    free_hits = [t for t in top_titles if any(on(cache.get(t), n) for n in free_names)]
+    if free_hits and free_names:
+        # Saving money without cancelling anything: matches you can watch free, with ads.
+        st.markdown('<div class="sf-k">Free for You</div>', unsafe_allow_html=True)
+        with st.container(key="sf_row_free"):
+            c1, c2 = st.columns([5, 1.2], vertical_alignment="center")
+            with c1:
+                st.markdown(_svc(free_names[0], f"<strong>{len(free_hits)}</strong> of your matches are free with ads",
+                                 len(free_hits) / max(1, n_top)), unsafe_allow_html=True)
+            with c2:
+                _see(free_names[0])
+    if mine:
+        # Where your own list and history are: what you saved and what you marked Seen, by service.
+        saved_titles = list(st.session_state.get("saved") or [])
+        need = tuple((t, int((resolve_history_movie(t) or {}).get("year") or 0)) for t in saved_titles if t not in cache)
+        if need:
+            try:
+                cache.update(get_watch_availability_batch(need, "US") or {})
+                st.session_state.showroom_watch_cache = cache
+            except Exception:
+                pass
+        def _where(titles):
+            parts = [(short(n), sum(1 for t in titles if on(cache.get(t), n))) for n in mine]
+            return " · ".join(f"{k} on {html.escape(s)}" for s, k in parts if k)
+        sv, sn = _where(saved_titles), _where(seen)
+        if sv or sn:
+            st.markdown('<div class="sf-k">From Your Activity</div><div class="sf-money">'
+                        + (f'<div>Saved: <strong>{sv}</strong></div>' if sv else "")
+                        + (f'<div>Seen: <strong>{sn}</strong></div>' if sn else "")
+                        + '</div>', unsafe_allow_html=True)
+    if mine and per:
+        total = sum(prices[n] for n in mine if prices.get(n))
+        best = min(per, key=per.get)
+        st.markdown('<div class="sf-k">Your Money</div><div class="sf-money">'
+                    f'<div><strong>${total:,.2f} a month</strong> · about ${total / max(1, watchable):.2f} per match</div>'
+                    f'<div>Best value: <strong>{html.escape(short(best))}</strong> · {counts.get(best, 0)} matches for '
+                    f'${prices[best]:,.2f}</div></div>', unsafe_allow_html=True)
+    if mine:
+        with st.container(key="sf_prices_wrap"):
+            with st.popover("Edit What You Pay" if per else "Add What You Pay"):
+                st.markdown('<div class="rs-title">What you pay each month</div>'
+                            '<div class="rs-line">Optional, and saved with your profile in this browser. Leave a service '
+                            'blank if it comes free with another plan.</div>', unsafe_allow_html=True)
+                for n in mine:
+                    v = st.number_input(short(n), min_value=0.0, max_value=200.0, step=1.0, format="%.2f",
+                                        value=(float(prices[n]) if prices.get(n) else None), placeholder="e.g. 15.49",
+                                        key=f"sf_price_{n}")
+                    prices[n] = v or None
+                st.session_state.sf_prices = {k2: v2 for k2, v2 in prices.items() if v2}
+        with st.container(key="sf_only_mine"):
+            # Its own key (the Showroom's switch also draws this run); it writes the shared setting.
+            st.toggle("Only show movies on my services in the Showroom", value=bool(st.session_state.get("only_mine")),
+                      key="only_mine_profile",
+                      on_change=lambda: st.session_state.update(only_mine=bool(st.session_state.get("only_mine_profile"))))
+    st.markdown(('<div class="sf-proof"><span class="pf-dot on"></span>We tested this on 3,000 movie fans. The service it '
+                 'put first held the most of their later favorites 36 times in 100, versus 28 for the biggest catalog and '
+                 '36 for the most popular service.</div>' if tested else "")
+                + '<div class="sf-foot">Movies only, in the US. It updates as you save and skip, and it predicts movies '
+                  'you’d love, not what you’ll watch.</div>', unsafe_allow_html=True)
 
 
 @st.fragment
@@ -2953,10 +3095,10 @@ def render_profile_tab():
                 with ctl:
                     with st.container(key="privacy_link"):
                         with st.popover("Get Link", use_container_width=True):
-                            st.markdown('<div class="why-pop-head" style="font-size:1rem">Open this link on your other device</div>'
-                                        '<div class="why-pop-line">Anyone with the link can load this profile, so share it only with yourself.</div>',
+                            st.markdown('<div class="rs-title">Open this link on your other device</div>'
+                                        '<div class="rs-line">Anyone with the link can load this profile, so keep it to yourself.</div>',
                                         unsafe_allow_html=True)
-                            st.code(f"https://{_host}/?p={_encode_profile_link(profile_snapshot())}", language=None)
+                            st.code(f"https://{_host}/?p={_encode_profile_link(profile_snapshot())}", language=None, wrap_lines=True)
             st.markdown('<div class="pc-hr"></div>', unsafe_allow_html=True)
             with st.container(key="privacy_row_reset"):
                 txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
@@ -2972,7 +3114,7 @@ def render_profile_tab():
                             if st.button("Reset", key="reset_profile_tab"):
                                 reset_profile_state()
                                 st.rerun(scope="app")
-        st.markdown('<div class="pc-footer">Everything stays in this browser. No account, nothing personal. Usage counts are visits '
+        st.markdown('<div class="pc-footer">iCinema never sells personal information. Everything stays in this browser. No account, nothing personal. Usage counts are visits '
                     'and saves with a random ID, never titles, names, email, or location. The link carries your likes, saves, '
                     'and answers, so keep it to yourself.</div>', unsafe_allow_html=True)
 
@@ -3295,7 +3437,7 @@ def _render_showroom(p):
                             cf=(1-_seq_w)*cf+_seq_w*float(_seq_vec[_si])   # tested blend: shipped ranking + liked-next
                     ml_context["cf_affinity"]=cf if cf is not None else 0.5
                     if cf is not None:
-                        base=CONTENT_WEIGHT*base+(1-CONTENT_WEIGHT)*cf
+                        base=MAIN_CONTENT_WEIGHT*base+(1-MAIN_CONTENT_WEIGHT)*cf
                         cf_by_title[movie["title"]]=cf
                     learned_probability=predict_success(learning_result,ml_context)
                     if learned_probability is not None:
@@ -3455,7 +3597,7 @@ def _render_showroom(p):
                 cf_b=cf_affinity(movie,cf_user_knn)
                 b_ctx["cf_affinity"]=cf_b if cf_b is not None else 0.5
                 if cf_b is not None:
-                    b_base=CONTENT_WEIGHT*b_base+(1-CONTENT_WEIGHT)*cf_b
+                    b_base=MAIN_CONTENT_WEIGHT*b_base+(1-MAIN_CONTENT_WEIGHT)*cf_b
                 b_learned=predict_success(learning_result,b_ctx)
                 if b_learned is not None:
                     b_base=0.78*b_base+0.22*b_learned
@@ -3800,6 +3942,8 @@ def _render_showroom(p):
                         f'<div class="row-model-note">{html.escape(note)}</div></div>', unsafe_allow_html=True)
 
         def _draw_cards(key, cells):
+            _slots = st.session_state.get("showroom_slots") or {}
+            cells = [c for c in cells if _slots.get(_showroom_slot_key(c[0], c[2]))] or cells   # no empty gaps at the left
             with st.container(key=f"showroom_swipe_{key}"):
                 cols = st.columns(4)
                 for c, (rname, rindex, slot) in enumerate(cells[:4]):

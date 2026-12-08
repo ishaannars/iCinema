@@ -134,8 +134,9 @@ Every idea had to beat what was already shipping, on viewers the models never sa
 | Idea | Result on held-out viewers | Decision |
 |---|---|---|
 | "More like X": re-rank fans' picks with genres and fan tags, minus a popularity discount | NDCG@10 0.085 vs 0.099 for fans alone (95% CI −0.017 to −0.011); it lost in every popularity band, niche fans included | Kept fans alone |
-| Content model (TF-IDF + SVD) at a fixed 20% of each pick | Adding content did not beat fans alone on validation viewers (`tools/claims_audit.py` reads `data/blend_results.json`) | Kept at 20% on purpose, so your genre and "more of" answers shape picks. A product choice, not an accuracy gain |
-| Content with your Step 2 genre answers (20% of each pick) | On 3,000 fresh viewers, picks matched the stated genres far more (94% of the top 10 vs 65%), but NDCG@10 fell 15% (0.070 vs 0.082, 95% CI −0.018 to −0.007). The answers carried real signal (72% of future loves were in those genres vs 63% by chance), so the test counted | Did not earn its 20% as accuracy. Kept for control: your answers visibly steer the picks. A lower weight is a new question for a future test, rule written first |
+| Content model (TF-IDF + SVD) at a fixed 20% of each pick | Adding content did not beat fans alone on validation viewers, and with your Step 2 genre answers it cost 15% NDCG (`data/content_answers_confirm.json`) | Removed from the main rows (option C): they rank on the fan and order models alone. Content still places new releases, feeds the learned ranker, and drives the "More of what you asked for" row |
+| Content with your Step 2 genre answers (20% of each pick) | On 3,000 fresh viewers, picks matched the stated genres far more (94% of the top 10 vs 65%), but NDCG@10 fell 15% (0.070 vs 0.082, 95% CI −0.018 to −0.007). The answers carried real signal (72% of future loves were in those genres vs 63% by chance), so the test counted | Moved out of the main rows (option C): your answers now drive their own row, "More of what you asked for" |
+| Service fit vs the most popular service | Service fit named the service holding a viewer's most future loves 36% of the time vs 28% for the biggest catalog (the pre-registered baseline, +26%, CI above zero), so it shipped. It tied a simpler guess, always naming the most popular service (36%) | Shipped on its rule; the tie is stated here. Its value is ranking your own services for you. A follow-up on less mainstream viewers is next |
 | Show odds: a calibrated "chance you'll love it" for shows, like movies have | Failed its validity check before odds could count. On 5,000 held-out Amazon reviewers, the show ranking could not tell loved shows from the rest of the shows they rated (AUC 0.498, 95% CI low 0.483). 90% of show ratings were 4+ stars, so there was almost nothing to separate | Show cards show their rank ("#1 for you"), never a percent |
 | Hidden Gems row: 28% weight on how little-known a movie is | 1.1% of the row's top 10 were loved, vs 12.5% when your fit decides the order | Fit decides the order |
 | Critically Acclaimed row: 30% weight on critics' score | 49.5% vs 52.0% loved in the top 10 with fit deciding the order | Fit decides the order |
@@ -273,6 +274,21 @@ The people who pay for discovery problems are the streaming services: hard disco
 ## Stack
 
 Python · Streamlit · scikit-learn · NumPy · SciPy · MovieLens · TMDB · OMDb
+
+## Licenses and business
+
+**Today iCinema is free and non-commercial**, which is what its data licenses allow: MovieLens may not be used
+for revenue without permission from GroupLens (the University of Minnesota licenses it commercially), and TMDB
+requires a separate written agreement for any commercial use (its where-to-watch data comes from JustWatch).
+
+**Who would pay, in order:**
+1. **Smaller and free-with-ads services, through referrals.** "Worth Adding" in Your Services is the moment a
+   viewer adds a service for a reason ("6 new matches"). Those taps are counted with no ID, only if usage counts are on.
+2. **Aggregate demand insights, at scale.** Group totals only (for example, how many people would love movies they
+   can't watch on a service), with minimum group sizes. iCinema never sells personal information.
+
+**Before any revenue:** commercial agreements with TMDB (and JustWatch), a MovieLens license or retraining on
+iCinema's own opted-in data, a privacy policy and terms, and a lawyer's review.
 
 ## Data and credits
 

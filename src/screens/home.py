@@ -37,10 +37,12 @@ def _services_row():
     except Exception:
         logos = {}
     pills = []
-    for n in (x for x in STREAMING_SERVICES if not x.startswith("Free")):
-        # Names only: logo images from data providers can lag a rebrand; a name is always current.
-        pills.append(f'<span class="home-svc">{html.escape(SERVICE_NAMES.get(n, n))}</span>')
-    pills.append('<span class="home-svc">Free with Ads</span>')
+    for n in STREAMING_SERVICES:
+        # The service's current logo from TMDB's live provider list (JustWatch data), then its current name.
+        url = next((u for u in (logos.get(n) or []) if str(u).startswith("https://")), None)
+        img = f'<img class="home-svc-logo" src="{html.escape(url, quote=True)}" alt="">' if url else ""
+        label = "Free with Ads" if n.startswith("Free") else SERVICE_NAMES.get(n, n)
+        pills.append(f'<span class="home-svc">{img}{html.escape(label)}</span>')
     return f'<div class="home-svcs"><span class="home-svcs-k">Works with</span>{"".join(pills)}</div>'
 
 
@@ -68,15 +70,18 @@ def render_home(ctx):
 
     # Minimal, wabi-sabi: the problem in one quiet line, the promise, one sentence, the button, one proof line.
     # Every number is read from the result files.
-    st.markdown('<div class="home-problem">US viewers spend 12 minutes deciding what to watch.</div>'
-                '<div class="hero-title">Your next favorite movie,<br>on any service.</div>'
+    st.markdown('<div class="hero-title">Your next favorite movie,<br>on any service.</div>'
+                '<div class="home-problem">US viewers spend 12 minutes deciding what to watch.</div>'
                 '<div class="hero-subtitle">iCinema ranks movies across every streaming app by how likely you are to love them.</div>',
                 unsafe_allow_html=True)
     st.button("Start Personalizing →", type="primary", key="start_personalizing", on_click=ctx["go"], args=("shelf",))
-    st.markdown('<div class="home-free">Free · No account · Nothing personal stored</div>', unsafe_allow_html=True)
+    st.markdown('<div class="home-free">' + "".join(f'<span class="home-free-pill">{t}</span>'
+                for t in ("Free", "No account", "Nothing personal stored")) + '</div>', unsafe_allow_html=True)
 
     # One proof line with its baseline (the headline and subtitle carry the promise; no pillar pills).
     who = f"{int(tested):,} movie fans" if isinstance(tested, (int, float)) else "movie fans the models never saw"
+    if not isinstance(lift, (int, float)) and both and poph:
+        lift = (cfh / poph - 1) * 100          # same numbers as Profile's "8.0% vs 5.4%"
     proof = (f"Tested on {who}: first picks loved {lift:.0f}% more often than the most popular movie."
              if isinstance(lift, (int, float)) else "")
     if proof:

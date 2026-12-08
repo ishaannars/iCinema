@@ -42,7 +42,7 @@ def test_every_part_of_the_search_has_one_rule():
 def test_undo_is_not_in_the_pill_row():
     src = _app_src()
     assert "st.columns([2.75,0.62,0.90]" not in src      # the old three-column pill row with Undo inside it
-    assert "card_undo_" in src
+    assert "undo_back_" in src
 
 
 def test_a_movie_typed_with_a_length_keeps_both():
@@ -291,7 +291,7 @@ def test_avoiding_violence_is_never_quietly_undone():
 
 def test_home_says_what_it_does_first():
     src = (ROOT / "src" / "screens" / "home.py").read_text()
-    assert "Your next favorite movie" in src and "Free · No account" in src
+    assert "Your next favorite movie" in src and "home-free-pill" in src and '"No account"' in src
     assert "ranks movies across every streaming app" in src          # the promise in one sentence (no pillar pills)
     assert "taste" not in src.lower().replace("taste_", "")          # the word stays out of iCinema copy
     assert '"Max": "HBO Max"' in src and '"Apple TV+": "Apple TV"' in src
@@ -317,9 +317,10 @@ def test_a_looked_up_movie_keeps_its_own_picture_everywhere():
     assert '_art_for' in _fn_src("app.py", "_art_for") and "tmdb:" in _fn_src("app.py", "_art_for")
 
 
-def test_front_page_service_pills_are_names_only():
+def test_front_page_service_pills_show_current_logos():
+    """Each service pill shows its logo from TMDB's live provider list (so a rebrand updates by itself) and its name."""
     body = _fn_src("src/screens/home.py", "_services_row")
-    assert "<img" not in body
+    assert "service_logos()" in body and "home-svc-logo" in body and 'startswith("https://")' in body
 
 
 def test_front_page_model_claim_is_counted_from_result_files():
@@ -335,7 +336,7 @@ def test_horror_and_war_always_leave_under_nothing_too_violent():
     """Caught by the smoke test: Train to Busan and The Wailing showed under "Nothing too violent" because fans
     never tagged them "violence". Horror and War now leave on genre alone."""
     body = _fn_src("app.py", "_avoid_filter")
-    assert "always_out" in body and '"violent": {"Horror", "War"}' in body and "_genres(m) & out_genres" in body
+    assert "always_out" in body and '"violent": {"Horror", "War", "Crime"}' in body and "_genres(m) & out_genres" in body
 
 
 def test_value_proposition_is_on_every_surface():
@@ -383,7 +384,7 @@ def test_batch97_feedback():
     mood = _fn_src("app.py", "_render_showroom")
     assert "_clash_words" in mood and "return hit+near" in mood
     src = _app_src()
-    assert "card_undo_wrap_" in src and "def render_profile_tab():" in src and "render_profile_tab()" in src
+    assert "undo_pop_" in src and "def render_profile_tab():" in src and "render_profile_tab()" in src
     assert "ready-pill" in (ROOT / "src" / "screens" / "ready.py").read_text()
     assert "home-pill" not in (ROOT / "src" / "screens" / "home.py").read_text()   # pillar pills removed (Batch 98)
 
@@ -400,7 +401,7 @@ def test_service_fit_shows_numbers_only_when_tested():
     """Your Services: expected loves per service appear only if the service-fit model passed its test;
     otherwise plain pick counts. It is worded as loving, never watching."""
     src = _fn_src("app.py", "_render_service_fit")
-    assert "tested = _sf.passed()" in src and "you’d likely love" in src and "predicts loving, not watching" in src
+    assert "tested = _sf.passed()" in src and "Worth Adding" in src and "not what you’ll watch" in src
     from src.service_fit import fit
     rows = fit([("A", .6), ("B", .5)], {"A": {"p": ["n"]}, "B": {"p": ["n", "h"]}}, ["n", "h"],
                lambda a, name: name in ((a or {}).get("p") or []))
@@ -413,4 +414,19 @@ def test_popup_bars_add_up_and_services_ignore_searches():
     src = _app_src()
     assert "why-model-count" in src and "for n, t, sh in mix[:5]" in src
     assert "st.session_state.sf_base=dict(payloads)" in src and 'st.session_state.get("sf_base")' in src
-    assert "Movies only · US" in src
+    assert "Movies only, in the US" in src      # the footnote, in a plain sentence
+
+
+def test_search_actions_and_short_rows():
+    """The button says "Movies Like X" when a title matches; a poster opens that movie; "Search X" opens no
+    card; rows with fewer than 4 cards start at the left; Tonight's Show never says "best overall" over nothing."""
+    src = _app_src()
+    assert 'f"Movies Like {exact' in src and "Tap a poster to save it or mark it seen." in src
+    assert 'st.session_state.get("search_origin") == "search"' in src and "shero_done_row" not in src
+    assert "no empty gaps at the left" in src and "_row_dupes" in src
+
+
+def test_moods_use_the_words_fans_use():
+    from src.mood import expand
+    q = expand("legal")
+    assert "courtroom" in q and "lawyer" in q and q.startswith("legal")
