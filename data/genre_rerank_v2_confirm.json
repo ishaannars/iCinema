@@ -1,0 +1,55 @@
+{
+ "question": "stronger genre re-rank, strength chosen on validation viewers",
+ "validation": [
+  {
+   "lambda": 0.05,
+   "viewers": 3000,
+   "validity_signal_ci_low": 0.1561,
+   "ndcg_fans": 0.0795,
+   "ndcg_rerank": 0.0798,
+   "ndcg_diff_ci95": [
+    -0.0006,
+    0.0013
+   ],
+   "noninferiority_bound": -0.0016,
+   "genre_share_fans": 0.6416,
+   "genre_share_rerank": 0.7064,
+   "genre_gain": 0.0648,
+   "passes": false
+  },
+  {
+   "lambda": 0.1,
+   "viewers": 3000,
+   "validity_signal_ci_low": 0.1561,
+   "ndcg_fans": 0.0795,
+   "ndcg_rerank": 0.0798,
+   "ndcg_diff_ci95": [
+    -0.0011,
+    0.0016
+   ],
+   "noninferiority_bound": -0.0016,
+   "genre_share_fans": 0.6416,
+   "genre_share_rerank": 0.7645,
+   "genre_gain": 0.1229,
+   "passes": true
+  }
+ ],
+ "chosen_lambda": 0.1,
+ "test": {
+  "lambda": 0.1,
+  "viewers": 3000,
+  "validity_signal_ci_low": 0.1607,
+  "ndcg_fans": 0.0826,
+  "ndcg_rerank": 0.0834,
+  "ndcg_diff_ci95": [
+   -0.0005,
+   0.0022
+  ],
+  "noninferiority_bound": -0.0017,
+  "genre_share_fans": 0.6403,
+  "genre_share_rerank": 0.7638,
+  "genre_gain": 0.1235,
+  "passes": true
+ },
+ "ships": true
+}
