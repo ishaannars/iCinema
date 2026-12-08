@@ -6212,3 +6212,15 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 [class*="st-key-undo_pop_"] div[data-testid="stPopover"] button{height:32px !important;min-height:32px !important;border-radius:999px !important;padding:0 !important;}
 /* Your Services: quiet movement since your last visit, and your own activity by service. */
 .sf-moved{margin-left:8px;font-size:.76rem;font-weight:600;color:var(--koke);}
+
+/* Apple tap targets: on phones every card control is at least 44px tall, even with the compact desktop rhythm. */
+@media (max-width:640px){
+    [class*="st-key-showroom_controls_"] div[data-testid="stPopover"] button,
+    [class*="st-key-showroom_controls_"] div.stButton > button,
+    [class*="st-key-movie_actions_"] button,
+    [class*="st-key-tonight_actions_"] button,
+    [class*="st-key-undo_pop_"] div[data-testid="stPopover"] button,
+    [class*="st-key-sf_row_"] div[data-testid="stPopover"] button,
+    [class*="st-key-sf_add_"] button,
+    .st-key-sf_prices_wrap button{height:44px !important;min-height:44px !important;}
+}

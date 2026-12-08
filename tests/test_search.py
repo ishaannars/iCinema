@@ -430,3 +430,9 @@ def test_moods_use_the_words_fans_use():
     from src.mood import expand
     q = expand("legal")
     assert "courtroom" in q and "lawyer" in q and q.startswith("legal")
+
+
+def test_genre_lift_reads_its_result_file():
+    """Option D2 shipped by its pre-written rule; the app applies it only when the result file says ships."""
+    src = _app_src()
+    assert "genre_rerank_v2_confirm.json" in src and '_d2.get("ships")' in src and "objective+=_genre_lift" in src

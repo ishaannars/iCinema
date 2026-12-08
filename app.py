@@ -3406,6 +3406,21 @@ def _render_showroom(p):
             return True
 
 
+        # Option D2 (shipped by its pre-written rule): a light lift for movies in the genres you chose in Step 2,
+        # strength chosen on validation viewers and confirmed on fresh ones (data/genre_rerank_v2_confirm.json).
+        try:
+            _d2 = json.loads((Path(__file__).parent / "data" / "genre_rerank_v2_confirm.json").read_text())
+            _genre_lift = float(_d2.get("chosen_lambda") or 0.0) if _d2.get("ships") else 0.0
+        except Exception:
+            _genre_lift = 0.0
+        _stated = {str(g).casefold() for g in (st.session_state.get("genres") or [])}
+
+        def _in_stated(m):
+            gs = m.get("genres") or m.get("genre") or ""
+            gs = [gs] if isinstance(gs, str) else list(gs)
+            names = {x.strip().casefold() for g in gs for x in str(g).replace("|", ",").split(",") if x.strip()}
+            return bool(names & _stated)
+
         def _row_candidates(row_name, already_used):
             available=[item for item in ranked if item[1]["title"] not in already_used]
             scored=[]
@@ -3468,6 +3483,8 @@ def _render_showroom(p):
                     objective=(0.75-_w)*base+0.25*seren+_w*section
                 # Freshness for returning viewers: discount ignored repeats, lightly vary near-ties.
                 objective-=FATIGUE_STEP*min(fatigue.get(movie["title"],0),FATIGUE_CAP)
+                if _genre_lift and _stated and row_name not in ADAPTIVE_ROWS and _in_stated(movie):
+                    objective+=_genre_lift   # scores sit on a 0–1 range, so this matches the tested strength
                 objective+=VARIETY_SPREAD*visit_variety(movie["title"])
                 scored.append((objective,base,display_match,movie))
 
