@@ -201,9 +201,15 @@ def main():
         print(f"{'Search: tap a poster':<28} SKIP (no TMDB key, so no poster suggestions)")
     else:
         tiles[0].click().run()
-        picked = bool(at.session_state["_exact_pick"]) if "_exact_pick" in at.session_state else False
-        print(f"{'Search: tap a poster':<28} {'OK' if picked and not at.exception else 'ERROR: the tap did not open the movie'}")
-        ok &= picked and not at.exception
+        opened = bool(at.session_state["search_pick"]) if "search_pick" in at.session_state else False
+        print(f"{'Search: tap a poster':<28} {'OK' if opened and not at.exception else 'ERROR: the tap did not open the movie card'}")
+        ok &= opened and not at.exception
+        adj = [b for b in at.button if b.key == "pick_adjust"]
+        if adj:
+            adj[0].click().run()
+            picked = bool(at.session_state["_exact_pick"]) if "_exact_pick" in at.session_state else False
+            print(f"{'Search: adjust showroom':<28} {'OK' if picked and not at.exception else 'ERROR: Adjust My Showroom did nothing'}")
+            ok &= picked and not at.exception
     at.session_state["_smoke_typed"] = None
     at.session_state["mood_active"] = ""
     at.session_state["mood_input"] = ""

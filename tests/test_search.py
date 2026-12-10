@@ -263,7 +263,7 @@ def test_show_cards_print_a_percent_only_when_calibrated():
 
 def test_profile_shows_one_section_at_a_time():
     src = _app_src()
-    assert '["Your Likes", "Your Services", "How It Works", "Privacy"]' in src and "Reset your profile?" in src
+    assert '["Your Likes", "Your Services", "How It Works", "Privacy"]' in src and "Clear your likes, saves, Seen, and answers" in src
     assert '"Edit My Likes"' not in src
 
 
@@ -401,7 +401,7 @@ def test_service_fit_shows_numbers_only_when_tested():
     """Your Services: expected loves per service appear only if the service-fit model passed its test;
     otherwise plain pick counts. It is worded as loving, never watching."""
     src = _fn_src("app.py", "_render_service_fit")
-    assert "tested = _sf.passed()" in src and "Worth Adding" in src and "Price / month" in src
+    assert "_plan_passed()" in src and "Also Has Your Top Picks" in src and "Clear choice" in src and "Close call" in src
     from src.service_fit import fit
     rows = fit([("A", .6), ("B", .5)], {"A": {"p": ["n"]}, "B": {"p": ["n", "h"]}}, ["n", "h"],
                lambda a, name: name in ((a or {}).get("p") or []))
@@ -421,7 +421,7 @@ def test_search_actions_and_short_rows():
     """The button says "Movies Like X" when a title matches; a poster opens that movie; "Search X" opens no
     card; rows with fewer than 4 cards start at the left; Tonight's Show never says "best overall" over nothing."""
     src = _app_src()
-    assert 'f"Movies Like {exact' in src and "Tap a poster to save it or mark it seen." in src
+    assert "Adjust My Showroom" in src and "_pick_search_movie" in src and "Save to Watch" in src
     assert 'st.session_state.get("search_origin") == "search"' in src and "shero_done_row" not in src
     assert "no empty gaps at the left" in src and "_row_dupes" in src
 
@@ -443,7 +443,7 @@ def test_final5_honesty_and_consistency():
     same pill row; a Seen "Loved it" becomes a like; Your Money compares value only across priced services."""
     src = _app_src()
     assert "_fu = _fans_usable()" in src and "Like one older favorite" in src
-    assert "if len(priced) >= 2:" in src and "from_price" in src
+    assert "from_price(cand, ads)" in src and "len(adds[n]) >= 5" in src
     cards = (ROOT / "src" / "ui" / "cards.py").read_text()
     assert '"TMDB {' not in cards and "Viewers {" in cards
     assert "[3.35, 0.90]" in (ROOT / "src" / "ui" / "shows.py").read_text()
@@ -460,3 +460,32 @@ def test_new_release_bridge_and_matching_popups():
     assert "why-models-label" in shows and "why-hint" in shows and "why-model-count" in shows
     from src.service_prices import from_price
     assert from_price("Netflix") == 8.99 and from_price("Free with Ads") is None
+
+
+def test_one_wabi_sabi_palette():
+    """Every color in the stylesheet comes from the palette: sumi, warm raised sumi, warm nezumi greys, kinari,
+    koke moss, muted beni, black shadows. A blue, navy or cool grey anywhere fails the build."""
+    import re
+    css = (ROOT / "src" / "ui" / "styles.css").read_text()
+    body = re.sub(r":root\s*\{[^}]*\}", "", css)
+    ok_hex = {"#1c1c1c", "#242322", "#3a3734", "#f3f0ea", "#dcd8d0", "#ada9a2", "#8c8882", "#838a2d", "#b5443b",
+              "#cbc7c0", "#4e4a45"}
+    bad_hex = sorted({h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b", body)} - ok_hex)
+    ok_rgb = {(243, 240, 234), (173, 169, 162), (131, 138, 45), (28, 28, 28), (36, 35, 34), (0, 0, 0), (181, 68, 59)}
+    found = {tuple(int(x) for x in m) for m in re.findall(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", body)}
+    assert not bad_hex, bad_hex
+    assert not (found - ok_rgb), sorted(found - ok_rgb)
+    cfg = (ROOT / ".streamlit" / "config.toml").read_text()
+    assert 'backgroundColor = "#1C1C1C"' in cfg and 'secondaryBackgroundColor = "#242322"' in cfg
+
+
+def test_your_services_combined_page():
+    """Facts first (posters + plain phrases, no counts), one service you don't have with a Why, Your Plan only if
+    its test shipped, recent releases, and every control a pill; one heading style across Profile."""
+    src = _app_src()
+    for s in ("On Your Services", "Also Has Your Top Picks", "Your Plan", "New For You", "How This Works",
+              "Most of your top picks", "Plenty of your top picks", "_plan_passed()", "Remind Me When to Switch",
+              "ranked by your taste, never by who pays"):
+        assert s in src, s
+    parts = (ROOT / "src" / "ui" / "parts.py").read_text()
+    assert 'class="pf-title profile-likes-title">Your Likes' in parts

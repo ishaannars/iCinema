@@ -257,6 +257,25 @@ The people who pay for discovery problems are the streaming services: hard disco
 
 ## Recent test results
 
+- **Your Services (launch version):** where your top picks stream, as posters and plain phrases ("Most," "Plenty,"
+  "A few") rather than counts, because the counts are estimates; at most one service you don't have, only with 5+
+  of your top picks, with a short "Why"; recent releases on your services. List prices default to no-ads plans.
+- **Your Plan (waiting on its test):** `training/confirm_plan.py` asks whether choosing two services by your
+  predicted favorites holds more of 3,000 held-out viewers' later loves than the two biggest catalogs or the two
+  most popular services (rule: +2% relative over the better one, 95% interval above zero, written before running).
+  Until `data/plan_confirm.json` says it ships, Your Services shows facts only, with no switch suggestions.
+
+- **Your Services, counted honestly:** "movies you'd likely love" = the calibrated odds are 50% or more, across
+  every movie iCinema scored for you (not a fixed top 40), checked against one shared catalog table of what each
+  service streams in the US (`data/service_index.json`, built weekly by `tools/build_service_index.py` from
+  TMDB's JustWatch data). Prices are yours, or dated starting prices (with ads or without, your choice), labeled
+  "from". Sharing one catalog table means no per-user lookups, so the page stays instant as users grow.
+
+- **Your Best Plan (exact search, not a learned model):** for your top 40 matches, iCinema checks every mix of
+  the paid services (at most 256) and shows a plan only if it is a real improvement: the cheapest mix that keeps
+  every match you can watch now, or the mix with 2+ more matches for no more money. Prices are yours, or dated
+  starting prices labeled "from". "Use This Plan" changes your services in iCinema only.
+
 - **New-release bridge (built, test next):** when you like a movie fans haven't rated yet, the new-release model
   (tested: it placed new releases better than genre and popularity) finds its two closest fan-rated movies, and
   those stand in for your like so the fan models and ranker can use it. The bridge itself still needs its own

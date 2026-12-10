@@ -7,7 +7,7 @@ showErrorDetails = "none"
 
 [theme]
 base = "dark"
-backgroundColor = "#111315"
-secondaryBackgroundColor = "#171A1F"
+backgroundColor = "#1C1C1C"
+secondaryBackgroundColor = "#242322"
 textColor = "#F3F0EA"
 primaryColor = "#F3F0EA"

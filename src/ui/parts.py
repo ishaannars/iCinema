@@ -58,7 +58,7 @@ def _render_profile_likes():
     """Your likes, editable from the Showroom: small posters with ×, and a way to add more."""
     ss = st.session_state
     liked = [t for t in (ss.get("selection_order") or []) if t in ss.likes] + sorted(set(ss.likes) - set(ss.get("selection_order") or []))
-    st.markdown(f'<div class="profile-likes-head">Your Likes</div>'
+    st.markdown(f'<div class="pf-title profile-likes-title">Your Likes</div>'
                 f'<div class="profile-likes-copy">{len(liked)} movie{"s" if len(liked) != 1 else ""}. Every pick starts from these, and your 3 most recent shape “What you liked last.”</div>',
                 unsafe_allow_html=True)
     if liked:
@@ -74,8 +74,10 @@ def _render_profile_likes():
                 with cols[i % 6]:
                     with st.container(key=f"selection_card_p{i}"):
                         # Same wide art and title treatment as a Showroom card, small, with no caption below.
-                        st.markdown('<div class="plike-art">' + movie_thumb(dict(m, year=""), u, landscape=True, return_html=True)
-                                    + '</div>', unsafe_allow_html=True)
+                        # Plain image at full tile width (the shared card wrapper kept its small fixed size here).
+                        st.markdown(f'<div class="plike-art"><img class="plike-img" src="{html.escape(str(u or ""), quote=True)}" '
+                                    f'alt="{html.escape(t)}"></div>' if str(u or "").startswith("https://") else
+                                    f'<div class="plike-art plike-blank">{html.escape(t[:30])}</div>', unsafe_allow_html=True)
                         if len(liked) > 1:   # × is always visible; the last like stays so picks have a start
                             st.button("×", key=f"remove_selection_p{i}",
                                       on_click=_remove_like_from_profile, args=(t,))

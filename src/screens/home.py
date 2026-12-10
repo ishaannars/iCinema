@@ -72,7 +72,8 @@ def render_home(ctx):
     # Every number is read from the result files.
     st.markdown('<div class="hero-title">Your next favorite movie,<br>on any service.</div>'
                 '<div class="home-problem">US viewers spend 12 minutes deciding what to watch.</div>'
-                '<div class="hero-subtitle">iCinema ranks movies across every streaming app by how likely you are to love them.</div>',
+                '<div class="hero-subtitle">iCinema ranks movies across every streaming app by how likely you are to love them, '
+                'and shows which of your services carry them, so you get more from what you already pay for.</div>',
                 unsafe_allow_html=True)
     st.button("Start Personalizing →", type="primary", key="start_personalizing", on_click=ctx["go"], args=("shelf",))
     st.markdown('<div class="home-free">' + "".join(f'<span class="home-free-pill">{t}</span>'
@@ -88,8 +89,6 @@ def render_home(ctx):
         st.markdown(f'<div class="home-proof"><span class="pf-dot on home-dot"></span>{html.escape(proof)}</div>',
                     unsafe_allow_html=True)
     _ = (sharper, rows_lift, cfh, poph, ece, both)   # read for the README; the minimal page shows one proof line
-    st.markdown(_services_row(), unsafe_allow_html=True)
-
     # What's popular right now, refreshed as new movies trend: shows the product without a word.
     hits = ctx["current_hits"](6, set())
     imgs = [m for m in hits if str(m.get("poster_url", "")).startswith("https://")]
@@ -97,3 +96,4 @@ def render_home(ctx):
         st.markdown('<div class="home-strip-k">Popular right now</div><div class="home-strip">' + "".join(
             f'<img src="{html.escape(str(m["poster_url"]), quote=True)}" alt="{html.escape(str(m.get("title", "")))}">'
             for m in imgs) + '</div>', unsafe_allow_html=True)
+    st.markdown(_services_row(), unsafe_allow_html=True)

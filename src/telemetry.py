@@ -15,7 +15,7 @@ from src.secrets_util import safe_secret
 ALLOWED = {"visit", "save", "skip", "seen", "not_for_me", "seen_loved", "seen_not_for_me", "interleave_shown"}
 # Count-only events: no browser ID at all, just "+1" with the service name, so totals can never be tied to a
 # person or device (aggregate consumer information). Sent only when the viewer has usage counts turned on.
-COUNT_ONLY = {"worth_adding_tap", "service_added", "free_for_you_seen"}
+COUNT_ONLY = {"worth_adding_tap", "service_added", "free_for_you_seen", "remind_me_tap"}
 TEAMS = {"routed", "knn"}
 
 
