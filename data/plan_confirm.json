@@ -1,0 +1,29 @@
+{
+ "viewers": 3000,
+ "pool": 3000,
+ "top_n": 40,
+ "services_in_plan": 2,
+ "biggest_catalogs": [
+  "Prime Video",
+  "Disney+"
+ ],
+ "most_popular": [
+  "Disney+",
+  "Paramount+"
+ ],
+ "share_plan": 0.5145,
+ "share_biggest_catalogs": 0.488,
+ "share_most_popular": 0.4955,
+ "share_random_pair": 0.2946,
+ "better_baseline": "most popular",
+ "validity_baseline_vs_random_ci_low": 0.191,
+ "valid": true,
+ "diff_vs_better_baseline": 0.019,
+ "ci95": [
+  0.0096,
+  0.0281
+ ],
+ "relative_gain": 0.0384,
+ "min_relative_gain": 0.02,
+ "ships": true
+}
