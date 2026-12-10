@@ -55,18 +55,29 @@ def main():
             print(f"{service}: no matching TMDB provider, skipped")
             continue
         free = service.startswith("Free")
-        movies, page, pages = set(), 1, 1
-        while page <= min(pages, 500):
-            d = get("/discover/movie", {"watch_region": "US", "with_watch_providers": "|".join(map(str, ids)),
-                                        "with_watch_monetization_types": "free|ads" if free else "flatrate",
-                                        "sort_by": "popularity.desc", "page": page}, h)
-            pages = int(d.get("total_pages") or 1)
-            movies.update(int(m["id"]) for m in d.get("results") or [])
-            page += 1
-            time.sleep(0.03)
+        used = sorted({p.get("provider_name", "") for p in providers if p["provider_id"] in ids})
+        base = {"watch_region": "US", "with_watch_providers": "|".join(map(str, ids)),
+                "with_watch_monetization_types": "free|ads" if free else "flatrate", "sort_by": "popularity.desc"}
+
+        def fetch(extra):
+            got, page, pages = set(), 1, 1
+            while page <= min(pages, 500):
+                d = get("/discover/movie", {**base, **extra, "page": page}, h)
+                pages = int(d.get("total_pages") or 1)
+                got.update(int(m["id"]) for m in d.get("results") or [])
+                page += 1
+                time.sleep(0.03)
+            return got, pages
+
+        movies, pages = fetch({})
+        if pages > 500:
+            # TMDB stops at 500 pages (10,000 movies) per query, so big catalogs are fetched one release year at a time.
+            for year in range(1900, dt.date.today().year + 2):
+                got, _p = fetch({"primary_release_year": year})
+                movies |= got
         out[service] = sorted(movies)
         counts[service] = len(movies)
-        print(f"{service}: {len(movies):,} movies ({len(ids)} provider ids)", flush=True)
+        print(f"{service}: {len(movies):,} movies, from {', '.join(used)}", flush=True)
     data = {"built": dt.date.today().isoformat(), "region": "US", "source": "TMDB watch providers (JustWatch)",
             "counts": counts, "services": out}
     (ROOT / "data" / "service_index.json").write_text(json.dumps(data))

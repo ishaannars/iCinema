@@ -264,6 +264,8 @@ The people who pay for discovery problems are the streaming services: hard disco
   predicted favorites holds more of 3,000 held-out viewers' later loves than the two biggest catalogs or the two
   most popular services (rule: +2% relative over the better one, 95% interval above zero, written before running).
   Until `data/plan_confirm.json` says it ships, Your Services shows facts only, with no switch suggestions.
+  Add-on channels sold through another app (for example Starz on Apple TV) and stores don't count as the
+  service itself, so catalogs and the plan test only use each service's own subscription listings.
 
 - **Your Services, counted honestly:** "movies you'd likely love" = the calibrated odds are 50% or more, across
   every movie iCinema scored for you (not a fixed top 40), checked against one shared catalog table of what each

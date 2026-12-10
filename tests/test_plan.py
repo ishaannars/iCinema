@@ -41,3 +41,12 @@ def test_service_index_loader_is_safe_without_data():
     from src import service_index as six
     assert isinstance(six.available(), bool)
     assert six.carries("Netflix", 0) is False
+
+
+def test_add_on_channels_and_stores_never_count_as_the_service():
+    from src.ui.watch import _on_service
+    assert _on_service("Apple TV", "Apple TV+") and _on_service("Apple TV+", "Apple TV+")
+    assert not _on_service("Starz Apple TV Channel", "Apple TV+") and not _on_service("Apple TV Store", "Apple TV+")
+    assert not _on_service("Paramount+ Amazon Channel", "Paramount+") and _on_service("Paramount Plus", "Paramount+")
+    assert _on_service("Amazon Prime Video", "Prime Video") and _on_service("Amazon Prime Video with Ads", "Prime Video")
+    assert _on_service("The Roku Channel", "Free (Tubi, Pluto & more)") and _on_service("Netflix", "Netflix")

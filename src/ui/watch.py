@@ -36,7 +36,12 @@ def _provider_key(name):
 
 
 def _on_service(provider, service):
+    """A provider counts as a service only if it IS that service. Add-on channels sold through another app
+    ("Starz Apple TV Channel", "Paramount+ Amazon Channel") need their own subscription, and stores sell or rent,
+    so neither counts (they made Apple TV+ look like it carried 10,000 movies). The Roku Channel is free, so it stays."""
     key = _provider_key(provider)
+    if ("channel" in key and not key.startswith("therokuchannel")) or key.endswith("store"):
+        return False
     return any(key.startswith(alias) for alias in STREAMING_SERVICES.get(service, ()))
 
 
