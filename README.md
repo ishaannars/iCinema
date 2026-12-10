@@ -257,6 +257,11 @@ The people who pay for discovery problems are the streaming services: hard disco
 
 ## Recent test results
 
+- **New-release bridge (built, test next):** when you like a movie fans haven't rated yet, the new-release model
+  (tested: it placed new releases better than genre and popularity) finds its two closest fan-rated movies, and
+  those stand in for your like so the fan models and ranker can use it. The bridge itself still needs its own
+  held-out test before it counts as a tested model.
+
 - **Option D2, genre lift (ships):** the strength was chosen on 3,000 validation viewers (0.05 moved genres only +6.5 pts; 0.10 passed), then confirmed on 3,000 fresh viewers: picks in your stated genres rose from 64.0% to 76.4% (+12.4 pts) while NDCG@10 held (0.0826 → 0.0834, 95% CI −0.0005 to +0.0022, above the −2% bar).
 - **Mood search with fan words (ships):** "legal" also searches courtroom, lawyer, trial and similar; recall@50 0.638 vs 0.006 for the most popular movies (CI 0.611–0.654).
 

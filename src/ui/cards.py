@@ -32,7 +32,7 @@ def ratings_text(ratings):
     """'IMDb 7.1 · RT 88%', just 'IMDb 7.1' when RT has no score, or 'TMDB 7.9' when IMDb has none.
     A missing score is simply left out, so cards only show what's known."""
     audience = (f"IMDb {ratings['imdb']:.1f}" if ratings.get("imdb") else
-                (f"TMDB {ratings['tmdb_vote']:.1f}" if ratings.get("tmdb_vote") else None))
+                (f"Viewers {ratings['tmdb_vote']:.1f}/10" if ratings.get("tmdb_vote") else None))
     critics = f"RT {int(ratings['rt'])}%" if ratings.get("rt") else None
     return [x for x in (audience, critics) if x]
 

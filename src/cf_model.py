@@ -147,6 +147,8 @@ def cf_available():
 
 
 def _index(movie):
+    if movie and movie.get("_cf_index") is not None:      # a stand-in from the new-release bridge
+        return int(movie["_cf_index"])
     model = _load()
     if model is None or not movie:
         return None

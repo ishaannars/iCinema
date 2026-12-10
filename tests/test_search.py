@@ -401,7 +401,7 @@ def test_service_fit_shows_numbers_only_when_tested():
     """Your Services: expected loves per service appear only if the service-fit model passed its test;
     otherwise plain pick counts. It is worded as loving, never watching."""
     src = _fn_src("app.py", "_render_service_fit")
-    assert "tested = _sf.passed()" in src and "Worth Adding" in src and "not what you’ll watch" in src
+    assert "tested = _sf.passed()" in src and "Worth Adding" in src and "Price / month" in src
     from src.service_fit import fit
     rows = fit([("A", .6), ("B", .5)], {"A": {"p": ["n"]}, "B": {"p": ["n", "h"]}}, ["n", "h"],
                lambda a, name: name in ((a or {}).get("p") or []))
@@ -414,7 +414,7 @@ def test_popup_bars_add_up_and_services_ignore_searches():
     src = _app_src()
     assert "why-model-count" in src and "for n, t, sh in mix[:5]" in src
     assert "st.session_state.sf_base=dict(payloads)" in src and 'st.session_state.get("sf_base")' in src
-    assert "Movies only, in the US" in src      # the footnote, in a plain sentence
+    assert "movies only, in the US" in src      # the footnote, in a plain sentence
 
 
 def test_search_actions_and_short_rows():
@@ -436,3 +436,27 @@ def test_genre_lift_reads_its_result_file():
     """Option D2 shipped by its pre-written rule; the app applies it only when the result file says ships."""
     src = _app_src()
     assert "genre_rerank_v2_confirm.json" in src and '_d2.get("ships")' in src and "objective+=_genre_lift" in src
+
+
+def test_final5_honesty_and_consistency():
+    """Fan models show as running only when a like has fan data; ratings never say "TMDB"; shows and movies use the
+    same pill row; a Seen "Loved it" becomes a like; Your Money compares value only across priced services."""
+    src = _app_src()
+    assert "_fu = _fans_usable()" in src and "Like one older favorite" in src
+    assert "if len(priced) >= 2:" in src and "from_price" in src
+    cards = (ROOT / "src" / "ui" / "cards.py").read_text()
+    assert '"TMDB {' not in cards and "Viewers {" in cards
+    assert "[3.35, 0.90]" in (ROOT / "src" / "ui" / "shows.py").read_text()
+    assert "liked_from_seen" in (ROOT / "src" / "actions.py").read_text()
+
+
+def test_new_release_bridge_and_matching_popups():
+    """A liked new release gets two fan-rated stand-ins from the new-release model so the fan models can use it;
+    the show popup uses the same structure as the movie popup."""
+    acts = (ROOT / "src" / "actions.py").read_text()
+    assert "_nr.nearest(m, 2)" in acts and '"_cf_index"' in acts
+    assert 'movie.get("_cf_index") is not None' in (ROOT / "src" / "cf_model.py").read_text()
+    shows = (ROOT / "src" / "ui" / "shows.py").read_text()
+    assert "why-models-label" in shows and "why-hint" in shows and "why-model-count" in shows
+    from src.service_prices import from_price
+    assert from_price("Netflix") == 8.99 and from_price("Free with Ads") is None

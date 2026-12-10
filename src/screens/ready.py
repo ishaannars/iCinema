@@ -27,15 +27,20 @@ def _ready_models(ctx):
     from src.new_releases import available as _nr_on
     from src.tv import available as _tv_on
     sig = ctx["signals"]()
+    try:
+        from src.cf_model import _index as _ix
+        sig = [x for x in sig if x[1] in {"favorite", "like", "save"} and _ix(x[0]) is not None] if sig else sig
+    except Exception:
+        pass
     full_m, _ = _cfm._history_cut()
     rk = _cfm._ranker_for(sig) if sig else None
     fans_tech = ("EASE" if full_m is not None and rk is full_m else
                  "RP3beta" if rk is not None and rk is _cfm._load_rank() and rk is not _cfm._load() else "item-kNN")
     out = []
-    if _ltr_mod.available():
+    if sig and _ltr_mod.available():
         out.append(("Best-of-all ranker", "gradient boosting", "Weighs every model for you"))
         out.append(("Fans like you", "item-kNN · RP3beta · EASE", "Three models find similar fans"))
-    else:
+    elif sig:
         out.append(("Fans like you", fans_tech, "People who loved your picks"))
     if _seqm.main_available() and sig:
         out.append(("What you liked last", "Markov chain", "What fans watched right after"))
@@ -57,6 +62,8 @@ def _off_note(models):
     """The models not running yet, each with when it starts, so "9 of 11" never looks like a mistake."""
     names = {nm for nm, _t, _j in models}
     off = []
+    if "Fans like you" not in names:
+        off.append("the fan models and ranker (after you like a movie fans have rated)")
     if "Your own choices" not in names:
         off.append("your personal model (after 50 saves and skips)")
     off.append("mood search (when you search a mood)")
@@ -101,7 +108,7 @@ def render_ready_summary(ctx):
     def _pills(v):
         parts = ([str(v)] if str(v).startswith("None chosen") else
                  [x.strip() for x in str(v).replace(" and ", ", ").split(",") if x.strip()])
-        return "".join(f'<span class="ready-pill">{html.escape(x)}</span>' for x in parts) or html.escape(str(v))
+        return "".join(f'<i class="ready-pill">{html.escape(x)}</i>' for x in parts) or html.escape(str(v))
     spec_html = "".join(f'<div class="ready-spec-row"><span>{html.escape(k)}</span><span class="ready-pills">{_pills(v)}</span></div>'
                         for k, v in spec)
     # How picks are made: only the models running now, each with its technique and a five-word job.
@@ -116,7 +123,7 @@ def render_ready_summary(ctx):
         '<div class="ready-grid">'
         '<div class="ready-card"><div class="ready-kicker">Starting from</div>'
         + (f'<div class="ready-posters">{stack}</div>' if stack else "")
-        + f'<div class="ready-value"><span class="ready-pill">{html.escape(count_note)}</span></div></div>'
+        + f'<div class="ready-value"><i class="ready-pill">{html.escape(count_note)}</i></div></div>'
         '<div class="ready-card"><div class="ready-kicker">Your answers</div>'
         f'<div class="ready-spec">{spec_html}</div></div>'
         f'<div class="ready-card"><div class="ready-kicker">{_models_running(models)} of {MODELS_TOTAL} models running</div>'

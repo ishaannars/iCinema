@@ -646,18 +646,19 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
     _shares = ", ".join(f"{_names.get(k, k)} {v:.0%}" for k, v in
                         sorted((_ltr_mod.result().get("feature_shares") or {}).items(), key=lambda kv: -kv[1]) if v > 0.005)
     # Each row: plain name, the technique underneath, its weight in your score, and its job.
+    _fu = _fans_usable()          # fan models need at least one like that MovieLens fans have rated
     if _ltr_on:
-        first = (True, "Best-of-all ranker", "Learned ranker · gradient boosting", f"{_fans}%",
+        first = (_fu, "Best-of-all ranker", "Learned ranker · gradient boosting", f"{_fans}%",
                  "Combines the three fan models below, the content model, and popularity, weighted by what predicted 3,000 test viewers best.")
     else:
-        first = (True, "Fans like you", f"Collaborative filtering · {_short_cf}", f"{_fans}%",
+        first = (_fu, "Fans like you", f"Collaborative filtering · {_short_cf}", f"{_fans}%",
                  f"Finds {scale['users'] or 'MovieLens'} movie fans who loved what you loved.")
     _mq = _mood_spec()["mood"] if _mood_on else ""
     # The ranker's three fan models, shown on their own lines so every model doing work is visible.
     _fans_n = f"{scale['users']:,}" if isinstance(scale.get("users"), int) else (scale.get("users") or "MovieLens")
-    _inside = ([(True, "Fans like you", "Inside the ranker · item-kNN", "in ranker", f"Movies the same {_fans_n} fans loved together."),
-                (True, "Fans with less mainstream likes", "Inside the ranker · RP3beta", "in ranker", "A random-walk model that finds less obvious fan favorites."),
-                (True, "Fans with long histories", "Inside the ranker · EASE", "in ranker", "Learns from viewers who rated many movies, for detailed profiles.")]
+    _inside = ([(_fu, "Fans like you", "Inside the ranker · item-kNN", "in ranker", f"Movies the same {_fans_n} fans loved together."),
+                (_fu, "Fans with less mainstream likes", "Inside the ranker · RP3beta", "in ranker", "A random-walk model that finds less obvious fan favorites."),
+                (_fu, "Fans with long histories", "Inside the ranker · EASE", "in ranker", "Learns from viewers who rated many movies, for detailed profiles.")]
                if _ltr_on else [])
     from src import seq_model as _seqp
     _order_row = []
@@ -665,7 +666,7 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
         _ord = round(_fans * _seqp.main_weight())
         _fans_left = _fans - _ord
         first = (first[0], first[1], first[2], f"{_fans_left}%", first[4])
-        _order_row = [(True, "What you liked last", "Order model · Markov chain", f"{_ord}%",
+        _order_row = [(_fu, "What you liked last", "Order model · Markov chain", f"{_ord}%",
                        "What people like next after your three most recent picks; it beat the fan ranking on held-out viewers.")]
     else:   # always listed, so the Profile shows every model whether or not each is running
         _order_row = [(False, "What you liked last", "Order model · Markov chain", "",
@@ -1113,6 +1114,9 @@ def render_shelf_fragment():
         with cont:
             st.button("Continue →", type="primary", disabled=chosen_count==0, key="continue_rate", use_container_width=True, on_click=go_from_fragment, args=("taste",))
         with note:
+            if chosen_count and not _fans_usable():
+                st.markdown('<div class="selection-hint step1-hint">Your likes are all new releases, so the fan models can’t learn from them yet. '
+                            'Like one older favorite for sharper picks.</div>', unsafe_allow_html=True)
             st.markdown(f'<div class="step1-count">{"Like at least one movie to continue." if chosen_count == 0 else f"{chosen_count} movie" + ("s" if chosen_count != 1 else "") + " liked"}</div>',
                         unsafe_allow_html=True)
 
@@ -2873,6 +2877,15 @@ def _add_from_services(name):
     _count(st.session_state, "worth_adding_tap", service=name)
 
 
+def _fans_usable():
+    """True once at least one like, save or favorite is a movie MovieLens fans have rated (the fan models need one)."""
+    try:
+        from src.cf_model import _index as _ix
+        return any(_ix(m) is not None for m, a in _cf_signals() if a in ("favorite", "like", "save"))
+    except Exception:
+        return True
+
+
 def _render_service_fit():
     """Your Services: where the movies you'd most likely love are streaming, and what you've marked Seen there.
     Expected numbers appear only if the service-fit model passed its test; otherwise plain pick counts."""
@@ -2904,145 +2917,120 @@ def _render_service_fit():
     mine = list(st.session_state.get("streaming_services") or [])
     tested = _sf.passed()
 
-    # Plain sentences whose numbers add up: the first service shows all its matches, each next one only the
-    # ones it adds, so the bold numbers sum to the headline. Order comes from the tested model. Money appears
-    # only from prices you type (saved with your profile).
+    # One table, two questions: where your top matches stream, and what each service costs you per match.
+    # Price = what you entered, else the service's starting price (labeled "from"). Order comes from the tested model.
+    from src.service_prices import from_price, AS_OF
     short = lambda n: _SERVICE_SHORT.get(n, n)
     top_titles = [t for t, _c in picks]
     n_top = len(top_titles)
     counts = {n: cnt for n, _e, cnt in rows}
     yours = [r for r in rows if r[0] in mine] if mine else []
-    covered, adds = set(), {}
-    for n, _e, _c in yours:
-        here = {t for t in top_titles if on(cache.get(t), n)}
-        adds[n] = len(here - covered)
-        covered |= here
-    watchable = len(covered)
+    covered = {t for t in top_titles if any(on(cache.get(t), m) for m in mine)}
     unlock = {n: sum(1 for t in top_titles if t not in covered and on(cache.get(t), n)) for n, _e, _c in rows}
     others = sorted([r for r in rows if r[0] not in mine and not r[0].startswith("Free") and unlock.get(r[0], 0) > 0],
-                    key=lambda r: -unlock[r[0]])[:4]
-    prices = dict(st.session_state.get("sf_prices") or {})
-    per = {n: prices[n] / counts[n] for n in mine if prices.get(n) and counts.get(n)}
-    lead = (f"Of the {n_top} movies iCinema ranks highest for you, <strong>{watchable}</strong> stream on your services."
-            if mine else f"Choose your services to see how many of your top {n_top} matches you can watch.")
-    # A mirror of your activity: how your matches moved since your last visit (your saves and skips reshape them).
-    if "sf_baseline" not in st.session_state:
-        st.session_state.sf_baseline = dict(st.session_state.get("sf_last") or {})
-    base = st.session_state.sf_baseline
-    moved = {n: counts.get(n, 0) - base[n] for n in counts if n in base and counts.get(n, 0) != base[n]}
-    st.session_state.sf_last = {n: counts.get(n, 0) for n in counts}
+                    key=lambda r: -unlock[r[0]])[:3]
+    free_name = next((n for n in STREAMING_SERVICES if n.startswith("Free")), None)
+    free_n = sum(1 for t in top_titles if free_name and on(cache.get(t), free_name)) if free_name else 0
+    mine_prices = dict(st.session_state.get("sf_prices") or {})
+
+    def price(n):
+        v = mine_prices.get(n)
+        if v is not None:
+            return float(v), False          # your own price, including $0 for a bundle
+        return (from_price(n), True) if from_price(n) else (None, True)
+
+    lead = (f"Of the {n_top} movies iCinema ranks highest for you, <strong>{len(covered)}</strong> stream on your services."
+            if mine else f"Choose your services to see where your top {n_top} matches stream.")
     st.markdown('<div class="sf-head"><div class="pf-title">Your Services</div>'
                 f'<div class="sf-lead">{lead}</div></div>', unsafe_allow_html=True)
 
-    def _see(name):
-        all_here = [(t, c) for t, c in picks if on(cache.get(t), name)]
-        here = sorted(all_here, key=lambda tc: -(tc[1] or 0))[:5]
-        avg = [c for _t, c in all_here if isinstance(c, (int, float))]
-        typical = int(sum(avg) / len(avg) * 100 // 5 * 5) if avg else None
-        with st.popover("See Them", use_container_width=True):
-            st.markdown(f'<div class="rs-title">Your matches on {html.escape(short(name))}</div>'
-                        + (f'<div class="rs-line">On average, about a {typical}% chance you’ll love each one.</div>'
-                           if typical is not None else "")
+    def _list(name, label):
+        here = sorted([(t, c) for t, c in picks if on(cache.get(t), name)], key=lambda tc: -(tc[1] or 0))[:6]
+        with st.popover(label):
+            st.markdown(f'<div class="rs-title">Your top matches on {html.escape(short(name))}</div>'
                         + "".join(f'<div class="sf-movie"><span>{html.escape(t)}</span>'
                                   f'<span class="sf-chance">{int((c or 0) * 100 // 5 * 5)}%</span></div>' for t, c in here)
                         + '<div class="rs-line">% = the models’ odds you’ll love it.</div>', unsafe_allow_html=True)
 
-    def _svc(name, line, frac):
-        return (f'<div class="sf-svc"><div class="sf-name">{html.escape(short(name))}</div>'
-                f'<div class="sf-line">{line}</div>'
-                f'<div class="sf-bar"><span style="width:{max(2, min(100, round(frac * 100)))}%"></span></div></div>')
+    widths = [2.2, 1.6, 1.4, 1.5, 1.0]
 
-    for i, (name, _e, _c) in enumerate(yours if mine else rows[:5]):
-        if mine and i > 0:
-            before = " or ".join(short(r[0]) for r in yours[:i])
-            line = (f"<strong>{counts.get(name, 0)}</strong> matches · "
-                    + (f"{adds[name]} not on {html.escape(before)}" if adds[name] else f"all also on {html.escape(before)}"))
-        else:
-            line = f"<strong>{counts.get(name, 0)}</strong> matches"
-        if name in moved:
-            d = moved[name]
-            line += f' <span class="sf-moved">{"▲" if d > 0 else "▼"} {abs(d)} since your last visit</span>'
-        with st.container(key=f"sf_row_{i}"):
-            cols = st.columns([5, 1.2] if mine else [5, 1.2, 1], vertical_alignment="center")
-            with cols[0]:
-                st.markdown(_svc(name, line, counts.get(name, 0) / max(1, n_top)), unsafe_allow_html=True)
-            with cols[1]:
-                _see(name)
-            if not mine:
-                with cols[2]:
-                    st.button("Add", key=f"sf_add_{i}", on_click=toggle_streaming_service, args=(name,), use_container_width=True)
-    if mine and others:
-        st.markdown('<div class="sf-k">Worth Adding</div>', unsafe_allow_html=True)
-        for k, (name, _e, _c) in enumerate(others):
-            with st.container(key=f"sf_row_{100 + k}"):
-                c1, c2, c3 = st.columns([5, 1.2, 1], vertical_alignment="center")
-                with c1:
-                    st.markdown(_svc(name, f"<strong>{unlock[name]}</strong> new matches", unlock[name] / max(1, n_top)),
-                                unsafe_allow_html=True)
-                with c2:
-                    _see(name)
-                with c3:
-                    st.button("Add", key=f"sf_add_{100 + k}", on_click=_add_from_services, args=(name,), use_container_width=True)
-    free_names = [n for n in STREAMING_SERVICES if n.startswith("Free")]
-    free_hits = [t for t in top_titles if any(on(cache.get(t), n) for n in free_names)]
-    if free_hits and free_names:
-        # Saving money without cancelling anything: matches you can watch free, with ads.
-        st.markdown('<div class="sf-k">Free for You</div>', unsafe_allow_html=True)
-        with st.container(key="sf_row_free"):
-            c1, c2 = st.columns([5, 1.2], vertical_alignment="center")
-            with c1:
-                st.markdown(_svc(free_names[0], f"<strong>{len(free_hits)}</strong> of your matches are free with ads",
-                                 len(free_hits) / max(1, n_top)), unsafe_allow_html=True)
-            with c2:
-                _see(free_names[0])
+    def _header(cols_text):
+        with st.container(key=f"sf_hdr_{cols_text[1][:4]}"):
+            cs = st.columns(widths, vertical_alignment="center")
+            for c, t in zip(cs, cols_text):
+                with c:
+                    st.markdown(f'<span class="sf-th">{t}</span>', unsafe_allow_html=True)
+
+    def _row(key, name, n, label, can_add):
+        v, is_from = price(name)
+        per = (v / n) if (v is not None and n) else None
+        with st.container(key=f"sf_row_{key}"):
+            cs = st.columns(widths, vertical_alignment="center")
+            with cs[0]:
+                st.markdown(f'<span class="sf-name">{html.escape(short(name))}</span>', unsafe_allow_html=True)
+            with cs[1]:
+                _list(name, label)
+            with cs[2]:
+                st.markdown(f'<span class="sf-cell">{"from " if is_from else ""}${v:,.2f}</span>' if v is not None
+                            else '<span class="sf-cell">—</span>', unsafe_allow_html=True)
+            with cs[3]:
+                st.markdown(f'<span class="sf-cell sf-strong">${per:,.2f}</span>' if per is not None
+                            else '<span class="sf-cell">—</span>', unsafe_allow_html=True)
+            with cs[4]:
+                if can_add:
+                    st.button("Add", key=f"sf_add_{key}", on_click=_add_from_services, args=(name,), use_container_width=True)
+        return per
+
     if mine:
-        # Where your own list and history are: what you saved and what you marked Seen, by service.
-        saved_titles = list(st.session_state.get("saved") or [])
-        need = tuple((t, int((resolve_history_movie(t) or {}).get("year") or 0)) for t in saved_titles if t not in cache)
-        if need:
-            try:
-                cache.update(get_watch_availability_batch(need, "US") or {})
-                st.session_state.showroom_watch_cache = cache
-            except Exception:
-                pass
-        def _where(titles):
-            parts = [(short(n), sum(1 for t in titles if on(cache.get(t), n))) for n in mine]
-            return " · ".join(f"{k} on {html.escape(s)}" for s, k in parts if k)
-        sv, sn = _where(saved_titles), _where(seen)
-        if sv or sn:
-            st.markdown('<div class="sf-k">From Your Activity</div><div class="sf-money">'
-                        + (f'<div>Saved: <strong>{sv}</strong></div>' if sv else "")
-                        + (f'<div>Seen: <strong>{sn}</strong></div>' if sn else "")
-                        + '</div>', unsafe_allow_html=True)
-    if mine and per:
-        total = sum(prices[n] for n in mine if prices.get(n))
-        best = min(per, key=per.get)
-        st.markdown('<div class="sf-k">Your Money</div><div class="sf-money">'
-                    f'<div><strong>${total:,.2f} a month</strong> · about ${total / max(1, watchable):.2f} per match</div>'
-                    f'<div>Best value: <strong>{html.escape(short(best))}</strong> · {counts.get(best, 0)} matches for '
-                    f'${prices[best]:,.2f}</div></div>', unsafe_allow_html=True)
+        _header(["Service", "Your matches", "Price / month", "Per match", ""])
+        pers = {}
+        for i, (name, _e, _c) in enumerate(yours):
+            n = counts.get(name, 0)
+            pers[name] = _row(i, name, n, f"{n} ›", False)
+        priced = {k: v for k, v in pers.items() if v is not None and counts.get(k)}
+        if len(priced) >= 2:
+            best = min(priced, key=priced.get)
+            st.markdown(f'<div class="sf-insight">Best value for you: <strong>{html.escape(short(best))}</strong>, '
+                        f'about ${priced[best]:,.2f} per match.</div>', unsafe_allow_html=True)
+    if others or (free_n and free_name not in mine):
+        st.markdown('<div class="sf-k">Worth Adding</div>', unsafe_allow_html=True)
+        _header(["Service", "New matches", "Price / month", "Per new match", ""])
+        for k, (name, _e, _c) in enumerate(others):
+            _row(100 + k, name, unlock[name], f"+{unlock[name]} ›", True)
+        if free_n and free_name not in mine:
+            with st.container(key="sf_row_free"):
+                cs = st.columns(widths, vertical_alignment="center")
+                with cs[0]:
+                    st.markdown('<span class="sf-name">Free with Ads</span>', unsafe_allow_html=True)
+                with cs[1]:
+                    _list(free_name, f"{free_n} ›")
+                with cs[2]:
+                    st.markdown('<span class="sf-cell">$0</span>', unsafe_allow_html=True)
+                with cs[3]:
+                    st.markdown('<span class="sf-cell sf-strong">$0</span>', unsafe_allow_html=True)
+                with cs[4]:
+                    st.button("Add", key="sf_add_free", on_click=_add_from_services, args=(free_name,), use_container_width=True)
     if mine:
         with st.container(key="sf_prices_wrap"):
-            with st.popover("Edit What You Pay" if per else "Add What You Pay"):
+            with st.popover("Edit Your Prices"):
                 st.markdown('<div class="rs-title">What you pay each month</div>'
-                            '<div class="rs-line">Optional, and saved with your profile in this browser. Leave a service '
-                            'blank if it comes free with another plan.</div>', unsafe_allow_html=True)
+                            f'<div class="rs-line">Blank uses the starting price ({AS_OF}). Enter 0 if it comes free with another plan.</div>',
+                            unsafe_allow_html=True)
                 for n in mine:
                     v = st.number_input(short(n), min_value=0.0, max_value=200.0, step=1.0, format="%.2f",
-                                        value=(float(prices[n]) if prices.get(n) else None), placeholder="e.g. 15.49",
-                                        key=f"sf_price_{n}")
-                    prices[n] = v or None
-                st.session_state.sf_prices = {k2: v2 for k2, v2 in prices.items() if v2}
+                                        value=(float(mine_prices[n]) if mine_prices.get(n) is not None else None),
+                                        placeholder=f"from {from_price(n):.2f}" if from_price(n) else "", key=f"sf_price_{n}")
+                    mine_prices[n] = v
+                st.session_state.sf_prices = {k2: v2 for k2, v2 in mine_prices.items() if v2 is not None}
         with st.container(key="sf_only_mine"):
-            # Its own key (the Showroom's switch also draws this run); it writes the shared setting.
             st.toggle("Only show movies on my services in the Showroom", value=bool(st.session_state.get("only_mine")),
                       key="only_mine_profile",
                       on_change=lambda: st.session_state.update(only_mine=bool(st.session_state.get("only_mine_profile"))))
-    st.markdown(('<div class="sf-proof"><span class="pf-dot on"></span>We tested this on 3,000 movie fans. The service it '
-                 'put first held the most of their later favorites 36 times in 100, versus 28 for the biggest catalog and '
-                 '36 for the most popular service.</div>' if tested else "")
-                + '<div class="sf-foot">Movies only, in the US. It updates as you save and skip, and it predicts movies '
-                  'you’d love, not what you’ll watch.</div>', unsafe_allow_html=True)
+    st.markdown(('<div class="sf-proof"><span class="pf-dot on"></span>Tested on 3,000 movie fans: the service it put first '
+                 'held the most of their later favorites 36 times in 100, versus 28 for the biggest catalog and 36 for the '
+                 'most popular service.</div>' if tested else "")
+                + f'<div class="sf-foot">Matches = your top {n_top} picks, updated as you save and skip · tap a number to see them · '
+                  f'“from” = starting price, {AS_OF} · movies only, in the US.</div>', unsafe_allow_html=True)
 
 
 @st.fragment

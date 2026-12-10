@@ -6224,3 +6224,66 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
     [class*="st-key-sf_add_"] button,
     .st-key-sf_prices_wrap button{height:44px !important;min-height:44px !important;}
 }
+
+/* ==== final5 ==== */
+/* Home: one pill style for every pill on the page (same height, size, weight; text centered on both axes). */
+.home-free-pill,.home-svc{display:inline-flex !important;align-items:center !important;justify-content:center !important;
+    height:36px !important;padding:0 14px !important;border:1px solid rgba(169,173,183,.28) !important;border-radius:999px !important;
+    font-family:var(--ui-font) !important;font-size:.85rem !important;font-weight:600 !important;line-height:1 !important;
+    color:var(--kinari) !important;gap:8px !important;box-sizing:border-box !important;}
+.home-svcs .home-svcs-k{font-size:.85rem !important;line-height:36px !important;}
+.home-svc-logo{width:20px !important;height:20px !important;}
+/* Step 1: Import row text and button share one center line; even gaps. */
+.st-key-import_card [data-testid="stHorizontalBlock"]{align-items:center !important;}
+.st-key-import_card [data-testid="stColumn"]{display:flex !important;flex-direction:column !important;justify-content:center !important;}
+.st-key-import_card [data-testid="stMarkdownContainer"] p,.st-key-import_card [data-testid="stMarkdownContainer"] div{margin:0 !important;}
+.st-key-import_card button{display:flex !important;align-items:center !important;justify-content:center !important;}
+.selection-hint{font-family:var(--ui-font);font-size:.82rem;color:var(--muted);margin:16px 0 8px;}
+/* Step 2: service pills lay out in a row (logo + name), centered; selected text readable on moss. */
+.st-key-svc_grid [class*="st-key-svc_tile_"] > div,.st-key-svc_grid [class*="st-key-svc_tile_"] [data-testid="stVerticalBlock"]{
+    display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:center !important;gap:8px !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_"] [data-testid="stMarkdownContainer"] > div{display:flex !important;align-items:center !important;gap:8px !important;}
+.st-key-svc_grid [class*="st-key-svc_tile_"] [data-testid="stMarkdownContainer"] p{margin:0 !important;}
+.st-key-genre_chips button[kind="primary"] *,.st-key-genre_chips button[kind="primary"] p,
+.st-key-svc_grid [class*="st-key-svc_tile_on_"] *{color:#F3F0EA !important;opacity:1 !important;}
+.st-key-genre_chips button[kind="primary"]{background:rgba(139,125,58,.32) !important;border-color:rgba(139,125,58,.95) !important;}
+.st-key-svc_grid{margin-bottom:8px !important;}
+/* Step 2 Extra Rows: title + description block and the checkbox both centered in the card. */
+[class*="st-key-pcard_"]{display:flex !important;align-items:center !important;padding:14px 16px !important;min-height:76px !important;}
+[class*="st-key-pcard_"] .pcard-title{margin:0 0 2px !important;line-height:1.25 !important;}
+[class*="st-key-pcard_"] .pcard-desc{margin:0 !important;line-height:1.3 !important;}
+/* Ready: every answer pill identical (they are <i> so no older span rule can dim the first one). */
+.ready-pills i.ready-pill,.ready-value i.ready-pill{font-style:normal !important;color:var(--kinari) !important;font-weight:600 !important;
+    font-size:.82rem !important;opacity:1 !important;display:inline-flex;align-items:center;height:30px;padding:0 12px;
+    border:1px solid rgba(169,173,183,.28);border-radius:999px;}
+/* Your Likes: real tiles (about 180px wide), even gaps, × in the corner. */
+.st-key-profile_likes [data-testid="stHorizontalBlock"]{gap:12px !important;}
+.st-key-profile_likes .plike-art,.st-key-profile_likes .plike-art > div,.st-key-profile_likes .plike-art .poster{width:100% !important;max-width:100% !important;}
+.st-key-profile_likes .plike-art img{width:100% !important;height:auto !important;aspect-ratio:16/9 !important;object-fit:cover !important;}
+/* Privacy: buttons centered on each row's line, popover chevrons hidden so the label sits dead center. */
+.st-key-privacy_card div[data-testid="stPopover"] button svg,.st-key-privacy_card div[data-testid="stPopover"] button [data-testid="stIconMaterial"],
+[class*="st-key-sf_row_"] div[data-testid="stPopover"] button svg,[class*="st-key-sf_row_"] div[data-testid="stPopover"] button [data-testid="stIconMaterial"]{display:none !important;}
+.st-key-privacy_card button{display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;}
+.st-key-privacy_card button p,.st-key-privacy_card button div{margin:0 auto !important;text-align:center !important;width:100% !important;}
+.st-key-privacy_card [data-testid="stColumn"] > div[data-testid="stVerticalBlock"]{gap:0 !important;justify-content:center !important;}
+.st-key-privacy_card [data-testid="stHorizontalBlock"]{align-items:center !important;min-height:64px !important;}
+.st-key-privacy_card div[data-testid="stElementContainer"],.st-key-privacy_card .stMarkdown{margin:0 !important;padding:0 !important;}
+/* Your Services: the count is a quiet text link that opens the movies (no repeated pill buttons). */
+[class*="st-key-sf_row_"] div[data-testid="stPopover"] > button,[class*="st-key-sf_row_"] div[data-testid="stPopover"] button{
+    border:0 !important;background:transparent !important;padding:0 !important;height:auto !important;min-height:0 !important;
+    width:auto !important;justify-content:flex-start !important;box-shadow:none !important;}
+[class*="st-key-sf_row_"] div[data-testid="stPopover"] button p{font-family:var(--ui-font) !important;font-size:.86rem !important;
+    font-weight:600 !important;color:var(--muted) !important;margin:0 !important;}
+[class*="st-key-sf_row_"] div[data-testid="stPopover"] button:hover p{color:var(--kinari) !important;}
+.sf-bar-solo{display:block;max-width:22rem;height:6px;border-radius:999px;background:rgba(169,173,183,.16);overflow:hidden;margin:6px 0 12px;}
+.sf-bar-solo > span{display:block;height:100%;border-radius:999px;background:var(--koke);}
+[class*="st-key-sf_row_"] .sf-svc{padding:12px 0 2px !important;}
+/* Your Services table: header, rows on one line each, numbers right where the eye expects them. */
+[class*="st-key-sf_hdr_"]{border-bottom:1px solid var(--border) !important;padding:0 0 6px !important;margin-top:8px !important;}
+.sf-th{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);}
+.sf-cell{font-family:var(--ui-font);font-size:.88rem;color:var(--muted);}
+.sf-cell.sf-strong{color:var(--kinari);font-weight:700;}
+.sf-insight{font-family:var(--ui-font);font-size:.9rem;color:var(--muted);margin:12px 0 0;}
+.sf-insight strong{color:var(--kinari);}
+[class*="st-key-sf_row_"]{min-height:52px !important;}
+[class*="st-key-sf_row_"] div[data-testid="stPopover"] button p{font-size:.92rem !important;font-weight:700 !important;color:var(--kinari) !important;}

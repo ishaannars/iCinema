@@ -45,7 +45,7 @@ def _card(ctx, slot, entry):
     parts = ratings_text(card_ratings(dict(show, tmdb_vote=show.get("tmdb_vote")), live))
     ratings = " · ".join(parts) or "Ratings unavailable"
     with st.container(key=f"showroom_controls_tv_{slot}"):
-        pill, skip = st.columns([3.2, 1], gap="small")
+        pill, skip = st.columns([3.35, 0.90], gap="small")   # same proportions as the movie cards
         with pill:
             with st.popover(pill_label, use_container_width=True):
                 # Same layout as the movie popup: each model's share of THIS show's score, then what it saw.
@@ -56,25 +56,27 @@ def _card(ctx, slot, entry):
                                  else "Loved by fans of the movies you love")
                     mix = [("Fans like you", "item-kNN", fan_part / tot, fans_line),
                            ("Popular right now", "popularity", pop_part / tot, "How widely watched it is, which kept the row reliable in testing")]
-                mix_html = "".join(
-                    f'<div class="mix-row"><div class="mix-name">{html.escape(n)}<span>{html.escape(t)}</span></div>'
-                    f'<div class="mix-track"><div class="mix-fill" style="width:{max(3, round(sh * 100))}%"></div></div>'
-                    f'<div class="mix-pct">{round(sh * 100)}%</div></div>'
-                    f'<div class="mix-detail">{html.escape(d)}</div>' for n, t, sh, d in mix)
-                if parts:
-                    mix_html += f'<div class="mix-detail mix-extra">Ratings: {html.escape(ratings)}</div>'
+                # Same structure and classes as the movie popup: kicker, headline pill, one reason, the bars that
+                # decided it (each saying how many models it holds), the footer line, and the same hint.
+                bars = "".join(
+                    f'<details class="why-model"><summary><div class="why-model-top"><span class="why-model-name">{html.escape(n)}'
+                    f'<span class="why-model-count">1 model</span></span><span class="why-model-pct">{round(sh * 100)}%</span></div>'
+                    f'<div class="why-model-bar"><span style="width:{max(4, round(sh * 100))}%"></span></div></summary>'
+                    f'<div class="why-model-method">{html.escape(t)} · {html.escape(d)}</div></details>' for n, t, sh, d in mix)
+                head = f"About {chance}% chance you’ll love it" if chance is not None else f"#{rank:,} of {total:,} shows for you"
+                lead = (mix[0][3] if mix else "Loved by fans of the movies you love")
+                foot = (f"{len(mix)} models picked it" + (" · 1 set your odds" if chance is not None else "")
+                        + f" · #{rank:,} of {total:,} shows")
                 st.markdown(
-                    '<div class="why-pop-kicker">Why it’s here</div>'
-                    + (f'<div class="why-pop-head">About {chance}% chance you’ll love it</div>' if chance is not None else "")
-                    + f'<div class="why-pop-odds">#{rank:,} of {total:,} shows scored for you · fans like you count 80%, popularity 20%</div>'
-                    f'<div class="mix">{mix_html}</div>'
-                    '<div class="why-pop-foot">'
-                    + ("The chance is calibrated on viewers the show model never saw (Amazon Reviews 2023)."
-                       if chance is not None else
-                       "Ranked by a model that beat “most popular shows” on viewers it never saw (Amazon Reviews 2023). "
-                       "A percent was tested too and failed: reviewers loved 90% of the shows they rated, so nothing "
-                       "told a show they’d love from one they wouldn’t. A rank is the honest number.")
-                    + '</div>',
+                    '<div class="why-pop-kicker">Why it’s here · Show</div>'
+                    f'<div class="why-pop-head">{html.escape(head)}</div>'
+                    f'<div class="why-lead">{html.escape(lead)}</div>'
+                    + (f'<div class="why-models-label">What decided this pick</div><div class="why-models">{bars}</div>' if bars else "")
+                    + f'<details class="why-more-d"><summary>{html.escape(foot)} ›</summary>'
+                    + '<div class="why-out-head">Shows get a rank, not a percent: a show percent was tested and failed '
+                      '(reviewers loved 90% of the shows they rated, so it couldn’t tell loves apart). The rank beat '
+                      '“most popular shows” on viewers it never saw.</div></details>'
+                    + '<div class="why-hint">Tap a bar for its method</div>',
                     unsafe_allow_html=True)
         with skip:
             st.button("Skip", key=f"skip_tv_{slot}_{title}", use_container_width=True,

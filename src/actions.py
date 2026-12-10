@@ -382,6 +382,15 @@ def _cf_signals():
     for t in st.session_state.likes:
         m = get_movie(t, ext)
         if m: out.append((m, "favorite" if t in st.session_state.favorites else "like"))
+        # New-release bridge: a liked movie fans haven't rated yet is placed by the new-release model, and its two
+        # closest fan-rated movies stand in for it, so the fan models and ranker can still learn from your like.
+        try:
+            from src import cf_model as _cfm, new_releases as _nr
+            if m and _cfm._index(m) is None and _nr.available():
+                for j, _sim in (_nr.nearest(m, 2) or [])[:2]:
+                    out.append(({"_cf_index": int(j), "title": t, "_proxy_for": t}, "like"))
+        except Exception:
+            pass
     rated = st.session_state.get("seen_rating") or {}
     cutoff = st.session_state.get("taste_reset_at")
     last_act = {}
@@ -426,6 +435,16 @@ def rate_seen(title, value):
     rated[title] = 0 if rated.get(title) == value else value
     rated = {k: v for k, v in rated.items() if v}
     st.session_state.seen_rating = rated
+    from_seen = set(st.session_state.get("liked_from_seen") or set())
+    if rated.get(title) == 1 and title not in st.session_state.likes:
+        st.session_state.likes.add(title)
+        st.session_state.selection_order = list(st.session_state.get("selection_order") or []) + [title]
+        from_seen.add(title)
+    elif rated.get(title) != 1 and title in from_seen:
+        st.session_state.likes.discard(title)
+        st.session_state.selection_order = [t for t in (st.session_state.get("selection_order") or []) if t != title]
+        from_seen.discard(title)
+    st.session_state.liked_from_seen = from_seen
     if rated.get(title) in (1, -1):
         # Logged like a Save or Skip, so the personal model can learn from it if its test passed
         # (training/confirm_seen_thumbs.py); otherwise the event is kept but not used for training.
