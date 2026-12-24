@@ -34,15 +34,26 @@ def token():
     return t
 
 
-def get(path, params, h):
-    for attempt in range(4):
-        r = requests.get(f"https://api.themoviedb.org/3{path}", params=params, headers=h, timeout=20)
-        if r.status_code == 429:
-            time.sleep(2 + attempt * 2)
+def get(path, params, h, tries=6):
+    """One TMDB request, retried with growing waits on a timeout, a dropped connection, rate limiting (429), or a
+    server error (5xx). One slow answer used to stop the whole build (a single 20-second read timeout)."""
+    last = None
+    for attempt in range(tries):
+        try:
+            r = requests.get(f"https://api.themoviedb.org/3{path}", params=params, headers=h, timeout=30)
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+            last = e
+            wait = min(60, 3 * 2 ** attempt)
+            print(f"  TMDB didn't answer ({type(e).__name__}); retrying in {wait}s", flush=True)
+            time.sleep(wait)
+            continue
+        if r.status_code == 429 or r.status_code >= 500:
+            last = requests.HTTPError(f"{r.status_code} from TMDB")
+            time.sleep(min(60, 2 + 3 * attempt))
             continue
         r.raise_for_status()
         return r.json()
-    r.raise_for_status()
+    raise SystemExit(f"TMDB kept failing after {tries} tries ({last}). Nothing was saved; run the same command again.")
 
 
 def main():

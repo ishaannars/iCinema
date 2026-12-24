@@ -74,3 +74,24 @@ def test_mood_rows_never_fill_with_off_mood_movies():
     assert "fallback=_mood_first(fallback)" in src           # thin rows stay shorter rather than off-mood
     assert 'both=[it for it in out if _n_genres(it)==len(_genre_sc)]' in src
     assert '_m["genre"] = _mood_genre' not in src           # no more stamping the searched genre on every movie
+
+
+def test_catalog_builder_retries_a_timeout(monkeypatch):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_service_index as b
+    import requests
+    calls = {"n": 0}
+
+    class R:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self): return {"ok": True}
+
+    def fake_get(*a, **k):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise requests.exceptions.ReadTimeout("slow")
+        return R()
+    monkeypatch.setattr(b.requests, "get", fake_get)
+    monkeypatch.setattr(b.time, "sleep", lambda s: None)
+    assert b.get("/x", {}, {}) == {"ok": True} and calls["n"] == 3
