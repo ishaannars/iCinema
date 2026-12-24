@@ -132,8 +132,6 @@ def profile_snapshot():
         "analytics_opt_out": bool(st.session_state.get("analytics_opt_out")),
         "only_mine": bool(st.session_state.get("only_mine")),
         "sf_tier": st.session_state.get("sf_tier", "noads"),
-        "sf_keep": sorted(st.session_state.get("sf_keep") or []),
-        "sf_pace": int(st.session_state.get("sf_pace") or 6),
         "sf_notnow": sorted(st.session_state.get("sf_notnow") or []),
         "sf_last": {k: int(v) for k, v in (st.session_state.get("sf_last") or {}).items()},
         "sf_prices": {k: float(v) for k, v in (st.session_state.get("sf_prices") or {}).items() if v},
@@ -854,7 +852,7 @@ def render_cinema_profile(p, include_insights=False, show_heading=True, tab_head
          "item-kNN · RP3beta · EASE · TF-IDF + SVD · gradient boosting · logistic regression"),
         ("Testing", "How it was checked",
          "Before launch, every model was scored on movie fans it had never seen, starting from just 3 likes each. "
-         "Each model is tested against a simpler option. When one lost, the simpler option stayed: the content model didn’t beat fans alone, so it no longer adds a fixed share to your main rows; the README lists every result.",
+         "Each model is tested against a simpler option. When a model lost, the simpler option stayed. For example, the content model didn’t beat the fan models alone, so it no longer adds a fixed share to your main rows. The README lists every result.",
          "held-out viewers · NDCG@10 · Recall@10 · bootstrap significance"),
         ("Showroom", "What you see",
          "Each row has one job, there’s one movie per series, and “chance you’ll love it” is calibrated on test "
@@ -1867,7 +1865,10 @@ def render_mood_suggestions():
                 st.button("×", key=f"mood_chip_{i}", on_click=_set_mood_live, args=(rest,))
         for i, (label, text) in enumerate(opts):
             on = _preset_active(text, spec)
-            st.button(label, key=f"mood_suggest_{'on_' if on else ''}{i}" if on else f"Add {label}", on_click=_toggle_preset, args=(text,))
+            tip = ("Removes Horror, War, and Crime, and movies fans tag as violent. It filters by genre and fans' tags, "
+                   "so a violent scene can still slip through.") if text == "not violent" else None
+            st.button(label, key=f"mood_suggest_{'on_' if on else ''}{i}" if on else f"Add {label}", on_click=_toggle_preset,
+                      args=(text,), help=tip)
     _spx = _mood_spec()
     mood = _spx["mood"]
     if mood and scores(mood) is None and not _spx.get("lookup"):
@@ -2909,13 +2910,6 @@ def _seen_tab():
     persist_from_fragment()
 
 
-def _add_from_services(name):
-    """Add a service from Your Services, and count the tap (no ID) if usage counts are on."""
-    toggle_streaming_service(name)
-    from src.telemetry import count as _count
-    _count(st.session_state, "worth_adding_tap", service=name)
-
-
 def _fans_usable():
     """True once at least one like, save or favorite is a movie MovieLens fans have rated (the fan models need one)."""
     try:
@@ -2925,24 +2919,11 @@ def _fans_usable():
         return True
 
 
-def _use_service_plan(services):
-    """Use This Plan: set your services in iCinema to the plan's mix (nothing outside iCinema changes)."""
-    st.session_state.streaming_services = list(services)
-    try:
-        _request_showroom_refresh()
-    except Exception:
-        pass
-    queue_profile_save()
-
-
 _GENRE_PLURAL = {"Thriller": "thrillers", "Comedy": "comedies", "Drama": "dramas", "Documentary": "documentaries",
                  "Mystery": "mysteries", "Western": "westerns", "Musical": "musicals", "Adventure": "adventure",
                  "Action": "action", "Horror": "horror", "Romance": "romance", "Animation": "animation",
                  "Anime": "anime", "Sci-Fi": "sci-fi", "Fantasy": "fantasy", "Crime": "crime", "War": "war films",
                  "Family": "family films", "History": "history"}
-# Pause notes come from each service's own help pages; services without a pause say so plainly.
-_PAUSE_NOTE = {"Netflix": "pause up to 3 months, profile kept", "Hulu": "pause up to 12 weeks",
-               "Disney+": "pause if billed by Disney+, not on bundles"}
 
 
 def _sf_notnow(name):
@@ -2952,39 +2933,14 @@ def _sf_notnow(name):
     queue_profile_save()
 
 
-def _sf_toggle_keep(name):
-    s = set(st.session_state.get("sf_keep") or set())
-    s.symmetric_difference_update({name})
-    st.session_state.sf_keep = s
-    queue_profile_save()
-
-
-def _sf_set_pace():
-    st.session_state.sf_pace = {"About 3": 3, "About 6": 6, "About 10": 10}.get(st.session_state.get("sf_pace_pick"), 6)
-    queue_profile_save()
-
-
-def _sf_remind():
-    """Reminders aren't built yet: count the interest (no ID, only if usage counts are on) and say so."""
-    st.session_state._sf_reminded = True
-    try:
-        from src.telemetry import count as _count
-        _count(st.session_state, "remind_me_tap")
-    except Exception:
-        pass
-
-
-def _plan_passed():
-    """Your Plan appears only if training/confirm_plan.py shipped (its rule is written in that file)."""
-    try:
-        return bool(json.loads((Path(__file__).parent / "data" / "plan_confirm.json").read_text()).get("ships"))
-    except Exception:
-        return False
+def _sf_toggle_service(name):
+    """Turn a service on or off from Your Services (same list as the Showroom picker), then save."""
+    toggle_streaming_service(name)
 
 
 def _render_service_fit():
     """Your Services: where your top picks stream (facts), one service that also has many of them (with its reasons),
-    Your Plan (only if its held-out test passed), and recent releases on your services.
+    and recent releases on your services. No switching or savings advice: that belongs to a separate product.
 
     Top picks = the movies iCinema ranks highest for you (your usual picks, never a search), with saved movies
     counted twice and listed first. Every comparison is a plain phrase, never a count or a per-movie price,
@@ -3001,6 +2957,15 @@ def _render_service_fit():
     ads = ss.get("sf_tier", "noads") == "ads"
     ranked = sorted(payloads.items(), key=lambda kv: float((kv[1] or {}).get("fit_top_pct") or 100.0))
     top = [(t, p) for t, p in ranked if (p or {}).get("movie") and p["movie"].get("media") != "tv"][:120]
+    if _sf.full_catalog_passed():
+        # Whole-catalog re-test shipped: top picks come from every movie on a service, ranked by the same fan
+        # model the test used (training/confirm_service_fit.py --pool all), not just the Showroom's candidates.
+        try:
+            full = _sf.full_catalog_picks(user_vector(_cf_signals()), 120)
+        except Exception:
+            full = []
+        if full:
+            top = [(m["title"], {"movie": m, "fit_top_pct": pct}) for m, pct in full if m.get("title")]
     saved = [t for t in (ss.get("saved") or [])]
     seen = [t for t in (ss.get("seen") or set())]
     movie_of = {t: dict(p["movie"]) for t, p in top}
@@ -3030,10 +2995,18 @@ def _render_service_fit():
     score = {n: sum(weight[t] for t in on_set[n]) for n in names}
     seen_on = {n: sum(1 for t in seen if on(t, n)) for n in names}
     mine = [n for n in (ss.get("streaming_services") or []) if n in on_set]
-    keep = set(ss.get("sf_keep") or set())
     mine_set = set().union(*[set(on_set[m]) for m in mine]) if mine else set()
 
     def posters(titles, k=4):
+        need = tuple((t, int((movie_of.get(t) or {}).get("year") or 0)) for t in titles[:k + 2]
+                     if not str((movie_of.get(t) or {}).get("poster_url") or "").startswith("https://"))
+        if need:                                   # whole-catalog picks arrive without art: fetch only what's shown
+            try:
+                for t, u in (get_poster_batch(need) or {}).items():
+                    if t in movie_of and u:
+                        movie_of[t]["poster_url"] = u
+            except Exception:
+                pass
         imgs = [str((movie_of.get(t) or {}).get("poster_url") or "") for t in titles]
         imgs = [(t, u) for t, u in zip(titles, imgs) if u.startswith("https://")][:k]
         return ('<div class="sf-posters">' + "".join(
@@ -3091,15 +3064,35 @@ def _render_service_fit():
                     if on_set[n]:
                         see_all(n, on_set[n], f"sf_all_{i}")
     else:
-        st.markdown('<div class="sf-insight">Choose your services in the Showroom to see where your top picks stream.</div>',
-                    unsafe_allow_html=True)
+        # No services chosen yet: pick them right here, and still show where your top picks stream.
+        st.markdown('<div class="sf-k">Which services do you pay for?</div>', unsafe_allow_html=True)
+        with st.container(key="sf_pick", horizontal=True, gap="small"):
+            for j, n in enumerate(STREAMING_SERVICES):
+                st.button(short(n), key=f"sf_pick_{j}", on_click=_sf_toggle_service, args=(n,))
+        leaders = sorted([n for n in names if score[n] > 0], key=lambda n: -score[n])[:3]
+        if leaders:
+            st.markdown('<div class="sf-k">Where Your Top Picks Stream</div>', unsafe_allow_html=True)
+            lead = score[leaders[0]] or 1
+            for i, n in enumerate(leaders):
+                phrase = ("Most of your top picks" if score[n] >= lead else
+                          "Plenty of your top picks" if score[n] >= 0.5 * lead else "A few of your top picks")
+                with st.container(key=f"sf_svc_{i}"):
+                    c1, c2, c3, c4 = st.columns([1.3, 2.6, 2.6, 1.1], vertical_alignment="center")
+                    with c1:
+                        st.markdown(f'<span class="sf-name">{html.escape(short(n))}</span>', unsafe_allow_html=True)
+                    with c2:
+                        st.markdown(posters(on_set[n]), unsafe_allow_html=True)
+                    with c3:
+                        st.markdown(f'<span class="sf-phrase">{phrase}</span>', unsafe_allow_html=True)
+                    with c4:
+                        see_all(n, on_set[n], f"sf_all_{i}")
 
     # 2. Also has your top picks: one service you don't have, only with a real cluster (5+ picks not on yours).
     notnow = set(ss.get("sf_notnow") or set())
     adds = {n: [t for t in on_set[n] if t not in mine_set] for n in names if n not in mine}
     add_w = {n: sum(weight[t] for t in ts) for n, ts in adds.items()}
     options = sorted([n for n in adds if n not in notnow and len(adds[n]) >= 5], key=lambda n: -add_w[n])
-    cand = options[0] if options else None
+    cand = options[0] if (options and mine) else None
     if cand:
         stated = {str(g) for g in (ss.get("genres") or [])}
         gcount = {}
@@ -3146,72 +3139,7 @@ def _render_service_fit():
                                     unsafe_allow_html=True)
                 st.button("Not Now", key="sf_notnow_btn", on_click=_sf_notnow, args=(cand,))
 
-    # 3. Your Plan: only if its held-out test shipped, with enough of your own signals, and only a clear swap.
-    enough = len(set(ss.get("likes") or set()) | set(saved)) >= 5
-    if mine and _plan_passed() and enough:
-        st.markdown('<div class="sf-k">Your Plan <span class="sf-k-note">optional</span></div>', unsafe_allow_html=True)
-        flexible = [m for m in mine if m not in keep]
-        only = {m: [t for t in on_set[m] if not any(t in on_set[o] for o in mine if o != m)] for m in mine}
-        pace = int(ss.get("sf_pace") or 6)
-        step = None
-        if cand and flexible:
-            weakest = min(flexible, key=lambda m: len(only[m]))
-            gain, lose = len(adds[cand]), len(only[weakest])
-            if gain >= 1.5 * max(lose, 1) and gain - lose >= 5:
-                months = min(6, max(1, -(-max(lose, 1) // pace)))
-                import datetime as _dt
-                _t = _dt.date.today()
-                _m = (_t.month - 1 + months) % 12 + 1
-                when = _dt.date(2000, _m, 1).strftime("%b")
-                step = (weakest, when, months)
-        with st.container(key="sf_plan"):
-            st.markdown('<div class="sf-plan-lead">Keep watching what you love, and only pay for what you’re watching.</div>'
-                        f'<div class="sf-plan-row"><span class="sf-plan-when">Now</span>'
-                        f'<span class="sf-plan-mix">{html.escape(" · ".join(short(m) for m in mine))}</span></div>',
-                        unsafe_allow_html=True)
-            if step:
-                weakest, when, months = step
-                after = [m for m in mine if m != weakest] + [cand]
-                note = _PAUSE_NOTE.get(short(weakest), "cancel anytime, rejoin later")
-                c1, c2 = st.columns([5, 1], vertical_alignment="center")
-                with c1:
-                    st.markdown(f'<div class="sf-plan-row"><span class="sf-plan-when">Around {when}</span>'
-                                f'<span class="sf-plan-mix">{html.escape(" · ".join(short(m) for m in after))}</span>'
-                                f'<span class="sf-plan-note">pause {html.escape(short(weakest))} ({html.escape(note)})</span></div>',
-                                unsafe_allow_html=True)
-                with c2:
-                    with st.container(key="sf_why_plan"):
-                        with st.popover("Why"):
-                            st.markdown(f'<div class="rs-title">Why around {when}?</div>'
-                                        f'<div class="rs-line">{html.escape(short(cand))} has far more of your top picks you '
-                                        f'don’t have than {html.escape(short(weakest))} has that only it carries.</div>'
-                                        f'<div class="rs-line">{html.escape(short(weakest))} isn’t marked Keep. At about {pace} '
-                                        f'movies a month, around {when} is when you’d likely finish what only it has.</div>'
-                                        f'<div class="rs-line">Still {len(mine)} service{"s" if len(mine) != 1 else ""}. We check '
-                                        'again as your taste and the catalogs change.</div>', unsafe_allow_html=True)
-                p = from_price(cand, ads)
-                if p:
-                    yearly = int(round(p * 12 / 10.0) * 10)
-                    st.markdown(f'<div class="sf-plan-save">{len(mine) + 1} services’ picks for the price of {len(mine)}: '
-                                f'about ${yearly} a year less than paying for all {len(mine) + 1}, at list prices.</div>',
-                                unsafe_allow_html=True)
-            else:
-                st.markdown('<div class="sf-plan-save">Your services are a good fit right now.</div>', unsafe_allow_html=True)
-            with st.container(key="sf_plan_controls", horizontal=True, gap="small"):
-                for j, m in enumerate(mine):
-                    st.button("Keep " + short(m), key=f"sf_keep_{j}", type="primary" if m in keep else "secondary",
-                              on_click=_sf_toggle_keep, args=(m,))
-                with st.container(key="sf_pace_pop"):
-                    with st.popover(f"Pace: about {pace} a month"):
-                        st.radio("Movies you watch a month", ["About 3", "About 6", "About 10"],
-                                 index={3: 0, 6: 1, 10: 2}.get(pace, 1), key="sf_pace_pick",
-                                 on_change=_sf_set_pace)
-                st.button("Remind Me When to Switch", key="sf_remind", on_click=_sf_remind)
-            if ss.get("_sf_reminded"):
-                st.markdown('<div class="sf-foot">Reminders are coming soon. We noted your interest (no ID attached).</div>',
-                            unsafe_allow_html=True)
-
-    # 4. New for you: recent releases among your top picks on your services.
+    # 3. New for you: recent releases among your top picks on your services.
     import datetime as _dt2
     year_now = _dt2.date.today().year
     recent = [t for t in picks if t in mine_set and int((movie_of.get(t) or {}).get("year") or 0) >= year_now - 1]
@@ -3248,14 +3176,6 @@ def _render_service_fit():
                 ss.sf_prices = {k: v for k, v in own.items() if v is not None}
         with st.container(key="sf_how"):
             with st.popover("How This Works"):
-                try:
-                    plan = json.loads((Path(__file__).parent / "data" / "plan_confirm.json").read_text())
-                    plan_line = (f"Your Plan passed its test: its two services held {plan['share_plan']:.0%} of held-out "
-                                 f"viewers’ later favorites, versus {max(plan['share_biggest_catalogs'], plan['share_most_popular']):.0%} "
-                                 "for the better simple choice." if plan.get("ships") else
-                                 "Your Plan didn’t pass its test yet, so this page shows facts only.")
-                except Exception:
-                    plan_line = "Your Plan appears only after its test passes."
                 st.markdown('<div class="rs-title">How this works</div>'
                             '<div class="rs-line">Top picks are the movies iCinema ranks highest for you, from your usual '
                             'picks (never a search). Saved movies count twice and come first.</div>'
@@ -3263,13 +3183,12 @@ def _render_service_fit():
                             '“Most,” half as many or more gets “Plenty,” fewer gets “A few.”</div>'
                             '<div class="rs-line">A service you don’t have appears only with 5 or more of your top picks '
                             'not on your services.</div>'
-                            f'<div class="rs-line">{html.escape(plan_line)}</div>'
                             f'<div class="rs-line">Where movies stream: JustWatch via TMDB'
                             + (f', catalogs from {_six.built()}' if _six.available() else "") + f'. List prices: {AS_OF}.</div>',
                             unsafe_allow_html=True)
-    st.markdown('<div class="sf-foot">Top picks = the movies iCinema ranks highest for you · where they stream: JustWatch '
-                f'via TMDB · list prices, {AS_OF} · movies only, in the US · ranked by your taste, never by who pays.</div>',
-                unsafe_allow_html=True)
+    st.markdown('<div class="sf-foot">Top picks are the movies iCinema ranks highest for you, '
+                'ranked by your taste, never by who pays. This page covers movies only, in the US.<br>'
+                f'Where they stream: JustWatch via TMDB. List prices: {AS_OF}.</div>', unsafe_allow_html=True)
 
 
 @st.fragment
@@ -3435,12 +3354,17 @@ def _render_showroom(p):
             from src.mood import top_rows as _mood_rows
             from src.cf_model import movie_at as _movie_at
             _have = {str(m.get("title", "")).casefold() for m in candidate_pool}
-            _mood_genre = next((g for g in GENRES if g.casefold() in _mq.casefold()), None)
+            from src.mood import genre_scores as _gs
+            # Genres asked for, and which movies fans actually tag with each. A pulled-in movie is labeled with a
+            # searched genre only when fans tag it that way (before, every pulled-in movie was labeled with it).
+            _asked = [g for g in GENRES if re.search(rf"\b{re.escape(g.casefold())}\b", _mq.casefold())]
+            _gsc = {g: _gs(g) for g in _asked}
             for _r in _mood_rows(_mq, 150):
                 _m = _movie_at(_r)
-                if _m and _mood_genre:
-                    _m["genre"] = _mood_genre
-                    _m["tags"] = [_mood_genre]
+                _tagged = [g for g in _asked if _gsc[g] is not None and float(_gsc[g][_r]) > 0]
+                if _m and _tagged:
+                    _m["genre"] = _tagged[0]
+                    _m["tags"] = _tagged
                 if _m and _m["title"] and _m["title"].casefold() not in _have:
                     candidate_pool.append(_m)
                     _have.add(_m["title"].casefold())
@@ -3503,6 +3427,15 @@ def _render_showroom(p):
                     out|={str(x) for x in g}
             return out
 
+        _genre_sc={}
+        if _mood_q:
+            from src.mood import genre_scores as _gscore
+            for _g in GENRES:
+                if re.search(rf"\b{re.escape(_g.casefold())}\b", str(_mood_q).casefold()):
+                    _v=_gscore(_g)
+                    if _v is not None:
+                        _genre_sc[_g]=_v
+
         def _mood_first(items):
             """A mood narrows the row: movies fans describe that way first (top 20% of tag matches), then other
             clear matches (top half). Movies fans never describe that way, or in a clashing genre (a comedy
@@ -3520,7 +3453,18 @@ def _render_showroom(p):
                 return float(_mood[i]) if i is not None else 0.0
             hit=[it for it in keep if _sc(it)>=_hi]
             near=[it for it in keep if _mid<=_sc(it)<_hi]
-            return hit+near
+            out=hit+near
+            if _genre_sc:
+                # Genre words: a movie must be in an asked genre (its real genres from data/cf_genres.json, or fans'
+                # tags until that file exists). One genre: only that genre. "horror comedy": both first, then one;
+                # a movie in neither never shows.
+                def _n_genres(it):
+                    i=_cf_idx(it[1])
+                    return sum(1 for g in _genre_sc.values() if i is not None and float(g[i])>0)
+                both=[it for it in out if _n_genres(it)==len(_genre_sc)]
+                one=[it for it in out if 0<_n_genres(it)<len(_genre_sc)]
+                out=both+one
+            return out
         content_memo={}
         # Recent movies MovieLens fans haven't rated: placed by the new-release model (if it passed).
         from src.new_releases import viewer as _nr_viewer, affinity as _nr_affinity
@@ -3942,6 +3886,8 @@ def _render_showroom(p):
             fallback=_time_filter([item for item in ranked if item[1]["title"] not in reserved
                                    and _franchise(item[1]["title"]) not in reserved_series
                                    and (not _only or item[1]["title"] in _mine_ok)],_tspec)
+            if _mood is not None:
+                fallback=_mood_first(fallback)     # a row comes out shorter rather than off-mood
             extra=fallback[:need]
             reserved_series.update(_franchise(m["title"]) for _,m in extra)
             row_choices[row_name].extend(extra)

@@ -257,26 +257,18 @@ The people who pay for discovery problems are the streaming services: hard disco
 
 ## Recent test results
 
-- **Your Services (launch version):** where your top picks stream, as posters and plain phrases ("Most," "Plenty,"
+- **Your Services (facts only):** where your top picks stream, as posters and plain phrases ("Most," "Plenty,"
   "A few") rather than counts, because the counts are estimates; at most one service you don't have, only with 5+
-  of your top picks, with a short "Why"; recent releases on your services. List prices default to no-ads plans.
-- **Your Plan (waiting on its test):** `training/confirm_plan.py` asks whether choosing two services by your
-  predicted favorites holds more of 3,000 held-out viewers' later loves than the two biggest catalogs or the two
-  most popular services (rule: +2% relative over the better one, 95% interval above zero, written before running).
-  Until `data/plan_confirm.json` says it ships, Your Services shows facts only, with no switch suggestions.
-  Add-on channels sold through another app (for example Starz on Apple TV) and stores don't count as the
-  service itself, so catalogs and the plan test only use each service's own subscription listings.
-
-- **Your Services, counted honestly:** "movies you'd likely love" = the calibrated odds are 50% or more, across
-  every movie iCinema scored for you (not a fixed top 40), checked against one shared catalog table of what each
-  service streams in the US (`data/service_index.json`, built weekly by `tools/build_service_index.py` from
-  TMDB's JustWatch data). Prices are yours, or dated starting prices (with ads or without, your choice), labeled
-  "from". Sharing one catalog table means no per-user lookups, so the page stays instant as users grow.
-
-- **Your Best Plan (exact search, not a learned model):** for your top 40 matches, iCinema checks every mix of
-  the paid services (at most 256) and shows a plan only if it is a real improvement: the cheapest mix that keeps
-  every match you can watch now, or the mix with 2+ more matches for no more money. Prices are yours, or dated
-  starting prices labeled "from". "Use This Plan" changes your services in iCinema only.
+  of your top picks, with a short "Why"; recent releases on your services. With no services chosen yet, you pick
+  them right there and still see where your top picks stream. List prices default to no-ads plans. It gives no
+  switching or savings advice: a money tool would need its own evidence and is a separate idea.
+- **Which two services hold your future favorites (research finding):** on 3,000 held-out viewers, two services
+  chosen by each viewer's predicted favorites held 47.1% of the movies they later loved, versus 44.9% for the two
+  most popular services, 43.3% for the two biggest catalogs, and 28.2% for a random pair (+2.15 points, 95%
+  interval +0.86 to +3.45; rule written first in `training/confirm_plan.py`). A modest gain, reported, not used
+  for advice in the app.
+- **Catalogs count only the service itself:** add-on channels sold through another app (Starz on Apple TV), stores,
+  Amazon's free tier, and cable-login apps (DisneyNOW) don't count as the paid service.
 
 - **New-release bridge (built, test next):** when you like a movie fans haven't rated yet, the new-release model
   (tested: it placed new releases better than genre and popularity) finds its two closest fan-rated movies, and
@@ -293,6 +285,13 @@ The people who pay for discovery problems are the streaming services: hard disco
 - **Odds on show cards: didn't ship.** The same calibration that works for movies was tried on shows, with the rule written first. On 5,000 held-out Amazon reviewers the ranking couldn't tell loved shows from the rest (AUC 0.498). Reviewers rated 90% of their shows 4+ stars, because people mostly review what they already chose to watch. A flat "about 90%" would have passed on calibration error alone (0.5 points), which is why a validity check comes first. Show cards keep their rank: the show model does pick which shows fans watch better than popularity, it just can't promise you'll love them.
 
 ## Waiting on a test
+
+- **Your Services from the whole catalog:** the service tests ranked the 3,000 most-loved movies; the re-test
+  (`training/confirm_service_fit.py --pool all`, same rules) ranks every MovieLens movie on a service. The app
+  switches to whole-catalog top picks only if it ships.
+- **Every recent movie placed:** the new-release model placed the 1,310 best-known recent films. It now also
+  places every recent film on the services, matched through Wikidata's own TMDB-id field (Wikidata only), so a
+  new movie's odds rest on its filmmakers instead of story and style alone.
 
 
 ## Coming next
@@ -311,8 +310,8 @@ for revenue without permission from GroupLens (the University of Minnesota licen
 requires a separate written agreement for any commercial use (its where-to-watch data comes from JustWatch).
 
 **Who would pay, in order:**
-1. **Smaller and free-with-ads services, through referrals.** "Worth Adding" in Your Services is the moment a
-   viewer adds a service for a reason ("6 new matches"). Those taps are counted with no ID, only if usage counts are on.
+1. **Smaller and free-with-ads services, through referrals.** "Also Has Your Top Picks" in Your Services shows a
+   viewer a service for a reason (the movies they'd love there), ranked by taste, never by who pays.
 2. **Aggregate demand insights, at scale.** Group totals only (for example, how many people would love movies they
    can't watch on a service), with minimum group sizes. iCinema never sells personal information.
 

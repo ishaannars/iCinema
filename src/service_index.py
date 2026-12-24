@@ -40,3 +40,11 @@ def carries(service, tmdb_id):
 def catalog_size(service):
     d = _load()
     return len(d[0].get(service, set())) if d else 0
+
+
+def any_service_ids(exclude_free=True):
+    """Every TMDB id on at least one service (the paid ones unless exclude_free is False)."""
+    d = _load()
+    if not d:
+        return set()
+    return set().union(*[ids for s, ids in d[0].items() if not (exclude_free and s.startswith("Free"))])

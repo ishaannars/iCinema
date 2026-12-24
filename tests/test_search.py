@@ -382,7 +382,7 @@ def test_batch97_feedback():
     """A mood narrows rows (no comedy under "dark and tense"); Undo lives in the card's action row; the Profile
     tab is its own fragment, so switching sections doesn't rebuild the Showroom; key answers are pills."""
     mood = _fn_src("app.py", "_render_showroom")
-    assert "_clash_words" in mood and "return hit+near" in mood
+    assert "_clash_words" in mood and "out=hit+near" in mood
     src = _app_src()
     assert "undo_pop_" in src and "def render_profile_tab():" in src and "render_profile_tab()" in src
     assert "ready-pill" in (ROOT / "src" / "screens" / "ready.py").read_text()
@@ -401,7 +401,7 @@ def test_service_fit_shows_numbers_only_when_tested():
     """Your Services: expected loves per service appear only if the service-fit model passed its test;
     otherwise plain pick counts. It is worded as loving, never watching."""
     src = _fn_src("app.py", "_render_service_fit")
-    assert "_plan_passed()" in src and "Also Has Your Top Picks" in src and "Clear choice" in src and "Close call" in src
+    assert "Also Has Your Top Picks" in src and "Clear choice" in src and "Close call" in src
     from src.service_fit import fit
     rows = fit([("A", .6), ("B", .5)], {"A": {"p": ["n"]}, "B": {"p": ["n", "h"]}}, ["n", "h"],
                lambda a, name: name in ((a or {}).get("p") or []))
@@ -443,7 +443,7 @@ def test_final5_honesty_and_consistency():
     same pill row; a Seen "Loved it" becomes a like; Your Money compares value only across priced services."""
     src = _app_src()
     assert "_fu = _fans_usable()" in src and "Like one older favorite" in src
-    assert "from_price(cand, ads)" in src and "len(adds[n]) >= 5" in src
+    assert "price_line(cand)" in src and "len(adds[n]) >= 5" in src
     cards = (ROOT / "src" / "ui" / "cards.py").read_text()
     assert '"TMDB {' not in cards and "Viewers {" in cards
     assert "[3.35, 0.90]" in (ROOT / "src" / "ui" / "shows.py").read_text()
@@ -480,12 +480,14 @@ def test_one_wabi_sabi_palette():
 
 
 def test_your_services_combined_page():
-    """Facts first (posters + plain phrases, no counts), one service you don't have with a Why, Your Plan only if
-    its test shipped, recent releases, and every control a pill; one heading style across Profile."""
+    """Facts first (posters + plain phrases, no counts), one service you don't have with a Why, recent releases,
+    a picker when no services are chosen, and no switching or savings advice; one heading style across Profile."""
     src = _app_src()
-    for s in ("On Your Services", "Also Has Your Top Picks", "Your Plan", "New For You", "How This Works",
-              "Most of your top picks", "Plenty of your top picks", "_plan_passed()", "Remind Me When to Switch",
+    for s in ("On Your Services", "Also Has Your Top Picks", "New For You", "How This Works",
+              "Most of your top picks", "Plenty of your top picks", "Where Your Top Picks Stream",
               "ranked by your taste, never by who pays"):
         assert s in src, s
+    for gone in ("Your Plan", "Remind Me When to Switch", "a year less", "pause "):
+        assert gone not in src, gone
     parts = (ROOT / "src" / "ui" / "parts.py").read_text()
     assert 'class="pf-title profile-likes-title">Your Likes' in parts

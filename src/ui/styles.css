@@ -104,61 +104,7 @@ div[data-testid="stMarkdownContainer"] p{
 }
 
 /* Step 2 preference block scales */
-.pref-scale-wrap{
-    margin:.35rem 0 .8rem;
-}
-.pref-scale-ends{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    gap:1rem;
-    margin-bottom:.55rem;
-    color:var(--muted);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:.94rem;
-    line-height:1.35;
-    font-weight:650;
-}
-.pref-scale-ends span:last-child{
-    text-align:right;
-}
-.genre-helper{
-    margin:.15rem 0 .72rem;
-    color:var(--muted);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:.92rem;
-    line-height:1.4;
-    font-weight:550;
-}
-.pref-scale-clicks{
-    margin-top:.95rem;
-    margin-bottom:1.9rem;
-}
-.pref-scale-clicks div[data-testid="stHorizontalBlock"]{
-    gap:.72rem !important;
-}
-.pref-scale-clicks div.stButton>button{
-    min-height:4.05rem !important;
-    height:4.05rem !important;
-    padding:0 !important;
-    border-radius:999px !important;
-    font-size:.74rem !important;
-    line-height:1.16 !important;
-    border:1px solid rgba(173,169,162,.28) !important;
-    background:rgba(243,240,234,.04) !important;
-}
-.pref-scale-clicks div.stButton>button:hover{
-    border-color:rgba(173,169,162,.48) !important;
-    background:rgba(243,240,234,.04) !important;
-}
-.pref-scale-clicks div.stButton>button p{
-    font-size:.74rem !important;
-    line-height:1.16 !important;
-    margin:0 !important;
-    white-space:normal !important;
-    text-align:center !important;
-    font-weight:700 !important;
-}
+
 [class*="st-key-priority_card_"]{
     margin-bottom:1.15rem !important;
 }
@@ -202,8 +148,7 @@ div[data-testid="stMarkdownContainer"] p{
 
 /* Step 1 — rating + search polish */
 
-[class*="st-key-like_"] button,
-[class*="st-key-fav_"] button{
+[class*="st-key-like_"] button{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;
     font-size:.68rem !important;
     font-weight:700 !important;
@@ -648,9 +593,6 @@ div[data-testid="stTextInput"] input{
 /* Keep the final profile interpretation as the single editorial accent */
 
 /* Step 2 scale text follows the shared system */
-.pref-scale-ends{
-    font-family:var(--ui-font) !important;
-}
 
 /* Step 3 rows */
 
@@ -732,7 +674,6 @@ div[data-testid="stTextInput"] input{
     text-align:center !important;
     white-space:normal !important;
 }
-.genre-helper{margin-bottom:.9rem !important}
 
 /* Step 3: card itself is the control; selected state is a small top-right check. */
 [class*="st-key-priority_card_"] button{
@@ -766,8 +707,7 @@ div[data-testid="stTextInput"] input{
 h1,h2,h3,h4{letter-spacing:-.025em}
 div[data-testid="stHeadingWithActionElements"]{margin-bottom:.12rem}
 div[data-testid="stCaptionContainer"]{margin-top:.08rem;margin-bottom:.68rem}
-.pref-scale-wrap{margin:.42rem 0 .95rem !important}
-.pref-scale-clicks{margin-top:.82rem !important;margin-bottom:1.7rem !important}
+
 .showroom-header{margin-bottom:1.1rem !important}
 .showroom-tab-start{height:.24rem !important}
 .showroom-row{margin-top:.82rem !important;margin-bottom:.06rem !important}
@@ -1132,8 +1072,7 @@ div[data-testid="stCustomComponentV1"] iframe{
 }
 
 /* Step 1: slightly denser without changing the poster treatment. */
-[class*="st-key-like_"] button,
-[class*="st-key-fav_"] button{
+[class*="st-key-like_"] button{
     min-height:1.92rem !important;
     padding:.28rem .2rem !important;
 }
@@ -1149,14 +1088,7 @@ div[data-testid="stTextInput"]{margin-top:.2rem !important;margin-bottom:.22rem 
 .step2-header{margin-bottom:.82rem !important}
 .step2-title{margin-bottom:.34rem !important}
 .step2-question{margin:.04rem 0 .48rem !important}
-.pref-scale-wrap{margin:.26rem 0 .54rem !important}
-.pref-scale-ends{margin-bottom:.34rem !important}
-.pref-scale-clicks{margin-top:.46rem !important;margin-bottom:1.02rem !important}
-.pref-scale-clicks div.stButton>button{
-    min-height:3.35rem !important;
-    height:3.35rem !important;
-}
-.genre-helper{margin:.08rem 0 .52rem !important}
+
 [class*="st-key-genre_"] button{
     margin:.04rem 0 .26rem !important;
 }
@@ -1272,9 +1204,6 @@ div[data-testid="stTextInput"]{margin-top:.2rem !important;margin-bottom:.22rem 
     margin-top:.88rem !important;
 }
 /* Step 3: add breathing room between the prompt and the six selection cards. */
-.step3-subtitle{
-    margin-bottom:2.02rem !important;
-}
 
 /* V5.99: keep all Showroom tabs starting at the same vertical position. */
 .showroom-tab-start{
@@ -1286,8 +1215,7 @@ div[data-testid="stTextInput"]{margin-top:.2rem !important;margin-bottom:.22rem 
 
 /* V5.100 final onboarding + tab alignment polish */
 /* Step 1: pull Like/Favorite closer to the year without changing card sizing. */
-[class*="st-key-like_"],
-[class*="st-key-fav_"]{
+[class*="st-key-like_"]{
     margin-top:-.24rem !important;
 }
 
@@ -1321,8 +1249,7 @@ div[data-testid="stTextInput"]{margin-top:.2rem !important;margin-bottom:.22rem 
 
 /* V5.104 final control alignment + clean Showroom transition */
 /* Step 1: keep Like/Favorite close to the title/year block. */
-[class*="st-key-like_"],
-[class*="st-key-fav_"]{
+[class*="st-key-like_"]{
     margin-top:-.78rem !important;
 }
 
@@ -1575,9 +1502,7 @@ div[data-testid="stStatusWidget"]::after{
 .step2-header{
     margin-bottom:1.02rem !important;
 }
-.step3-subtitle{
-    margin-bottom:1.48rem !important;
-}
+
 .search-shell{
     margin-top:1.35rem !important;
 }
@@ -2737,8 +2662,7 @@ div[data-testid="stStatusWidget"]{
 }
 
 /* Step 1 action breathing room */
-[class*="st-key-like_"],
-[class*="st-key-fav_"]{
+[class*="st-key-like_"]{
     margin-top:0 !important;
 }
 
@@ -2755,15 +2679,13 @@ div[data-testid="stStatusWidget"]{
 /* Keep Step 1 title/year proportionally smaller and compact. */
 
 /* Like / Favorite become slightly shorter while staying easy to tap. */
-[class*="st-key-like_"] button,
-[class*="st-key-fav_"] button{
+[class*="st-key-like_"] button{
     min-height:2.05rem !important;
     height:2.05rem !important;
     padding:.12rem .34rem !important;
     border-radius:999px !important;
 }
-[class*="st-key-like_"] button p,
-[class*="st-key-fav_"] button p{
+[class*="st-key-like_"] button p{
     font-size:.72rem !important;
     line-height:1 !important;
     font-weight:690 !important;
@@ -2786,8 +2708,7 @@ div[data-testid="stStatusWidget"]{
 /* Scale title/year proportionally. */
 
 /* Slightly smaller Like/Favorite buttons, with exact centered labels. */
-[class*="st-key-like_"] button,
-[class*="st-key-fav_"] button{
+[class*="st-key-like_"] button{
     min-height:1.96rem !important;
     height:1.96rem !important;
     padding:.1rem .3rem !important;
@@ -2797,9 +2718,7 @@ div[data-testid="stStatusWidget"]{
     text-align:center !important;
 }
 [class*="st-key-like_"] button p,
-[class*="st-key-like_"] button span,
-[class*="st-key-fav_"] button p,
-[class*="st-key-fav_"] button span{
+[class*="st-key-like_"] button span{
     display:block !important;
     width:100% !important;
     margin:0 !important;
@@ -3257,17 +3176,17 @@ a.watch-link::after{content:" ↗";font-size:.8em;opacity:.6;}
 /* Button labels dead-center, vertically and horizontally. */
 [class*="st-key-save_"] button,[class*="st-key-seen_"] button,[class*="st-key-skip_"] button,[class*="st-key-undo_"] button,
 [class*="st-key-tonight_"] button,[class*="st-key-savedseen_"] button,[class*="st-key-unsave_"] button,
-[class*="st-key-like_"] button,[class*="st-key-fav_"] button{
+[class*="st-key-like_"] button{
     display:flex !important;align-items:center !important;justify-content:center !important;padding-top:0 !important;padding-bottom:0 !important;
 }
 [class*="st-key-save_"] button > div,[class*="st-key-seen_"] button > div,[class*="st-key-skip_"] button > div,[class*="st-key-undo_"] button > div,
 [class*="st-key-tonight_"] button > div,[class*="st-key-savedseen_"] button > div,[class*="st-key-unsave_"] button > div,
-[class*="st-key-like_"] button > div,[class*="st-key-fav_"] button > div{
+[class*="st-key-like_"] button > div{
     display:flex !important;align-items:center !important;justify-content:center !important;margin:0 !important;height:100% !important;
 }
 [class*="st-key-save_"] button p,[class*="st-key-seen_"] button p,[class*="st-key-skip_"] button p,[class*="st-key-undo_"] button p,
 [class*="st-key-tonight_"] button p,[class*="st-key-savedseen_"] button p,[class*="st-key-unsave_"] button p,
-[class*="st-key-like_"] button p,[class*="st-key-fav_"] button p{margin:0 !important;padding:0 !important;line-height:1 !important;}
+[class*="st-key-like_"] button p{margin:0 !important;padding:0 !important;line-height:1 !important;}
 /* Landing: a touch more room, and the note in the profile's editorial serif. */
 .hero-subtitle{margin-bottom:1.85rem !important;}
 /* Profile: more room under the heading; the same gap above and below every section title. */
@@ -3326,13 +3245,13 @@ div .watch-availability{height:2.05rem !important;min-height:2.05rem !important;
    profile titles aligned with the text inside the bubbles. */
 [class*="st-key-save_"] button,[class*="st-key-seen_"] button,[class*="st-key-skip_"] button,
 [class*="st-key-undo_"] button,[class*="st-key-tonight_"] button,[class*="st-key-savedseen_"] button,
-[class*="st-key-unsave_"] button,[class*="st-key-like_"] button,[class*="st-key-fav_"] button{
+[class*="st-key-unsave_"] button,[class*="st-key-like_"] button{
     display:flex !important;align-items:center !important;justify-content:center !important;
     padding-top:0 !important;padding-bottom:0 !important;line-height:1 !important;
 }
 [class*="st-key-save_"] button *,[class*="st-key-seen_"] button *,[class*="st-key-skip_"] button *,
 [class*="st-key-undo_"] button *,[class*="st-key-tonight_"] button *,[class*="st-key-savedseen_"] button *,
-[class*="st-key-unsave_"] button *,[class*="st-key-like_"] button *,[class*="st-key-fav_"] button *{
+[class*="st-key-unsave_"] button *,[class*="st-key-like_"] button *{
     display:flex !important;align-items:center !important;justify-content:center !important;
     margin:0 !important;padding:0 !important;line-height:1 !important;text-align:center !important;
 }
@@ -3439,7 +3358,7 @@ div.element-container:has(iframe[title*="browser_storage"]){
 /* Step 2: same heading style and spacing for all three questions; Back buttons match */
 .step2-question-next{margin-top:2.1rem !important;}
 .step2-question{margin-bottom:.55rem !important;}
-.pref-scale-clicks{margin-bottom:0 !important;}
+
 [class*="st-key-back_"] button{min-height:3.55rem !important;border-radius:18px !important;}
 [class*="st-key-back_"] button p{font-size:.76rem !important;font-weight:650 !important;}
 .st-key-edit_preferences button,.st-key-reset_profile_tab button{min-height:2.4rem !important;border-radius:999px !important;}
@@ -3488,13 +3407,11 @@ div.element-container:has(iframe[title*="browser_storage"]){
 .st-key-step1_shelf [data-testid="stColumn"] [data-testid="stColumn"],
 .st-key-step1_shelf [data-testid="column"] [data-testid="column"]{min-width:0 !important;}
 .st-key-step1_shelf [class*="st-key-like_"] button,
-.st-key-step1_shelf [class*="st-key-fav_"] button,
 .st-key-step1_shelf [class*="st-key-shelfskip_"] button{
     width:100% !important;min-width:0 !important;height:1.9rem !important;min-height:1.9rem !important;
     padding:0 .15rem !important;border-radius:999px !important;
 }
 .st-key-step1_shelf [class*="st-key-like_"] button *,
-.st-key-step1_shelf [class*="st-key-fav_"] button *,
 .st-key-step1_shelf [class*="st-key-shelfskip_"] button *{
     font-size:.64rem !important;font-weight:690 !important;white-space:nowrap !important;
 }
@@ -3511,7 +3428,6 @@ div.element-container:has(iframe[title*="browser_storage"]){
     text-overflow:ellipsis !important;-webkit-line-clamp:unset !important;
 }
 .st-key-step1_shelf [class*="st-key-like_"],
-.st-key-step1_shelf [class*="st-key-fav_"],
 .st-key-step1_shelf [class*="st-key-shelfskip_"]{
     margin:0 !important;padding:0 !important;height:1.9rem !important;min-height:1.9rem !important;
     display:block !important;
@@ -3521,12 +3437,10 @@ div.element-container:has(iframe[title*="browser_storage"]){
 .st-key-step1_shelf [data-testid="stColumn"] [data-testid="stColumn"] [data-testid="stVerticalBlock"],
 .st-key-step1_shelf [data-testid="column"] [data-testid="column"] [data-testid="stVerticalBlock"]{gap:0 !important;}
 .st-key-step1_shelf [class*="st-key-like_"] button,
-.st-key-step1_shelf [class*="st-key-fav_"] button,
 .st-key-step1_shelf [class*="st-key-shelfskip_"] button{
     margin:0 !important;box-sizing:border-box !important;line-height:1 !important;
 }
 .st-key-step1_shelf [class*="st-key-like_"] button *,
-.st-key-step1_shelf [class*="st-key-fav_"] button *,
 .st-key-step1_shelf [class*="st-key-shelfskip_"] button *{
     display:flex !important;align-items:center !important;justify-content:center !important;
     margin:0 !important;padding:0 !important;line-height:1 !important;
@@ -3632,8 +3546,6 @@ div.element-container:has(iframe[title*="browser_storage"]){
 }
 /* The love chance reuses the quiet rank-note style. */
 
-.privacy-note{font-family:var(--ui-font);color:var(--muted2);font-size:.72rem;line-height:1.4;margin:.2rem 0 .6rem;max-width:560px}
-
 /* Phones: a calm 2 x 2 grid per row instead of a sideways swipe, so nothing hides off-screen. */
 @media (max-width: 640px){
   [class*="st-key-showroom_swipe_"] [data-testid="stHorizontalBlock"]{flex-wrap:wrap !important;overflow-x:visible !important;
@@ -3708,7 +3620,7 @@ div.stButton > button > div, div.stButton > button p{width:100% !important;margi
 [class*="st-key-shelf_card_"] [class*="st-key-shelfskip_"] button p{font-size:1.05rem !important;line-height:1 !important;margin:0 !important;}
 .poster-caption.art-titled{min-height:0 !important;height:auto !important;margin:.5rem 0 .1rem !important;}
 .poster-caption.art-titled .poster-caption-year{margin-top:0 !important;}
-.st-key-step1_shelf [class*="st-key-like_"],.st-key-step1_shelf [class*="st-key-fav_"]{margin-top:.55rem !important;}
+.st-key-step1_shelf [class*="st-key-like_"]{margin-top:.55rem !important;}
 
 /* Profile: three matching pills in one row. */
 .st-key-edit_preferences button,.st-key-reset_profile_tab button,.st-key-taste_changed button,.st-key-taste_undo button{
@@ -3911,9 +3823,6 @@ div.stButton > button > div, div.stButton > button p{width:100% !important;margi
 .model-name,
 .model-note,
 .model-row,
-.pref-scale-clicks div.stButton>button,
-.pref-scale-clicks div.stButton>button p,
-.privacy-note,
 .profile-analysis-row,
 .profile-chip,
 .profile-label,
@@ -3925,7 +3834,6 @@ div.stButton > button > div, div.stButton > button p{width:100% !important;margi
 .services-help,
 .st-key-search_add_favorite button,
 .st-key-search_add_like button,
-.st-key-step1_shelf [class*="st-key-fav_"] button *,
 .st-key-step1_shelf [class*="st-key-like_"] button *,
 .st-key-step1_shelf [class*="st-key-shelfskip_"] button *,
 .tonight-hook,
@@ -3939,9 +3847,6 @@ div.stButton > button > div, div.stButton > button p{width:100% !important;margi
 .whatsnext-noimg,
 .whatsnext-why,
 [class*="st-key-dislike_"] button p,
-[class*="st-key-fav_"] button,
-[class*="st-key-fav_"] button p,
-[class*="st-key-fav_"] button span,
 [class*="st-key-like_"] button,
 [class*="st-key-like_"] button p,
 [class*="st-key-like_"] button span,
@@ -4026,7 +3931,7 @@ div.stButton>button:focus-visible,[data-testid="stPopover"] button:focus-visible
 /* Comfortable taps on laptop: card pills and actions are at least 36px tall. */
 [class*="st-key-showroom_controls_"] [data-testid="stPopover"] button,[class*="st-key-showroom_controls_"] div.stButton>button,
 [class*="st-key-movie_actions_"] button,[class*="st-key-save_"] button,[class*="st-key-seen_"] button,
-[class*="st-key-savedseen_"] button,[class*="st-key-unsave_"] button,[class*="st-key-like_"] button,[class*="st-key-fav_"] button{
+[class*="st-key-savedseen_"] button,[class*="st-key-unsave_"] button,[class*="st-key-like_"] button{
     height:2.25rem !important;min-height:2.25rem !important;}
 
 /* iPhone: 44pt taps everywhere, the description sizes to its text, model rows stack cleanly. */
@@ -4034,7 +3939,7 @@ div.stButton>button:focus-visible,[data-testid="stPopover"] button:focus-visible
     div.stButton>button,[data-testid="stPopover"] button,
     [class*="st-key-showroom_controls_"] [data-testid="stPopover"] button,[class*="st-key-showroom_controls_"] div.stButton>button,
     [class*="st-key-movie_actions_"] button,[class*="st-key-save_"] button,[class*="st-key-seen_"] button,
-    [class*="st-key-savedseen_"] button,[class*="st-key-unsave_"] button,[class*="st-key-like_"] button,[class*="st-key-fav_"] button,
+    [class*="st-key-savedseen_"] button,[class*="st-key-unsave_"] button,[class*="st-key-like_"] button,
     [class*="st-key-mood_chip_"]:not(.st-key-mood_chip_row) button,.st-key-mood_reset button{
         height:44px !important;min-height:44px !important;}
     .st-key-move_profile_link [data-testid="stPopover"] button,[class*="st-key-remove_selection_"] button{height:auto !important;min-height:0 !important;}
@@ -4048,7 +3953,7 @@ div.stButton>button:focus-visible,[data-testid="stPopover"] button:focus-visible
 .pf-section{margin:2rem 0 0;padding:1.6rem 0 0;border-top:1px solid var(--border);}
 .pf-title{font-family:"Space Grotesk",var(--ui-font);color:var(--ivory);font-size:1.15rem;font-weight:700;letter-spacing:-.015em;margin:0 0 .3rem;}
 .pf-sub{font-family:var(--ui-font);color:var(--muted);font-size:.84rem;line-height:1.45;margin:0 0 1rem;}
-.pf-foot{font-family:var(--ui-font);color:var(--muted2);font-size:.78rem;line-height:1.5;margin:.9rem 0 0;}
+
 .pf-note{font-family:var(--ui-font);color:var(--muted);font-size:.84rem;line-height:1.5;margin:1rem 0 0;}
 /* Models: status dot, plain name over the technique, weight, and job, all on fixed columns. */
 .pf-models{display:flex;flex-direction:column;}
@@ -4151,17 +4056,11 @@ div.stButton>button p{margin:0 !important;text-align:center !important;}
 
 /* Fit popup: what decided it (each model's share of this movie's score), then what each model saw. */
 .mix{display:flex;flex-direction:column;gap:.55rem;}
-.mix-row{display:flex;align-items:center;gap:.8rem;}
-.mix-name{flex:0 0 11.5rem;min-width:0;font-family:var(--ui-font);color:var(--kinari);font-size:.86rem;font-weight:600;line-height:1.25;}
-.mix-name span{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted2);font-size:.72rem;font-weight:400;margin-top:.1rem;}
-.mix-track{flex:1 1 0;height:.45rem;border-radius:999px;background:rgba(173,169,162,.14);overflow:hidden;}
-.mix-fill{height:100%;border-radius:999px;background:var(--koke);}
-.mix-pct{flex:0 0 2.6rem;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--kinari);
-    font-size:.84rem;font-variant-numeric:tabular-nums;}
+
 .why-pop-foot{font-size:.78rem !important;line-height:1.5 !important;color:var(--muted2) !important;margin-top:.9rem !important;}
 @media (max-width: 640px){
     .pf-stats.pf-proof{grid-template-columns:1fr;}
-    .mix-name{flex-basis:8.5rem;}
+    
 }
 
 /* Profile readout: what the models are computing from, set like a live instrument line. */
@@ -4174,21 +4073,15 @@ div.stButton>button p{margin:0 !important;text-align:center !important;}
 
 /* Fit popup, compact: each model's bar with what it saw right underneath. */
 .mix{gap:.35rem !important;margin-top:.9rem;}
-.mix-row{margin-top:.35rem;}
-.mix-name{flex-basis:12.5rem !important;}
-.mix-name span{display:inline !important;margin-left:.4rem;}
-.mix-detail{font-family:var(--ui-font);color:var(--muted);font-size:.8rem;line-height:1.4;margin:-.05rem 0 .25rem;}
-.mix-extra{margin-top:.3rem;}
+
 .why-pop-foot{margin-top:.8rem !important;}
-@media (max-width: 640px){.mix-name span{display:block !important;margin-left:0;}}
+
 /* Hidden freshness markers: present in the page, never take space. */
 [data-testid="stElementContainer"]:has(.sv-cur),[data-testid="stElementContainer"]:has(.tv-mark),
 .element-container:has(.sv-cur),.element-container:has(.tv-mark){display:none !important;}
 /* Fit popup, tighter: the technique sits beside each model's name, one line per model. */
-.mix-name{flex:0 0 13.5rem !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.mix-name span{display:inline !important;margin:0 0 0 .45rem !important;}
+
 .mix{gap:.35rem !important;}
-@media (max-width: 640px){.mix-name{flex-basis:9rem !important;} .mix-name span{display:none !important;}}
 
 /* ---- */
 /* Seen: remove sits in the action row as a fourth pill, so nothing floats over the poster or flashes on rerun. */
@@ -4206,11 +4099,6 @@ div.stButton>button p{margin:0 !important;text-align:center !important;}
 .why-pop-kicker{font-family:var(--ui-font) !important;color:var(--muted2) !important;font-size:.75rem !important;font-weight:700 !important;
     letter-spacing:.08em !important;text-transform:uppercase !important;margin:0 0 .35rem !important;}
 .why-pop-head{font-family:"Space Grotesk",var(--ui-font) !important;letter-spacing:-.02em !important;}
-.mix-name{flex:0 0 15rem !important;font-family:var(--ui-font) !important;}
-.mix-name span{font-family:var(--ui-font) !important;color:var(--muted2) !important;font-size:.75rem !important;font-weight:500 !important;
-    letter-spacing:.02em !important;}
-.mix-pct{font-family:var(--ui-font) !important;font-weight:600 !important;font-variant-numeric:tabular-nums !important;}
-.mix-detail{font-family:var(--ui-font) !important;}
 
 /* search, shows popup, and the iPhone pass ---- */
 /* Search: one full-width field, one-tap starting points under it. */
@@ -4243,7 +4131,7 @@ div.stButton>button p{margin:0 !important;text-align:center !important;}
     [data-testid="stHorizontalBlock"]:has([class*="st-key-genre_"]) > div{flex:0 0 calc(33.333% - .3rem) !important;min-width:0 !important;width:auto !important;}
     [class*="st-key-genre_"] button{max-width:none !important;aspect-ratio:auto !important;height:2.75rem !important;min-height:44px !important;margin:0 0 .45rem !important;}
     /* Step 2 scales: a compact list. */
-    .pref-scale-clicks div.stButton>button{height:44px !important;min-height:44px !important;}
+    
     [data-testid="stHorizontalBlock"]:has([class*="st-key-review_scale_"]),[data-testid="stHorizontalBlock"]:has([class*="st-key-adventure_scale_"]){gap:.4rem !important;}
     /* Step 3 cards: the description stays inside its card. */
     [class*="st-key-priority_card_"] button{height:auto !important;min-height:4.6rem !important;padding:.85rem 2.6rem .85rem 1rem !important;}
@@ -4483,7 +4371,7 @@ div[class*="st-key-priority_card_"]{margin-bottom:.5rem !important;}
     .st-key-step1_shelf [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{flex:0 0 calc(50% - .3rem) !important;min-width:0 !important;width:auto !important;}
     [class*="st-key-shelf_card_"] [data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;gap:.35rem !important;}
     [class*="st-key-shelf_card_"] [data-testid="stHorizontalBlock"] > div{flex:1 1 0 !important;min-width:0 !important;}
-    [class*="st-key-like_"] button p,[class*="st-key-fav_"] button p{font-size:.78rem !important;}
+    [class*="st-key-like_"] button p{font-size:.78rem !important;}
     /* Fit pill on phones: same label as desktop, sized to fit. */
     [class*="st-key-showroom_controls_"] [data-testid="stPopover"] button p{font-size:.74rem !important;}
     [class*="st-key-tonight_hero_"] img{max-width:5.5rem !important;}
@@ -4515,8 +4403,8 @@ div[class*="st-key-priority_card_"]{margin-bottom:.5rem !important;}
     /* Step 1: two posters per row instead of one, so the shelf is half as long. */
     [data-testid="stHorizontalBlock"]:has([class*="st-key-like_"]){flex-direction:row !important;flex-wrap:wrap !important;gap:.6rem !important;}
     [data-testid="stHorizontalBlock"]:has([class*="st-key-like_"]) > div{flex:0 0 calc(50% - .3rem) !important;min-width:0 !important;width:auto !important;}
-    [class*="st-key-like_"] button,[class*="st-key-fav_"] button{height:2.4rem !important;min-height:2.4rem !important;}
-    [class*="st-key-like_"] button p,[class*="st-key-fav_"] button p{font-size:.8rem !important;}
+    [class*="st-key-like_"] button{height:2.4rem !important;min-height:2.4rem !important;}
+    [class*="st-key-like_"] button p{font-size:.8rem !important;}
     /* Step 3: two choices per row. */
     [data-testid="stHorizontalBlock"]:has([class*="st-key-priority_card_"]){flex-direction:row !important;flex-wrap:wrap !important;gap:.5rem !important;}
     [data-testid="stHorizontalBlock"]:has([class*="st-key-priority_card_"]) > div{flex:0 0 calc(50% - .25rem) !important;min-width:0 !important;width:auto !important;}
@@ -4570,13 +4458,10 @@ header[data-testid="stHeader"]{background:transparent !important;height:0 !impor
 /* "Why it's here" popup: compact on laptop and phone. */
 div[data-testid="stPopoverBody"]:has(.why-pop-kicker){max-width:26rem !important;padding:.8rem .95rem !important;}
 div[data-testid="stPopoverBody"] .why-pop-head{font-size:1.02rem !important;margin:0 0 .2rem !important;}
-div[data-testid="stPopoverBody"] .mix-row{margin:.35rem 0 .1rem !important;}
-div[data-testid="stPopoverBody"] .mix-detail,div[data-testid="stPopoverBody"] .why-pop-foot{font-size:.76rem !important;line-height:1.4 !important;}
+
+div[data-testid="stPopoverBody"] .why-pop-foot{font-size:.76rem !important;line-height:1.4 !important;}
 @media (max-width: 640px){div[data-testid="stPopoverBody"]:has(.why-pop-kicker){max-width:calc(100vw - 2rem) !important;}}
 /* Profile: the significance note as a quiet pill like the rest of the profile chips. */
-.pf-pill-row{margin:.6rem 0 0;}
-.pf-pill{display:inline-block;font-family:var(--ui-font);font-size:.8rem;color:var(--muted);border:1px solid rgba(173,169,162,.28);
-    border-radius:999px;padding:.3rem .75rem;}
 
 /* Profile utilities as pills, matching Edit My Answers and Reset Profile. */
 .st-key-move_profile_link [data-testid="stPopover"] button{height:2.4rem !important;min-height:2.4rem !important;padding:0 1.1rem !important;
@@ -4596,11 +4481,7 @@ div[data-testid="stPopoverBody"] .why-pop-kicker{margin:0 0 .35rem !important;}
 div[data-testid="stPopoverBody"] .why-pop-head{margin:0 0 .25rem !important;line-height:1.2 !important;}
 div[data-testid="stPopoverBody"] .why-pop-odds,div[data-testid="stPopoverBody"] .why-pop-sub{margin:0 0 .85rem !important;}
 div[data-testid="stPopoverBody"] .mix{display:flex !important;flex-direction:column !important;gap:.15rem !important;}
-div[data-testid="stPopoverBody"] .mix-row{display:grid !important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 2.6rem !important;
-    align-items:center !important;column-gap:.75rem !important;margin:.55rem 0 .15rem !important;}
-div[data-testid="stPopoverBody"] .mix-pct{text-align:right !important;}
-div[data-testid="stPopoverBody"] .mix-detail{margin:0 0 .35rem !important;color:var(--muted) !important;}
-div[data-testid="stPopoverBody"] .mix-extra{margin-top:.5rem !important;}
+
 div[data-testid="stPopoverBody"] .why-pop-foot{margin:.8rem 0 .2rem !important;padding-top:.65rem !important;border-top:1px solid rgba(173,169,162,.14) !important;}
 
 /* ---- Search and popup spacing ---- */
@@ -4617,9 +4498,7 @@ div[data-testid="stPopoverBody"] .why-pop-kicker{margin:0 0 .35rem !important;}
 div[data-testid="stPopoverBody"] .why-pop-head{margin:0 0 .25rem !important;line-height:1.25 !important;}
 div[data-testid="stPopoverBody"] .why-pop-odds,div[data-testid="stPopoverBody"] .why-pop-head + div{margin:0 0 .85rem !important;}
 div[data-testid="stPopoverBody"] .mix{display:flex;flex-direction:column;gap:.7rem;margin:.2rem 0 .8rem !important;}
-div[data-testid="stPopoverBody"] .mix-row{margin:0 !important;align-items:center !important;}
-div[data-testid="stPopoverBody"] .mix-detail{margin:.25rem 0 0 !important;}
-div[data-testid="stPopoverBody"] .mix-extra{margin-top:.1rem !important;}
+
 div[data-testid="stPopoverBody"] .why-pop-foot{margin:.2rem 0 .7rem !important;padding-top:.6rem !important;border-top:1px solid rgba(173,169,162,.14) !important;}
 
 /* ---- One search row: active chips, then starting points, then Clear all ---- */
@@ -4665,7 +4544,7 @@ div[data-testid="stPopoverBody"] .why-pop-foot{margin:.2rem 0 .7rem !important;p
 /* Every pill on a card uses the same small caps: search result, movies, shows. */
 .search-fit-pill{font-family:var(--ui-font) !important;font-size:.72rem !important;font-weight:700 !important;letter-spacing:.06em !important;
     text-transform:uppercase !important;color:var(--muted) !important;}
-[class*="st-key-tv_controls_"] [data-testid="stPopover"] button p,[class*="st-key-showroom_controls_tv"] [data-testid="stPopover"] button p{
+[class*="st-key-showroom_controls_tv"] [data-testid="stPopover"] button p{
     font-family:var(--ui-font) !important;font-size:.72rem !important;font-weight:700 !important;letter-spacing:.06em !important;text-transform:uppercase !important;color:var(--muted) !important;}
 /* Room between the result card and Tonight's Show. */
 .st-key-movie_actions_search{margin-bottom:.2rem !important;}
@@ -4726,7 +4605,6 @@ div[data-testid="stPopoverBody"] .why-pop-foot{margin:.2rem 0 .7rem !important;p
 /* Top result: the searched movie's pill is the same full-width pill as its neighbours, so the line stays level. */
 .st-key-showroom_controls_result [data-testid="stPopover"]{width:100% !important;}
 /* The search's lead line in a card popup reads first and slightly brighter. */
-div[data-testid="stPopoverBody"] .mix-lead{color:var(--kinari) !important;font-weight:650 !important;margin:0 0 .2rem !important;}
 
 /* ---- Batch 55: home, Step 3, ready page, cards, services, spacing, your data ---- */
 /* Home: the whole pitch fits one laptop screen. Headline, one sentence, the button, the art, the proof. */
@@ -4849,9 +4727,7 @@ div[data-testid="stPopoverBody"]:has(.st-key-svc_grid){max-width:36rem !importan
 @media (max-width:640px){[class*="st-key-card_undo_"] button{width:44px !important;min-width:44px !important;height:44px !important;min-height:44px !important;}}
 
 /* Why it's here: the chance, then up to three reasons that belong to this movie only, then one quiet line. */
-div[data-testid="stPopoverBody"] .why-list{display:flex;flex-direction:column;gap:.7rem;margin:.75rem 0 .2rem;}
-div[data-testid="stPopoverBody"] .why-item-k{font-family:var(--ui-font);font-size:.86rem;font-weight:700;color:var(--kinari);line-height:1.3;}
-div[data-testid="stPopoverBody"] .why-item-v{font-family:var(--ui-font);font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:.12rem;}
+
 div[data-testid="stPopoverBody"] .why-pop-head{font-size:1.02rem !important;line-height:1.3 !important;}
 
 /* Your picks on Seen: the chosen thumb is filled moss, so the choice shows at a glance and after a reload. */
@@ -5110,7 +4986,7 @@ body:has(.q-block) .block-container{max-width:58rem !important;}
     [class*="st-key-shelf_actions_"] [data-testid="stHorizontalBlock"]{flex-direction:column !important;gap:.35rem !important;}
     [class*="st-key-shelf_actions_"] [data-testid="stHorizontalBlock"] > div{width:100% !important;flex:1 1 auto !important;min-width:0 !important;}
 }
-[class*="st-key-like_"] button p,[class*="st-key-fav_"] button p{white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;}
+[class*="st-key-like_"] button p{white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;}
 /* Step 1 search results: posters with their title under them, the same look as the Showroom search. */
 .st-key-step1_hits [data-testid="stHorizontalBlock"]{gap:.6rem !important;}
 .st-key-step1_hits [data-testid="stColumn"] > div{gap:.35rem !important;}
@@ -5131,7 +5007,7 @@ body:has(.q-block) .block-container{max-width:58rem !important;}
 .sel-poster img,.sel-poster .live-hit-blank{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:flex;}
 .sel-cap{display:flex;flex-direction:column;gap:.1rem;margin-top:.35rem;}
 .sel-title{font-family:var(--ui-font);font-size:.74rem;font-weight:700;color:var(--kinari);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sel-state{font-family:var(--ui-font);font-size:.62rem;font-weight:740;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);}
+
 [class*="st-key-selection_card_"] [class*="st-key-remove_selection_"]{top:.3rem !important;right:.3rem !important;opacity:1 !important;}
 [class*="st-key-selection_card_"] [class*="st-key-remove_selection_"] button{background:rgba(28,28,28,.82) !important;color:var(--kinari) !important;
     width:1.6rem !important;min-width:1.6rem !important;height:1.6rem !important;min-height:1.6rem !important;}
@@ -5276,7 +5152,7 @@ div[data-testid="stPopoverBody"] .why-model-pct{margin-left:auto;font-family:var
 div[data-testid="stPopoverBody"] .why-model-bar{height:3px;border-radius:2px;background:rgba(173,169,162,.16);margin:.3rem 0 .3rem;overflow:hidden;}
 div[data-testid="stPopoverBody"] .why-model-bar span{display:block;height:100%;background:var(--koke);border-radius:2px;}
 div[data-testid="stPopoverBody"] .why-model-why{font-family:var(--ui-font);font-size:.76rem;color:var(--muted);line-height:1.4;}
-div[data-testid="stPopoverBody"] .why-note{font-family:var(--ui-font);font-size:.74rem;color:var(--muted2);line-height:1.4;}
+
 div[data-testid="stPopoverBody"] .why-extra{font-family:var(--ui-font);font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:.8rem;padding-top:.7rem;
     border-top:1px solid rgba(173,169,162,.14);}
 div[data-testid="stPopoverBody"] .why-extra strong{color:var(--kinari);font-weight:700;}
@@ -5288,7 +5164,7 @@ div[data-testid="stPopoverBody"] .why-extra strong{color:var(--kinari);font-weig
 /* Your data: one bordered card, hairlines as their own spacers, controls on one right edge. */
 .st-key-privacy_card{border:1px solid var(--border) !important;border-radius:16px !important;background:rgba(243,240,234,.04) !important;
     padding:1.1rem 1.25rem !important;gap:0 !important;max-width:46rem !important;margin-top:1.2rem !important;}
-.st-key-privacy_card .pc-title{font-family:var(--ui-font);font-size:1rem;font-weight:720;color:var(--kinari);margin:0 0 .2rem;}
+
 .st-key-privacy_card .pc-label{font-family:var(--ui-font);font-size:.9rem;font-weight:700;color:var(--kinari);margin:0 0 .15rem;}
 .st-key-privacy_card .pc-note{font-family:var(--ui-font);font-size:.8rem;color:var(--muted);line-height:1.4;margin:0;}
 .st-key-privacy_card .pc-hr{height:1px;background:rgba(173,169,162,.14);margin:.9rem 0;}
@@ -5337,17 +5213,9 @@ div[data-testid="stPopoverBody"] .why-extra strong{color:var(--kinari);font-weig
 @media (max-width:640px){.st-key-search_hero_actions button{height:44px !important;min-height:44px !important;}
     .st-key-search_hero .shero-title{font-size:1.25rem;}}
 /* Profile likes: Edit / Done at the right, × only while editing, a "+" tile to add. */
-.st-key-plike_head [data-testid="stColumn"]:last-child{display:flex !important;justify-content:flex-end !important;}
-.st-key-plike_head button{background:transparent !important;border:0 !important;box-shadow:none !important;height:2rem !important;min-height:2rem !important;}
-.st-key-plike_head button p{font-size:.88rem !important;font-weight:650 !important;color:var(--koke) !important;}
-.st-key-plike_add{position:relative !important;max-width:4.4rem !important;gap:.25rem !important;}
-.st-key-plike_add .plike-plus{aspect-ratio:2/3;border:1px dashed rgba(173,169,162,.4);border-radius:10px;display:flex;align-items:center;justify-content:center;
-    font-family:var(--ui-font);font-size:1.4rem;color:var(--muted);}
-.st-key-plike_add:hover .plike-plus{border-color:var(--kinari);color:var(--kinari);}
-.st-key-plike_add .st-key-profile_add_likes{position:absolute !important;inset:0 !important;margin:0 !important;z-index:3 !important;}
-.st-key-plike_add .st-key-profile_add_likes button{width:100% !important;height:100% !important;min-height:0 !important;opacity:0 !important;padding:0 !important;}
+
 /* Privacy: an Apple Settings-style group, section label above, explanations in small text below. */
-.pc-section{font-family:var(--ui-font);font-size:.7rem;font-weight:740;letter-spacing:.09em;text-transform:uppercase;color:var(--muted2);margin:1.6rem 0 .4rem .2rem;}
+
 .st-key-privacy_card{padding:.2rem 1.1rem !important;margin-top:0 !important;}
 .st-key-privacy_card [class*="st-key-privacy_row_"]{min-height:3rem !important;justify-content:center !important;}
 .st-key-privacy_card .pc-hr{margin:0 !important;}
@@ -5402,9 +5270,7 @@ div[data-testid="stPopoverBody"] .why-more{font-family:var(--ui-font);font-size:
     opacity:0 !important;border:0 !important;padding:0 !important;}
 .st-key-mood_under [data-testid="stColumn"]:has([class*="st-key-live_hit_"]:hover) .live-hit img,
 .st-key-step1_hits [data-testid="stColumn"]:has([class*="st-key-search_result_"]:hover) .live-hit img{outline:2px solid var(--kinari);outline-offset:2px;}
-.hit-cap{font-family:var(--ui-font);font-size:.76rem;font-weight:650;color:var(--kinari);text-align:center;line-height:1.3;margin:.1rem 0 0;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.hit-cap span{display:block;font-size:.68rem;font-weight:600;color:var(--muted2);margin-top:.1rem;}
+
 /* The answered search movie: "Loved it" as a moss pill. */
 .shero-done-state{padding:.3rem .8rem;border-radius:999px;border:1px solid rgba(131,138,45,.6);background:rgba(131,138,45,.14);
     color:var(--kinari) !important;font-size:.78rem !important;font-weight:700 !important;white-space:nowrap;}
@@ -5421,14 +5287,7 @@ div[data-testid="stPopoverBody"] .why-more{font-family:var(--ui-font);font-size:
 [class*="st-key-hit_tile_"]:hover .hit-art .poster{outline:2px solid var(--kinari);outline-offset:2px;border-radius:12px;}
 .hit-art.on .poster{outline:2px solid var(--koke);outline-offset:2px;border-radius:12px;}
 /* The answered search movie: one row, "Change" as a quiet text button on the right. */
-.st-key-shero_done_row{position:relative !important;max-width:34rem !important;gap:0 !important;}
-.st-key-shero_done_row .shero-done{max-width:none;padding-right:6.2rem;}
-.st-key-shero_done_row .st-key-fork_change{position:absolute !important;right:6.6rem !important;top:50% !important;transform:translateY(-50%);
-    width:auto !important;margin:0 !important;z-index:3;}
-.st-key-shero_done_row .st-key-fork_change button{background:transparent !important;border:0 !important;box-shadow:none !important;
-    height:2rem !important;min-height:2rem !important;padding:0 .4rem !important;}
-.st-key-shero_done_row .st-key-fork_change button p{font-size:.8rem !important;font-weight:650 !important;color:var(--muted) !important;}
-.st-key-shero_done_row .st-key-fork_change button:hover p{color:var(--kinari) !important;}
+
 /* Why it's here: every piece of text in its own soft bubble, centered and evenly spaced. */
 div[data-testid="stPopoverBody"] .why-pop-head{display:inline-flex;align-items:center;justify-content:center;padding:.45rem .9rem;border-radius:999px;
     border:1px solid rgba(131,138,45,.55);background:rgba(131,138,45,.12);font-size:.95rem !important;margin:.35rem 0 .2rem;}
@@ -5526,7 +5385,7 @@ div[data-testid="stPopoverBody"] details.why-model > summary{list-style:none;cur
 div[data-testid="stPopoverBody"] details.why-model > summary::-webkit-details-marker{display:none;}
 div[data-testid="stPopoverBody"] details.why-model[open]{border-color:rgba(131,138,45,.55) !important;}
 div[data-testid="stPopoverBody"] .why-model-method{font-family:var(--ui-font);font-size:.72rem;color:var(--muted);line-height:1.4;margin:.4rem 0 .05rem;}
-div[data-testid="stPopoverBody"] .why-rank{font-family:var(--ui-font);font-size:.72rem;color:var(--muted2);text-align:center;margin:.55rem 0 0;}
+
 div[data-testid="stPopoverBody"] .why-more-d{margin-top:.35rem;font-family:var(--ui-font);}
 div[data-testid="stPopoverBody"] .why-more-d > summary{list-style:none;cursor:pointer;text-align:center;font-size:.68rem;color:var(--muted2);
     min-height:2rem;display:flex;align-items:center;justify-content:center;}
@@ -5552,7 +5411,7 @@ div[data-testid="stPopoverBody"] .why-more{display:none !important;}
 /* Your Likes: title under each poster; the × is a corner badge, always visible, with a large tap area. */
 .st-key-profile_likes .sel-cap .sel-title{display:block;font-family:var(--ui-font);font-size:.72rem;font-weight:650;color:var(--kinari);
     line-height:1.25;margin-top:.35rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.st-key-profile_likes .sel-cap .sel-state{display:none !important;}
+
 .st-key-profile_likes [class*="st-key-remove_selection_p"]{opacity:1 !important;top:-.45rem !important;right:-.45rem !important;}
 .st-key-profile_likes [class*="st-key-remove_selection_p"] button{width:1.6rem !important;height:1.6rem !important;min-width:1.6rem !important;
     min-height:1.6rem !important;border-radius:50% !important;background:var(--surface) !important;border:1px solid rgba(173,169,162,.45) !important;
@@ -5669,12 +5528,6 @@ div[data-testid="stPopoverBody"] .why-more{display:none !important;}
 [class*="st-key-showroom_swipe_"] .card-year,[class*="st-key-showroom_body_"] .card-year{white-space:normal !important;text-overflow:clip !important;}
 
 /* A searched movie you answered: thumbnail, title, the answer, then Change, in one row with nothing on top of anything. */
-.st-key-shero_done_row{display:flex !important;flex-direction:row !important;align-items:center !important;gap:.6rem !important;
-    max-width:36rem !important;border:1px solid var(--border) !important;border-radius:14px !important;padding:.45rem .7rem !important;margin:.4rem 0 1.4rem !important;}
-.st-key-shero_done_row > div{width:auto !important;}
-.st-key-shero_done_row > div:first-child{flex:1 1 auto !important;min-width:0 !important;}
-.st-key-shero_done_row .shero-done{border:0 !important;padding:0 !important;margin:0 !important;}
-.st-key-shero_done_row .st-key-fork_change{position:static !important;transform:none !important;flex:0 0 auto !important;}
 
 /* Icons in buttons: centered in their pill, both ways. */
 [class*="st-key-seencard_"] button,[class*="st-key-rate_"] button,[class*="st-key-card_undo_"] button{
@@ -5732,7 +5585,7 @@ div[data-testid="stPopoverBody"] .why-more{display:none !important;}
     display:flex !important;align-items:center !important;justify-content:center !important;}
 [class*="st-key-"] div[data-testid="stPopover"] button p{margin:0 !important;line-height:1.15 !important;text-align:center !important;}
 /* Text pills drawn as HTML: centered both ways, one line height. */
-.home-svc,.home-step,.shero-done-state,.profile-chip,.pf-pill,.search-status{display:inline-flex !important;align-items:center !important;
+.home-svc,.home-step,.shero-done-state,.profile-chip,.search-status{display:inline-flex !important;align-items:center !important;
     justify-content:center !important;line-height:1.2 !important;}
 div[data-testid="stPopoverBody"] .why-pop-head,div[data-testid="stPopoverBody"] .why-model-pct{display:inline-flex !important;
     align-items:center !important;justify-content:center !important;line-height:1.2 !important;}
@@ -5760,7 +5613,7 @@ div[data-testid="stPopoverBody"] .why-pop-head,div[data-testid="stPopoverBody"] 
 .st-key-mood_under{margin:.5rem 0 1rem !important;}
 .st-key-search_hero{margin:1rem 0 2rem !important;}
 .st-key-search_hero_actions{margin-top:1rem !important;}
-.st-key-shero_done_row{margin:.5rem 0 2rem !important;}
+
 .showroom-row-header{margin:2rem 0 1rem !important;padding:0 !important;}
 .showroom-row-header .showroom-row-title{margin:0 0 .5rem !important;}
 .showroom-row-header.tonight-row-header{margin-top:1rem !important;}
@@ -5774,12 +5627,6 @@ div[data-testid="stPopoverBody"] .why-pop-head,div[data-testid="stPopoverBody"] 
 .st-key-profile_likes{margin-top:1rem !important;}
 .st-key-pf_taste_actions{margin-top:1.5rem !important;}
 /* The 11-model list opens on tap, under the answer. */
-.profile-wrap.pf .pf-models-tap{margin-top:2rem;}
-.profile-wrap.pf .pf-models-tap > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;
-    font-family:var(--ui-font);font-size:.9rem;font-weight:650;color:var(--kinari);}
-.profile-wrap.pf .pf-models-tap > summary::-webkit-details-marker{display:none;}
-.profile-wrap.pf .pf-models-tap > summary::after{content:"\203A";margin-left:.5rem;color:var(--muted);transition:transform .15s ease;}
-.profile-wrap.pf .pf-models-tap[open] > summary::after{transform:rotate(90deg);}
 
 /* ==== Batch 92: the value proposition, shown ==== */
 /* Front page: three pillars (one per founder question), quiet hairline cards on the 8-point scale. */
@@ -5832,14 +5679,13 @@ div[data-testid="stPopoverBody"] .why-pop-head,div[data-testid="stPopoverBody"] 
 /* Popup: the count opens the list; one quiet hint underneath. */
 div[data-testid="stPopoverBody"] .why-hint{text-align:center;font-family:var(--ui-font);font-size:.7rem;color:var(--muted2);margin:8px 0 0;}
 div[data-testid="stPopoverBody"] .why-out-head{font-family:var(--ui-font);font-size:.72rem;color:var(--muted);margin:8px 0 4px;}
-div[data-testid="stPopoverBody"] .why-rank{display:none !important;}
 
 /* Profile: segment bar, then content 24px below; sections 32px apart. */
 .st-key-pf_seg{margin:16px 0 24px !important;}
 .profile-wrap.pf .pf-readout{margin:0 0 24px !important;}
 .profile-wrap.pf .pf-section{margin-top:32px !important;}
 .profile-wrap.pf.pf-one .pf-section:first-child,.profile-wrap.pf.pf-one .pf-readout + .pf-section{margin-top:0 !important;}
-.profile-wrap.pf .pf-row-k,.profile-wrap.pf .pf-label{width:8.5rem !important;min-width:8.5rem !important;}
+
 .profile-likes-head{margin:32px 0 8px !important;}
 .profile-likes-copy{margin:0 0 16px !important;}
 .st-key-profile_likes .sel-cap .sel-title{-webkit-line-clamp:3 !important;font-size:.7rem !important;}
@@ -6008,7 +5854,7 @@ body:has(.st-key-step1_shelf) .page-top-subtitle{margin:8px 0 24px !important;}
 .profile-wrap.pf .pf-model{display:grid !important;grid-template-columns:16px minmax(0,1.3fr) 3rem minmax(0,2fr) !important;
     align-items:start !important;gap:0 12px !important;padding:12px 0 !important;}
 .profile-wrap.pf .pf-model-share{text-align:right !important;}
-.profile-wrap.pf .pf-foot{margin:12px 0 32px !important;}
+
 /* Privacy (42–43) */
 .st-key-privacy_card{margin-left:0 !important;}
 .st-key-privacy_row_share,.st-key-privacy_row_move,.st-key-privacy_row_reset{height:56px !important;min-height:56px !important;}
@@ -6018,17 +5864,11 @@ body:has(.st-key-step1_shelf) .page-top-subtitle{margin:8px 0 24px !important;}
 .profile-wrap.pf.sf .pf-section{margin-top:0 !important;}
 .profile-wrap.pf.sf .pf-title{margin:0 0 4px !important;}
 .profile-wrap.pf.sf .pf-sub{margin:0 0 16px !important;}
-.sf-list{border-top:1px solid var(--border);}
-.sf-row{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--border);font-family:var(--ui-font);}
+
 .sf-name{flex:1 1 auto;font-size:.92rem;font-weight:650;color:var(--kinari);}
-.sf-seen{font-size:.78rem;color:var(--muted2);}
-.sf-pill{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1px solid rgba(131,138,45,.55);border-radius:999px;
-    font-size:.8rem;font-weight:650;color:var(--kinari);white-space:nowrap;}
+
 .sf-k{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);margin:24px 0 0;}
-[class*="st-key-sf_other_"]{border-bottom:1px solid var(--border) !important;}
-[class*="st-key-sf_other_"] .sf-row{border-bottom:0 !important;}
-[class*="st-key-sf_other_"] [data-testid="stHorizontalBlock"]{align-items:center !important;}
-[class*="st-key-sf_add_"] button{height:36px !important;min-height:36px !important;border-radius:999px !important;}
+
 .sf-foot,.sf-empty{font-family:var(--ui-font);font-size:.76rem;color:var(--muted2);line-height:1.45;margin:16px 0 0;}
 .st-key-pf_seg [data-testid="stHorizontalBlock"] button p{white-space:nowrap !important;}
 /* Popup bars say how many models each holds, quietly, beside the name. */
@@ -6058,7 +5898,7 @@ div[data-testid="stPopoverBody"] .why-model-count{margin-left:8px;font-size:.68r
 .st-key-nav_row_rate{margin-top:24px !important;}
 
 /* Step 2: every question block the same 32px apart; selected genres and services readable. */
-.step2-question,.st-key-genre_chips,.st-key-pcards,.st-key-onb_services{margin-top:0 !important;}
+.step2-question,.st-key-genre_chips,.st-key-onb_services{margin-top:0 !important;}
 .st-key-review_scale_block,.st-key-adventure_scale_block,.st-key-genre_block,.st-key-more_block,.st-key-onb_services{margin-bottom:32px !important;}
 .st-key-genre_chips button[kind="primary"] *,.st-key-genre_chips button[kind="primary"]{color:var(--kinari) !important;}
 .st-key-genre_chips button[kind="primary"]{background:rgba(131,138,45,.22) !important;}
@@ -6091,19 +5931,9 @@ div[data-testid="stPopoverBody"] .why-model-count{margin-left:8px;font-size:.68r
 .st-key-pf_taste_actions{margin-top:24px !important;}
 
 /* Your Services: a table. Name · movies you'd likely love (pill) · seen there · Add. */
-.sf-head{margin:0 0 16px;}
-.sf-lead{font-family:var(--ui-font);font-size:.92rem;color:var(--muted);line-height:1.5;margin:4px 0 0;}
-.sf-lead strong{color:var(--kinari);}
-.sf-cols{display:grid;grid-template-columns:2.2fr 2.2fr 1.4fr 1.2fr;gap:16px;padding:0 0 8px;border-bottom:1px solid var(--border);
-    font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);}
-[class*="st-key-sf_row_"]{border-bottom:1px solid var(--border) !important;min-height:56px !important;}
-[class*="st-key-sf_row_"] [data-testid="stHorizontalBlock"]{align-items:center !important;min-height:56px !important;}
-[class*="st-key-sf_row_"] [data-testid="stMarkdownContainer"] p{margin:0 !important;}
+
 .sf-name{font-family:var(--ui-font);font-size:.92rem;font-weight:650;color:var(--kinari);}
-.sf-seen{font-family:var(--ui-font);font-size:.85rem;color:var(--muted);}
-.sf-pill{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:30px;padding:0 12px;
-    border:1px solid rgba(131,138,45,.55);border-radius:999px;font-family:var(--ui-font);font-size:.85rem;font-weight:700;color:var(--kinari);}
-[class*="st-key-sf_add_"] button{height:36px !important;min-height:36px !important;border-radius:999px !important;}
+
 .sf-k{margin:24px 0 0 !important;padding:0 0 8px;border-bottom:1px solid var(--border);}
 .sf-foot{margin:16px 0 0 !important;max-width:46rem;}
 
@@ -6148,24 +5978,10 @@ div[data-testid="stPopoverBody"] .why-model-count{margin-left:8px;font-size:.68r
 .st-key-privacy_link button,.st-key-privacy_reset button{width:120px !important;min-width:120px !important;height:40px !important;min-height:40px !important;}
 div[data-testid="stPopoverBody"]:has(.rs-title){max-width:520px !important;padding:16px !important;}
 /* Your Services: sentence rows, a thin moss bar, See Them on the right. */
-.sf-head{margin:0 0 8px;}
-.sf-lead{font-family:var(--ui-font);font-size:.92rem;color:var(--muted);line-height:1.5;margin:4px 0 0;}
-.sf-lead strong{color:var(--kinari);}
-.sf-svc{display:flex;flex-direction:column;gap:6px;padding:12px 0;}
-.sf-svc .sf-name{font-family:var(--ui-font);font-size:.95rem;font-weight:700;color:var(--kinari);}
-.sf-line{font-family:var(--ui-font);font-size:.86rem;color:var(--muted);}
-.sf-line strong{color:var(--kinari);}
-.sf-svc .sf-bar{display:block;max-width:22rem;height:6px;border-radius:999px;background:rgba(173,169,162,.16);overflow:hidden;}
-.sf-svc .sf-bar > span{display:block;height:100%;border-radius:999px;background:var(--koke);}
-[class*="st-key-sf_row_"]{border-bottom:1px solid var(--border) !important;min-height:64px !important;}
-[class*="st-key-sf_row_"] [data-testid="stHorizontalBlock"]{align-items:center !important;}
-[class*="st-key-sf_row_"] [data-testid="stMarkdownContainer"] p{margin:0 !important;}
-[class*="st-key-sf_row_"] div[data-testid="stPopover"] button,[class*="st-key-sf_add_"] button{height:34px !important;min-height:34px !important;border-radius:999px !important;}
+
 .sf-k{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);
     margin:24px 0 0 !important;padding:0 0 8px;border-bottom:1px solid var(--border);}
-.sf-money{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--border);
-    font-family:var(--ui-font);font-size:.88rem;color:var(--muted);line-height:1.5;}
-.sf-money strong{color:var(--kinari);}
+
 div[data-testid="stPopoverBody"] .sf-movie{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--border);
     font-family:var(--ui-font);font-size:.86rem;color:var(--kinari);}
 div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid rgba(131,138,45,.55);
@@ -6173,9 +5989,8 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 .st-key-sf_prices_wrap{margin:16px 0 0 !important;}
 .st-key-sf_prices_wrap button{height:36px !important;min-height:36px !important;border-radius:999px !important;}
 .st-key-sf_only_mine{margin:12px 0 0 !important;}
-.sf-proof{display:flex;align-items:flex-start;gap:8px;font-family:var(--ui-font);font-size:.8rem;color:var(--muted);line-height:1.5;margin:24px 0 0;}
+
 .sf-foot{font-family:var(--ui-font);font-size:.76rem;color:var(--muted2);line-height:1.45;margin:8px 0 0;}
-.sf-cols,.sf-list,.sf-row{display:none !important;}
 
 /* ==== Final batch, part 2 ==== */
 /* Your Likes: small wide art with the title in it, like a Showroom card; × in the corner; no caption. */
@@ -6211,7 +6026,6 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 [class*="st-key-undo_pop_"]{position:static !important;margin:0 !important;}
 [class*="st-key-undo_pop_"] div[data-testid="stPopover"] button{height:32px !important;min-height:32px !important;border-radius:999px !important;padding:0 !important;}
 /* Your Services: quiet movement since your last visit, and your own activity by service. */
-.sf-moved{margin-left:8px;font-size:.76rem;font-weight:600;color:var(--koke);}
 
 /* Apple tap targets: on phones every card control is at least 44px tall, even with the compact desktop rhythm. */
 @media (max-width:640px){
@@ -6220,8 +6034,6 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
     [class*="st-key-movie_actions_"] button,
     [class*="st-key-tonight_actions_"] button,
     [class*="st-key-undo_pop_"] div[data-testid="stPopover"] button,
-    [class*="st-key-sf_row_"] div[data-testid="stPopover"] button,
-    [class*="st-key-sf_add_"] button,
     .st-key-sf_prices_wrap button{height:44px !important;min-height:44px !important;}
 }
 
@@ -6261,32 +6073,18 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 .st-key-profile_likes .plike-art,.st-key-profile_likes .plike-art > div,.st-key-profile_likes .plike-art .poster{width:100% !important;max-width:100% !important;}
 .st-key-profile_likes .plike-art img{width:100% !important;height:auto !important;aspect-ratio:16/9 !important;object-fit:cover !important;}
 /* Privacy: buttons centered on each row's line, popover chevrons hidden so the label sits dead center. */
-.st-key-privacy_card div[data-testid="stPopover"] button svg,.st-key-privacy_card div[data-testid="stPopover"] button [data-testid="stIconMaterial"],
-[class*="st-key-sf_row_"] div[data-testid="stPopover"] button svg,[class*="st-key-sf_row_"] div[data-testid="stPopover"] button [data-testid="stIconMaterial"]{display:none !important;}
+.st-key-privacy_card div[data-testid="stPopover"] button svg,.st-key-privacy_card div[data-testid="stPopover"] button [data-testid="stIconMaterial"]{display:none !important;}
 .st-key-privacy_card button{display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;}
 .st-key-privacy_card button p,.st-key-privacy_card button div{margin:0 auto !important;text-align:center !important;width:100% !important;}
 .st-key-privacy_card [data-testid="stColumn"] > div[data-testid="stVerticalBlock"]{gap:0 !important;justify-content:center !important;}
 .st-key-privacy_card [data-testid="stHorizontalBlock"]{align-items:center !important;min-height:64px !important;}
 .st-key-privacy_card div[data-testid="stElementContainer"],.st-key-privacy_card .stMarkdown{margin:0 !important;padding:0 !important;}
 /* Your Services: the count is a quiet text link that opens the movies (no repeated pill buttons). */
-[class*="st-key-sf_row_"] div[data-testid="stPopover"] > button,[class*="st-key-sf_row_"] div[data-testid="stPopover"] button{
-    border:0 !important;background:transparent !important;padding:0 !important;height:auto !important;min-height:0 !important;
-    width:auto !important;justify-content:flex-start !important;box-shadow:none !important;}
-[class*="st-key-sf_row_"] div[data-testid="stPopover"] button p{font-family:var(--ui-font) !important;font-size:.86rem !important;
-    font-weight:600 !important;color:var(--muted) !important;margin:0 !important;}
-[class*="st-key-sf_row_"] div[data-testid="stPopover"] button:hover p{color:var(--kinari) !important;}
+
 .sf-bar-solo{display:block;max-width:22rem;height:6px;border-radius:999px;background:rgba(173,169,162,.16);overflow:hidden;margin:6px 0 12px;}
 .sf-bar-solo > span{display:block;height:100%;border-radius:999px;background:var(--koke);}
-[class*="st-key-sf_row_"] .sf-svc{padding:12px 0 2px !important;}
+
 /* Your Services table: header, rows on one line each, numbers right where the eye expects them. */
-[class*="st-key-sf_hdr_"]{border-bottom:1px solid var(--border) !important;padding:0 0 6px !important;margin-top:8px !important;}
-.sf-th{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);}
-.sf-cell{font-family:var(--ui-font);font-size:.88rem;color:var(--muted);}
-.sf-cell.sf-strong{color:var(--kinari);font-weight:700;}
-.sf-insight{font-family:var(--ui-font);font-size:.9rem;color:var(--muted);margin:12px 0 0;}
-.sf-insight strong{color:var(--kinari);}
-[class*="st-key-sf_row_"]{min-height:52px !important;}
-[class*="st-key-sf_row_"] div[data-testid="stPopover"] button p{font-size:.92rem !important;font-weight:700 !important;color:var(--kinari) !important;}
 
 /* ==== final7 ==== */
 /* Step 1 import: one centered column (title, line, button); the uploader opens in place below. */
@@ -6346,14 +6144,6 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 .st-key-search_pick_card .hit-pick-poster{width:44px;height:66px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex:0 0 auto;}
 .st-key-search_pick_card .hit-pick-head .hit-pick-title{margin:0 !important;}
 /* Your Best Plan: a quiet card per plan; the saving or gain is the one moss accent. */
-[class*="st-key-sf_plan_"]{border:1px solid var(--border) !important;border-radius:14px !important;padding:12px 16px !important;margin:8px 0 0 !important;}
-[class*="st-key-sf_plan_"] [data-testid="stHorizontalBlock"]{align-items:center !important;}
-[class*="st-key-sf_plan_"] .sf-plan-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid rgba(131,138,45,.7);
-    border-radius:999px;font-family:var(--ui-font);font-size:.74rem;font-weight:700;color:var(--kinari);margin:0 0 8px;}
-[class*="st-key-sf_plan_"] .sf-plan-mix{font-family:var(--ui-font);font-size:.95rem;font-weight:700;color:var(--kinari);margin:0 0 2px;}
-[class*="st-key-sf_plan_"] .sf-plan-line{font-family:var(--ui-font);font-size:.82rem;color:var(--muted);}
-[class*="st-key-sf_use_"] button{height:38px !important;min-height:38px !important;border-radius:999px !important;
-    display:flex !important;align-items:center !important;justify-content:center !important;}
 
 /* ==== Launch batch: one heading for every Profile section, and the combined Your Services page ==== */
 /* One heading style everywhere on Profile (Your Likes used to be a different font). */
@@ -6369,14 +6159,13 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 .sf-k{font-family:var(--ui-font) !important;font-size:.72rem !important;font-weight:700 !important;letter-spacing:.08em !important;
     text-transform:uppercase !important;color:var(--muted2) !important;margin:24px 0 0 !important;padding:0 0 8px !important;
     border-bottom:1px solid var(--border) !important;}
-.sf-k-note{margin-left:8px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted2);}
 
 /* Rows: name | posters | phrase | pill, all on one center line. */
-[class*="st-key-sf_svc_"],.st-key-sf_cand,.st-key-sf_new,.st-key-sf_plan{border-bottom:1px solid var(--border) !important;padding:12px 0 !important;}
+[class*="st-key-sf_svc_"],.st-key-sf_cand,.st-key-sf_new{border-bottom:1px solid var(--border) !important;padding:12px 0 !important;}
 [class*="st-key-sf_svc_"] [data-testid="stHorizontalBlock"],.st-key-sf_cand [data-testid="stHorizontalBlock"],
-.st-key-sf_new [data-testid="stHorizontalBlock"],.st-key-sf_plan [data-testid="stHorizontalBlock"]{align-items:center !important;}
+.st-key-sf_new [data-testid="stHorizontalBlock"]{align-items:center !important;}
 [class*="st-key-sf_svc_"] [data-testid="stMarkdownContainer"] p,.st-key-sf_cand [data-testid="stMarkdownContainer"] p,
-.st-key-sf_new [data-testid="stMarkdownContainer"] p,.st-key-sf_plan [data-testid="stMarkdownContainer"] p{margin:0 !important;}
+.st-key-sf_new [data-testid="stMarkdownContainer"] p{margin:0 !important;}
 .sf-name{font-family:var(--ui-font) !important;font-size:.95rem !important;font-weight:700 !important;color:var(--kinari) !important;}
 .sf-posters{display:flex;gap:6px;align-items:center;}
 .sf-posters img{width:44px;height:66px;object-fit:cover;border-radius:6px;border:1px solid var(--border);display:block;}
@@ -6384,28 +6173,24 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 .sf-price{display:block;font-family:var(--ui-font);font-size:.82rem;color:var(--muted);margin-top:4px;}
 .sf-cand-head{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;}
 .sf-reason{font-family:var(--ui-font);font-size:.86rem;color:var(--muted);}
-.sf-insight{font-family:var(--ui-font);font-size:.88rem;color:var(--muted);margin:12px 0 0;}
 
 /* Every control on this page is the same pill: 36px, one font, text centered, no popover arrow. */
-[class*="st-key-sf_all_"] button,.st-key-sf_why_cand button,.st-key-sf_why_plan button,.st-key-sf_notnow_btn button,
-[class*="st-key-sf_keep_"] button,.st-key-sf_pace_pop button,.st-key-sf_remind button,.st-key-sf_prices_wrap button,.st-key-sf_how button{
+[class*="st-key-sf_all_"] button,.st-key-sf_why_cand button,.st-key-sf_why_plan button,.st-key-sf_notnow_btn button,.st-key-sf_prices_wrap button,.st-key-sf_how button{
     height:36px !important;min-height:36px !important;padding:0 16px !important;border-radius:999px !important;
     border:1px solid var(--border) !important;background:transparent !important;width:auto !important;
     display:inline-flex !important;align-items:center !important;justify-content:center !important;box-shadow:none !important;}
-[class*="st-key-sf_all_"] button p,.st-key-sf_why_cand button p,.st-key-sf_why_plan button p,.st-key-sf_notnow_btn button p,
-[class*="st-key-sf_keep_"] button p,.st-key-sf_pace_pop button p,.st-key-sf_remind button p,.st-key-sf_prices_wrap button p,
+[class*="st-key-sf_all_"] button p,.st-key-sf_why_cand button p,.st-key-sf_why_plan button p,.st-key-sf_notnow_btn button p,.st-key-sf_prices_wrap button p,
 .st-key-sf_how button p{font-family:var(--ui-font) !important;font-size:.82rem !important;font-weight:600 !important;
     color:var(--kinari) !important;margin:0 !important;text-align:center !important;line-height:1 !important;}
 [class*="st-key-sf_all_"] button:hover,.st-key-sf_why_cand button:hover,.st-key-sf_why_plan button:hover,.st-key-sf_notnow_btn button:hover,
-[class*="st-key-sf_keep_"] button:hover,.st-key-sf_pace_pop button:hover,.st-key-sf_remind button:hover,
 .st-key-sf_prices_wrap button:hover,.st-key-sf_how button:hover{border-color:rgba(173,169,162,.55) !important;}
-[class*="st-key-sf_all_"] button svg,.st-key-sf_why_cand button svg,.st-key-sf_why_plan button svg,.st-key-sf_pace_pop button svg,
+[class*="st-key-sf_all_"] button svg,.st-key-sf_why_cand button svg,.st-key-sf_why_plan button svg,
 .st-key-sf_prices_wrap button svg,.st-key-sf_how button svg,
 [class*="st-key-sf_all_"] [data-testid="stIconMaterial"],.st-key-sf_why_cand [data-testid="stIconMaterial"],
-.st-key-sf_why_plan [data-testid="stIconMaterial"],.st-key-sf_pace_pop [data-testid="stIconMaterial"],
+.st-key-sf_why_plan [data-testid="stIconMaterial"],
 .st-key-sf_prices_wrap [data-testid="stIconMaterial"],.st-key-sf_how [data-testid="stIconMaterial"]{display:none !important;}
 [class*="st-key-sf_all_"] div[data-testid="stPopover"],.st-key-sf_why_cand div[data-testid="stPopover"],
-.st-key-sf_why_plan div[data-testid="stPopover"],.st-key-sf_pace_pop div[data-testid="stPopover"],
+.st-key-sf_why_plan div[data-testid="stPopover"],
 .st-key-sf_prices_wrap div[data-testid="stPopover"],.st-key-sf_how div[data-testid="stPopover"]{width:auto !important;}
 [class*="st-key-sf_all_"]{display:flex !important;justify-content:flex-end !important;}
 .st-key-sf_cand_actions{margin:12px 0 0 !important;align-items:center !important;}
@@ -6419,13 +6204,6 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 .sf-bar-word{font-size:.76rem;color:var(--muted);text-align:right;}
 
 /* Your Plan: one line per step. */
-.sf-plan-lead{font-family:var(--ui-font);font-size:.88rem;color:var(--muted);margin:0 0 8px;}
-.sf-plan-row{display:flex;align-items:baseline;gap:16px;padding:8px 0;font-family:var(--ui-font);}
-.sf-plan-when{flex:0 0 96px;font-size:.82rem;color:var(--muted2);}
-.sf-plan-mix{font-size:.9rem;font-weight:650;color:var(--kinari);}
-.sf-plan-note{font-size:.82rem;color:var(--muted);}
-.sf-plan-save{font-family:var(--ui-font);font-size:.86rem;color:var(--muted);margin:8px 0;}
-.st-key-sf_plan_controls{margin:12px 0 0 !important;align-items:center !important;flex-wrap:wrap !important;}
 
 /* Bottom controls: services switch, prices, how this works. */
 .st-key-sf_controls{margin:24px 0 0 !important;align-items:center !important;flex-wrap:wrap !important;gap:16px !important;}
@@ -6434,12 +6212,18 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 .st-key-sf_prices_wrap{margin:0 !important;}
 
 @media (max-width:640px){
-    [class*="st-key-sf_all_"] button,.st-key-sf_why_cand button,.st-key-sf_why_plan button,.st-key-sf_notnow_btn button,
-    [class*="st-key-sf_keep_"] button,.st-key-sf_pace_pop button,.st-key-sf_remind button,.st-key-sf_prices_wrap button,
+    [class*="st-key-sf_all_"] button,.st-key-sf_why_cand button,.st-key-sf_why_plan button,.st-key-sf_notnow_btn button,.st-key-sf_prices_wrap button,
     .st-key-sf_how button{height:44px !important;min-height:44px !important;}
     .sf-posters img{width:38px;height:57px;}
 }
 /* A kept service: the selected pill (moss outline, soft moss fill, kinari text). */
-[class*="st-key-sf_keep_"] button[kind="primary"],[class*="st-key-sf_keep_"] [data-testid="stBaseButton-primary"]{
-    border:1px solid rgba(131,138,45,.9) !important;background:rgba(131,138,45,.22) !important;}
-[class*="st-key-sf_keep_"] button[kind="primary"] p,[class*="st-key-sf_keep_"] [data-testid="stBaseButton-primary"] p{color:var(--kinari) !important;}
+
+/* ==== launch-c: Your Services picker when no services are chosen (same 36px pill; chosen = moss) ==== */
+.st-key-sf_pick{margin:12px 0 0 !important;flex-wrap:wrap !important;gap:8px !important;}
+[class*="st-key-sf_pick_"] button{height:36px !important;min-height:36px !important;padding:0 16px !important;border-radius:999px !important;
+    border:1px solid var(--border) !important;background:transparent !important;width:auto !important;box-shadow:none !important;
+    display:inline-flex !important;align-items:center !important;justify-content:center !important;}
+[class*="st-key-sf_pick_"] button p{font-family:var(--ui-font) !important;font-size:.82rem !important;font-weight:600 !important;
+    color:var(--kinari) !important;margin:0 !important;line-height:1 !important;}
+[class*="st-key-sf_pick_"] button:hover{border-color:rgba(173,169,162,.55) !important;}
+@media (max-width:640px){[class*="st-key-sf_pick_"] button{height:44px !important;min-height:44px !important;}}

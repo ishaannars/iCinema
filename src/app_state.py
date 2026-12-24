@@ -35,8 +35,6 @@ def restore_profile(data):
         st.session_state.streaming_services = list(data.get("streaming_services") or [])
         st.session_state.only_mine = bool(data.get("only_mine", False))
         st.session_state.sf_tier = data.get("sf_tier") if data.get("sf_tier") in ("ads", "noads") else "noads"
-        st.session_state.sf_keep = set(data.get("sf_keep") or [])
-        st.session_state.sf_pace = int(data.get("sf_pace") or 6) if str(data.get("sf_pace") or 6).isdigit() else 6
         st.session_state.sf_notnow = set(data.get("sf_notnow") or [])
         st.session_state.sf_last = {k: int(v) for k, v in (data.get("sf_last") or {}).items()}
         st.session_state.sf_prices = {k: float(v) for k, v in (data.get("sf_prices") or {}).items() if v}

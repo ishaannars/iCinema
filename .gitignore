@@ -8,3 +8,6 @@ __pycache__/
 data/wikidata_cache/
 data/wikidata_movies.json
 amazon-movies-tv/
+
+# Simulation runs (tools/simulate_consumers.py): the report is committed, raw runs are not
+data/sim/

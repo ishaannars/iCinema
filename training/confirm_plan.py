@@ -1,4 +1,4 @@
-"""Does Your Plan's choice of services hold more of a viewer's future loves than simple choices?
+"""Does choosing services by predicted favorites hold more of a viewer's future loves than simple choices?
 
     python training/confirm_plan.py --data-dir ml-32m
 
@@ -9,7 +9,7 @@ held-out viewers (seed 62), 3 random likes each, a pool of the 3,000 most-loved 
 where they stream in the US today. The shipped fan ranking ranks the pool for each viewer; each of the top
 40 gets its calibrated chance (data/love_chance.json).
 
-Your Plan picks TWO services (the number most plans keep): the service with the most expected loves among
+The plan picks TWO services (the number most plans keep): the service with the most expected loves among
 the top 40, then the service that ADDS the most expected loves not already on the first (overlap counted
 once, exactly as the app does).
 Truth: the share of the viewer's held-out loves (in the pool, on any service) that the two services carry.
@@ -18,7 +18,7 @@ Rules, written before running:
 - Baselines: the two biggest catalogs in the pool, and the two most popular services. A random pair is
   reported for validity.
 - Validity: the better baseline must beat a random pair (paired-bootstrap lower bound above 0).
-- Ships only if Your Plan's pair carries at least 2% more of the held-out loves (relative) than the BETTER
+- Ships only if the plan's pair carries at least 2% more of the held-out loves (relative) than the BETTER
   of the two baselines AND the paired-bootstrap 95% interval of the difference is above zero.
 - If it does not ship, the app shows Your Services as facts only (no plan, no switch suggestions) and the
   README reports the result.
@@ -132,8 +132,8 @@ def main():
            "relative_gain": round(rel, 4), "min_relative_gain": MIN_REL_GAIN, "ships": ships}
     (ROOT / "data" / "plan_confirm.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
-    print("SHIPS: Your Plan appears in Your Services." if ships
-          else "DOES NOT SHIP: Your Services shows facts only (no plan, no switch suggestions).")
+    print("SHIPS: reported in the README as a research finding (the app gives no switching advice)." if ships
+          else "DOES NOT SHIP: the README reports the result as is.")
 
 
 if __name__ == "__main__":

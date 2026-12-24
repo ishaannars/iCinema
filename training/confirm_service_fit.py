@@ -22,6 +22,11 @@ Rules, written before running:
 Known limit: availability is today's, while the ratings are older; availability changes over time.
 
 Writes data/service_fit_confirm.json ("ships": true or false).
+
+Whole-catalog re-test (same rules, written before running): --pool all ranks every MovieLens movie that streams
+on a service today (data/service_index.json) instead of the 3,000 most-loved. Writes
+data/service_fit_full_confirm.json. The app scores Your Services' top picks from the whole catalog only if
+this re-test ships; otherwise it keeps the original pool's setup.
 """
 import argparse
 import json
@@ -46,7 +51,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="ml-32m")
     ap.add_argument("--user-sample", type=int, default=5)
+    ap.add_argument("--pool", default="3000", help='"3000" (the original test) or "all": every movie on a service, '
+                    'from data/service_index.json; writes data/service_fit_full_confirm.json')
     args = ap.parse_args()
+    full = args.pool == "all"
     from src.ui.watch import STREAMING_SERVICES, movie_on_services
     from src.watch_providers import get_watch_availability_batch
     from src.service_fit import chance_from_top_pct
@@ -68,14 +76,18 @@ def main():
             name = "The " + name[:-5]
         return name, year
 
-    keys = {int(i): title_year(int(i)) for i in pool}
-    avail = get_watch_availability_batch(tuple(keys.values()), "US") or {}
     names = [n for n in STREAMING_SERVICES if not n.startswith("Free")]
-    on = {n: np.array([in_pool[i] and movie_on_services(avail.get(keys[int(i)][0]), [n]) for i in range(n_items)])
-          for n in names}
+    if full:
+        from full_pool import full_catalog
+        in_pool, on = full_catalog(args.data_dir, pos, n_items, names)
+    else:
+        keys = {int(i): title_year(int(i)) for i in pool}
+        avail = get_watch_availability_batch(tuple(keys.values()), "US") or {}
+        on = {n: np.array([in_pool[i] and movie_on_services(avail.get(keys[int(i)][0]), [n]) for i in range(n_items)])
+              for n in names}
     catalog = max(names, key=lambda n: int(on[n].sum()))
     popular = max(names, key=lambda n: float(fans[on[n]].sum()))
-    print(f"pool {POOL}, catalog leader {catalog}, popularity leader {popular}", flush=True)
+    print(f"pool {int(in_pool.sum()) if full else POOL}, catalog leader {catalog}, popularity leader {popular}", flush=True)
 
     tb = train.sort_values("timestamp").groupby("userId")["item"].apply(list)
     te = test.groupby("userId")["item"].apply(set)
@@ -119,7 +131,7 @@ def main():
     d, lo, hi, _ = paired_bootstrap(a, b, np.mean)
     rel = d / b.mean() if b.mean() else 0.0
     ships = bool(valid and rel >= MIN_REL_GAIN and lo > 0)
-    out = {"viewers": int(used), "pool": POOL, "top_n": TOP_N, "catalog_leader": catalog, "popularity_leader": popular,
+    out = {"viewers": int(used), "pool": int(in_pool.sum()) if full else POOL, "top_n": TOP_N, "catalog_leader": catalog, "popularity_leader": popular,
            "hit_service_fit": round(float(a.mean()), 4), "hit_catalog": round(float(b.mean()), 4),
            "hit_popularity": round(float(c.mean()), 4), "hit_random": round(float(r.mean()), 4),
            "hit_service_fit_top20": round(float(np.mean(extra[20])), 4) if extra[20] else None,
@@ -127,7 +139,8 @@ def main():
            "validity_baseline_vs_random_ci_low": round(lov, 4), "valid": valid,
            "diff_vs_catalog": round(d, 4), "ci95": [round(lo, 4), round(hi, 4)], "relative_gain": round(rel, 4),
            "min_relative_gain": MIN_REL_GAIN, "ships": ships}
-    (ROOT / "data" / "service_fit_confirm.json").write_text(json.dumps(out, indent=1))
+    out_name = "service_fit_full_confirm.json" if full else "service_fit_confirm.json"
+    (ROOT / "data" / out_name).write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
     print("SHIPS: Your Services shows expected loves." if ships else "DOES NOT SHIP: Your Services shows pick counts only.")
 

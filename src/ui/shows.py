@@ -123,14 +123,16 @@ def render_shows(ctx, count):
     # and a slow TMDB answer for one show can't leave the row with a single card.
     from concurrent.futures import ThreadPoolExecutor
     from src.ui.mood_time import fits
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        list(pool.map(lambda e: tv.details(e[0]), picks[:12]))
+    # Every lookup happens here, in parallel, once: the loop below never waits on TMDB again, so one slow or
+    # rate-limited answer can't stall the row show by show (each retry used to wait in line).
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        info_of = dict(zip([e[0] for e in picks[:24]], pool.map(lambda e: tv.details(e[0]), picks[:24])))
     # Decide what fits before drawing anything, so a search with no matching shows hides the whole row.
     chosen = []
-    for entry in picks:
+    for entry in picks[:24]:
         if len(chosen) >= count * 2:     # a few spares, so your services can lead without emptying the row
             break
-        info = tv.details(entry[0])
+        info = info_of.get(entry[0])
         if not info or not tv.matches_mood(info, spec.get("mood", "")):
             continue
         if not fits(info.get("episode_runtime"), spec, show=True):
@@ -146,18 +148,21 @@ def render_shows(ctx, count):
         # the model's order holds within each group.
         from src.ui.watch import movie_on_services
         def _on(entry):
-            info = tv.details(entry[0]) or {}
+            info = info_of.get(entry[0]) or {}
             try:
                 return movie_on_services(tv.show_watch(info["tmdb_id"]), services) if info.get("tmdb_id") else False
             except Exception:
                 return False
-        chosen = sorted(chosen, key=lambda e: not _on(e))
+        with ThreadPoolExecutor(max_workers=8) as pool:       # where-to-watch for every candidate at once
+            on_map = dict(zip([e[0] for e in chosen], pool.map(_on, chosen)))
+        chosen = sorted(chosen, key=lambda e: not on_map.get(e[0]))
     chosen = chosen[:count]
     words = ctx.get("search_words") or ""
     if anchor:
         note = f"Shows loved by fans of {anchor}" + (f" · {words}" if words else "")
     elif words:
-        note = "Matching " + words
+        # Moods are tested on movies only (data/mood_confirm.json); for shows a mood is a plain word match.
+        note = f"Matching {words} by genre and keywords"
     else:
         note = "Shows loved by fans of the movies you love"
     st.markdown('<div class="showroom-row showroom-row-header"><div class="showroom-row-title">Shows for You</div>'

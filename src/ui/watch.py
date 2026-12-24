@@ -27,8 +27,12 @@ STREAMING_SERVICES = {
     "Peacock": ("peacock",),
     "Paramount+": ("paramountplus", "paramount"),
     "Free (Tubi, Pluto & more)": ("tubi", "pluto", "roku", "therokuchannel", "plex", "freevee",
-                                  "amazonfreevee", "crackle", "kanopy", "hoopla"),
+                                  "amazonfreevee", "crackle", "kanopy", "hoopla", "amazonprimevideofree"),
 }
+
+# Provider names that start like a paid service but aren't it: Amazon's free tier (the old Freevee) belongs to
+# Free, and DisneyNOW is a cable-login app, not a Disney+ subscription.
+_NOT_THE_SERVICE = ("amazonprimevideofree", "disneynow")
 
 
 def _provider_key(name):
@@ -41,6 +45,8 @@ def _on_service(provider, service):
     so neither counts (they made Apple TV+ look like it carried 10,000 movies). The Roku Channel is free, so it stays."""
     key = _provider_key(provider)
     if ("channel" in key and not key.startswith("therokuchannel")) or key.endswith("store"):
+        return False
+    if not service.startswith("Free") and key.startswith(_NOT_THE_SERVICE):
         return False
     return any(key.startswith(alias) for alias in STREAMING_SERVICES.get(service, ()))
 

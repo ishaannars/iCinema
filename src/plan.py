@@ -1,5 +1,7 @@
 """Your Best Plan: which mix of services gives you the most of your top matches for what you pay.
 
+Not used by the app (iCinema gives no switching advice); kept for the separate streaming-plan idea.
+
 An exact search (every combination of the paid services, at most 2^8 = 256), not a guess. Inputs are your
 top matches (from the tested ranking), where each one streams, and each service's price (yours, or the dated
 starting price). Two plans can come out:

@@ -3,7 +3,8 @@
     python training/fetch_wikidata.py --data-dir ml-32m
 
 For every movie in data/cf_knn.npz (matched through MovieLens links.csv IMDb ids) and for recent
-movies (released in the last 3 years, the most-linked first), collects director, cast, production
+movies (released in the last 3 years: the most-linked first, plus every recent movie on the services in
+data/service_index.json, matched by Wikidata's TMDB-id field), collects director, cast, production
 company, genre, and country. Wikidata content is public domain, so it can be used to train a model;
 TMDB content is not used. Results are cached in data/wikidata_cache/ so a rerun only fetches what's
 missing. Writes data/wikidata_movies.json. Takes about 15-30 minutes on a first run.
@@ -88,20 +89,59 @@ def fetch_by_imdb(imdb_ids):
     return done
 
 
+def _catalog_ids():
+    """TMDB ids of every movie on the services iCinema covers (data/service_index.json), or an empty set."""
+    try:
+        d = json.loads((ROOT / "data" / "service_index.json").read_text())
+        return {int(t) for ids in (d.get("services") or {}).values() for t in ids}
+    except Exception:
+        return set()
+
+
 def fetch_recent():
+    """Recent movies (released in the last 3 years) to place with the new-release model.
+
+    Two sources, merged: the most-linked recent films on Wikidata (well-known releases), and every recent film
+    that streams on a service iCinema covers, matched through Wikidata's own TMDB-id field (P4947). The second
+    source closes the gap where a new movie on Netflix wasn't among the most-linked films and fell back to one
+    bar in the odds popup. Only Wikidata data is read; the TMDB id is Wikidata's own property value."""
     since = datetime.date.today().year - 3
     q = f"""SELECT ?film ?sl WHERE {{
   ?film wdt:P31 wd:Q11424 ; wdt:P4947 ?tmdb ; wdt:P577 ?d ; wikibase:sitelinks ?sl .
   FILTER(YEAR(?d) >= {since})
 }} ORDER BY DESC(?sl) LIMIT {RECENT_LIMIT}"""
     qids = list(dict.fromkeys(b["film"]["value"].rsplit("/", 1)[-1] for b in sparql(q)))
+    catalog = _catalog_ids()
+    if catalog:
+        extra = 0
+        for year in range(since, datetime.date.today().year + 1):
+            qy = f"""SELECT ?film ?tmdb WHERE {{
+  ?film wdt:P31 wd:Q11424 ; wdt:P4947 ?tmdb ; wdt:P577 ?d .
+  FILTER(YEAR(?d) = {year})
+}}"""
+            for b in sparql(qy):
+                tmdb = b.get("tmdb", {}).get("value", "")
+                qid = b["film"]["value"].rsplit("/", 1)[-1]
+                if tmdb.isdigit() and int(tmdb) in catalog and qid not in qids:
+                    qids.append(qid)
+                    extra += 1
+            time.sleep(1.0)
+        print(f"  {extra:,} more recent movies found on your services' catalogs", flush=True)
+    else:
+        print("  data/service_index.json not found: run tools/build_service_index.py first to place every "
+              "recent movie on the services", flush=True)
     rows = []
     for s in range(0, len(qids), BATCH):
         vals = "VALUES ?film { " + " ".join(f"wd:{q}" for q in qids[s:s + BATCH]) + " }"
         rows += _rows(sparql(_features_query(vals)))
         print(f"  Recent movies: {min(s + BATCH, len(qids)):,} of {len(qids):,}", flush=True)
         time.sleep(1.0)
-    return rows
+    seen, out = set(), []
+    for r in rows:                     # one row per movie
+        if r.get("tmdb") and r["tmdb"] not in seen:
+            seen.add(r["tmdb"])
+            out.append(r)
+    return out
 
 
 def main():

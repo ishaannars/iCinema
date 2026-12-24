@@ -50,3 +50,11 @@ def test_add_on_channels_and_stores_never_count_as_the_service():
     assert not _on_service("Paramount+ Amazon Channel", "Paramount+") and _on_service("Paramount Plus", "Paramount+")
     assert _on_service("Amazon Prime Video", "Prime Video") and _on_service("Amazon Prime Video with Ads", "Prime Video")
     assert _on_service("The Roku Channel", "Free (Tubi, Pluto & more)") and _on_service("Netflix", "Netflix")
+
+
+def test_free_tiers_and_cable_apps_never_count_as_the_paid_service():
+    from src.ui.watch import _on_service
+    assert not _on_service("Amazon Prime Video Free with Ads", "Prime Video")
+    assert _on_service("Amazon Prime Video Free with Ads", "Free (Tubi, Pluto & more)")
+    assert _on_service("Amazon Prime Video with Ads", "Prime Video")
+    assert not _on_service("DisneyNOW", "Disney+") and _on_service("Disney Plus", "Disney+")

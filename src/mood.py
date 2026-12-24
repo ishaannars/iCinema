@@ -161,3 +161,25 @@ def is_mood_word(word, common=0.35):
         import numpy as _np
         is_mood_word._cut = float(_np.quantile(idf, common))
     return float(idf[vocab[w]]) <= is_mood_word._cut
+
+
+@lru_cache(maxsize=1)
+def _genre_table():
+    """Real genres per fan-model movie (data/cf_genres.json, from MovieLens), or None if not built yet."""
+    import json
+    path = Path(__file__).resolve().parent.parent / "data" / "cf_genres.json"
+    if not path.exists():
+        return None
+    try:
+        return [set(g.split("|")) if g else set() for g in json.loads(path.read_text())["genres"]]
+    except Exception:
+        return None
+
+
+def genre_scores(genre):
+    """1/0 per movie for a genre word: the movie's real genres when the genre table exists (Anime always uses
+    fan tags, since MovieLens has no Anime genre); otherwise how strongly fans tag it with that word."""
+    table = _genre_table()
+    if table is not None and genre != "Anime":
+        return np.array([1.0 if genre in g else 0.0 for g in table], dtype=np.float32)
+    return scores(genre.lower())

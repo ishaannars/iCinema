@@ -1,0 +1,76 @@
+"""launch-c: whole-catalog Your Services picks (gated by their own test), the whole-catalog test pool,
+recent-movie placement through Wikidata only, and the stylesheet pruner never dropping live rules."""
+import json
+import sys
+import types
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "training"))
+
+
+def test_full_catalog_picks_keep_only_movies_on_a_service(monkeypatch):
+    from src import service_fit, service_index, cf_model
+    movies = {0: 100, 1: 200, 2: 300, 3: 400}
+    monkeypatch.setattr(service_index, "available", lambda: True)
+    monkeypatch.setattr(service_index, "any_service_ids", lambda exclude_free=True: {100, 300, 400})
+    monkeypatch.setattr(cf_model, "movie_at", lambda i: {"title": f"m{i}", "year": 2000, "tmdb_id": movies[i]})
+    taste = types.SimpleNamespace(scores=np.array([0.9, 0.8, 0.1, 0.0]))
+    picks = service_fit.full_catalog_picks(taste, n=10)
+    assert [m["title"] for m, _ in picks] == ["m0", "m2"]           # m1 isn't on a service, m3 scores 0
+    assert picks[0][1] < picks[1][1] <= 100.0                       # rank among the 3 movies on a service
+
+
+def test_full_catalog_is_off_until_its_test_ships():
+    from src import service_fit
+    path = ROOT / "data" / "service_fit_full_confirm.json"
+    if not path.exists():
+        assert service_fit.full_catalog_passed() is False
+    else:
+        assert service_fit.full_catalog_passed() == bool(json.loads(path.read_text()).get("ships"))
+
+
+def test_full_pool_maps_movielens_to_service_catalogs(tmp_path, monkeypatch):
+    import full_pool
+    pd.DataFrame({"movieId": [10, 11, 12], "imdbId": [1, 2, 3], "tmdbId": [100, 200, 300]}).to_csv(
+        tmp_path / "links.csv", index=False)
+    data = tmp_path / "data"; data.mkdir()
+    (data / "service_index.json").write_text(json.dumps({"services": {"Netflix": [100], "Max": [300]}}))
+    monkeypatch.setattr(full_pool, "ROOT", tmp_path)
+    pos = pd.DataFrame({"item": [0, 1, 2], "movieId": [10, 11, 12]})
+    in_pool, on = full_pool.full_catalog(tmp_path, pos, 3, ["Netflix", "Max"])
+    assert in_pool.tolist() == [True, False, True]
+    assert on["Netflix"].tolist() == [True, False, False] and on["Max"].tolist() == [False, False, True]
+
+
+def test_recent_movies_come_from_wikidata_only():
+    src = (ROOT / "training" / "fetch_wikidata.py").read_text()
+    assert "wdt:P4947" in src and "service_index.json" in src
+    assert "api.themoviedb.org" not in src and "tmdb_catalog" not in src
+
+
+def test_css_pruner_keeps_fstring_keys_and_not_selectors():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import prune_css
+    dead = prune_css.make_is_dead('key=f"svc_tile_{x}" class="sf-name" key="mood_chip_1"', "stButton")
+    assert not dead('[class*="st-key-svc_tile_on_"] button')
+    assert not dead('[class*="st-key-mood_chip_"]:not(.st-key-mood_chip_row) button')
+    assert not dead('div.stButton>button') and not dead('.sf-name')
+    assert dead('.sf-plan-row') and dead('.st-key-sf_remind button')
+
+
+def test_genre_words_use_real_genres_when_the_table_exists(monkeypatch):
+    from src import mood
+    monkeypatch.setattr(mood, "_genre_table", lambda: [{"Horror"}, {"Comedy", "Horror"}, set()])
+    assert mood.genre_scores("Horror").tolist() == [1.0, 1.0, 0.0]
+    assert mood.genre_scores("Comedy").tolist() == [0.0, 1.0, 0.0]
+
+
+def test_mood_rows_never_fill_with_off_mood_movies():
+    src = (ROOT / "app.py").read_text()
+    assert "fallback=_mood_first(fallback)" in src           # thin rows stay shorter rather than off-mood
+    assert 'both=[it for it in out if _n_genres(it)==len(_genre_sc)]' in src
+    assert '_m["genre"] = _mood_genre' not in src           # no more stamping the searched genre on every movie

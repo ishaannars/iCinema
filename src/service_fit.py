@@ -43,3 +43,34 @@ def fit(picks, availability, services, on_service):
         expected = round(sum(chances), 1) if chances else None
         out.append((name, expected, len(here)))
     return sorted(out, key=lambda r: (r[1] or 0.0, r[2]), reverse=True)
+
+
+def full_catalog_passed():
+    """Your Services scores the whole catalog only if training/confirm_service_fit.py --pool all shipped."""
+    try:
+        path = Path(__file__).resolve().parent.parent / "data" / "service_fit_full_confirm.json"
+        return bool(json.loads(path.read_text()).get("ships"))
+    except Exception:
+        return False
+
+
+def full_catalog_picks(taste, n=120):
+    """The viewer's top n movies among EVERY movie on a paid service (the setup of the whole-catalog re-test):
+    the fan ranking over the full catalog, kept only where a service carries the movie. Returns
+    [(movie, top_pct)], best first, where top_pct = rank / movies on a service (what the love table reads)."""
+    from src import service_index as six
+    from src.cf_model import movie_at
+    if taste is None or not six.available():
+        return []
+    on_any = six.any_service_ids()
+    s = np.asarray(taste.scores)
+    order = np.argsort(-s)
+    out, n_pool = [], 0
+    for i in order:
+        m = movie_at(int(i))
+        if not m or int(m.get("tmdb_id") or 0) not in on_any:
+            continue
+        n_pool += 1
+        if s[i] > 0 and len(out) < n:
+            out.append((m, n_pool))
+    return [(m, 100.0 * k / max(n_pool, 1)) for m, k in out]

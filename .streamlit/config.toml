@@ -11,3 +11,7 @@ backgroundColor = "#1C1C1C"
 secondaryBackgroundColor = "#242322"
 textColor = "#F3F0EA"
 primaryColor = "#F3F0EA"
+
+[runner]
+# No bare expression in app.py is meant to print, so skip the per-run magic rewrite of the 4,000-line script.
+magicEnabled = false
