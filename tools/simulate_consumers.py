@@ -1,6 +1,6 @@
 """Simulate 100 kinds of viewers and 100 mood searches, and check everything they would see.
 
-    python tools/simulate_consumers.py all --data-dir ml-32m     # 100 viewers + 100 moods + SIMULATION_REPORT.md
+    python tools/simulate_consumers.py all --data-dir ml-32m     # 100 viewers + 1,000 moods + SIMULATION_REPORT.md
 
 (consumers, moods, and report can also be run on their own.)
 
@@ -36,8 +36,11 @@ sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
 OUT = ROOT / "data" / "sim"
 
-GENRES = ["Action", "Adventure", "Anime", "Animation", "Comedy", "Documentary", "Drama", "Fantasy", "Horror",
-          "Mystery", "Romance", "Sci-Fi", "Thriller"]
+GENRES = ["Action", "Adventure", "Anime", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Fantasy",
+          "Horror", "Mystery", "Romance", "Sci-Fi", "Thriller"]
+MOOD_WORDS = ["dark", "funny", "feel-good", "tense", "romantic", "mind-bending", "cozy", "epic", "sad", "scary",
+              "slow-burn", "quirky"]
+VIEWERS = [{"The Dark Knight", "Spirited Away", "Knives Out"}, {"The Notebook", "Toy Story", "Free Solo"}]
 TASTES = {
     "mainstream": ["The Dark Knight", "Inception", "Knives Out"],
     "anime": ["Spirited Away", "Akira", "Your Name."],
@@ -53,7 +56,7 @@ TASTES = {
     "one_like": ["Superbad"],
 }
 SERVICES = [[], ["Netflix"], ["Netflix", "Max"], ["Prime Video", "Hulu", "Disney+"]]
-JARGON = ["ndcg", "auc", "knn", "rp3beta", "ease ", "tf-idf", "embedding", "bootstrap", "recall@", "svd", "cosine"]
+JARGON = ["ndcg", "auc", "knn", "rp3beta", "ease", "tf-idf", "embedding", "bootstrap", "recall@", "svd", "cosine"]
 MONEY = ["your plan", "a year less", "pause ", "switch to", "cancel ", "save $"]
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 
@@ -153,9 +156,14 @@ def run_consumer(p):
         texts += [("[how] " if sec == "How It Works" else "") + t for t in _text(at)]
     # Checks on what was shown.
     all_titles = [t for r in rows.values() for t in r if t]
-    for row, titles in rows.items():
-        if 0 < len([t for t in titles if t]) < 4:
-            problems.append(f"thin row: {row} has {len([t for t in titles if t])} movie(s)")
+    # The Showroom shows Top Picks (4 cards) and one "More to explore" row mixed from the other rows, so a
+    # short underlying row is never seen on its own; check what is actually drawn.
+    top_n = len([t for t in rows.get("Top Matches for You", []) if t])
+    explore_n = sum(len([t for t in v if t]) for r, v in rows.items() if r != "Top Matches for You")
+    if top_n < 4:
+        problems.append(f"Top Picks has {top_n} movie(s)")
+    if explore_n < 4:
+        problems.append(f"More to explore has {explore_n} movie(s)")
     dupes = sorted({t for t in all_titles if all_titles.count(t) > 1})
     if dupes:
         problems.append(f"shown twice: {dupes[:3]}")
@@ -169,8 +177,31 @@ def run_consumer(p):
             problems.append(f"odds out of range for {t}: {m}")
     if not all_titles:
         problems.append("no movies shown")
-    return {"persona": p, "errors": errors, "problems": problems, "rows": rows,
+    summaries = sorted({str((payloads.get(t) or {}).get("movie", {}).get("overview") or "") for t in all_titles} - {""})
+    return {"persona": p, "errors": errors, "problems": problems, "rows": rows, "summaries": summaries,
             "texts": sorted(set(t for t in texts if t))}
+
+
+def mood_queries_1000():
+    """1,000 searches a viewer could type: every genre and every genre pair, each alone, "under 90 minutes", and
+    "under 2 hours"; every mood word alone and with every genre; ten three-genre searches; run for two very
+    different viewers (the first 1,000 of those)."""
+    lengths = [("", None), (" under 90 minutes", 90), (" under 2 hours", 120)]
+    q = []
+    for g in GENRES:
+        for suf, lim in lengths:
+            q.append((g.lower() + suf, (g,), lim))
+    for a, b in itertools.combinations(GENRES, 2):
+        for suf, lim in lengths:
+            q.append((f"{a.lower()} {b.lower()}{suf}", (a, b), lim))
+    for w in MOOD_WORDS:
+        q.append((w, (), None))
+        for g in GENRES:
+            q.append((f"{w} {g.lower()}", (g,), None))
+    for trio in list(itertools.combinations(["Action", "Comedy", "Crime", "Drama", "Horror", "Romance", "Sci-Fi"], 3))[:10]:
+        q.append((" ".join(t.lower() for t in trio), trio, None))
+    full = [(qq, w, l, v) for v in range(len(VIEWERS)) for qq, w, l in q]
+    return full[:1000]
 
 
 def mood_queries():
@@ -188,6 +219,9 @@ def _truth_genres(data_dir):
     """MovieLens genres by fan-model row (through the same title/year match the app uses), if movies.csv exists."""
     path = Path(data_dir or "") / "movies.csv"
     if not data_dir or not path.exists():
+        table = ROOT / "data" / "cf_genres.json"          # the same MovieLens genres, saved by tools/build_genres.py
+        if table.exists():
+            return {i: set(g.split("|")) for i, g in enumerate(json.loads(table.read_text())["genres"]) if g}
         return {}
     import pandas as pd
     from src.cf_model import _index
@@ -243,10 +277,10 @@ def _is_anime(genres, movie):
     return "Animation" in (genres or set()) and "JP" in (movie.get("origin_country") or ["JP"])
 
 
-def run_mood(q, want, limit, truth):
+def run_mood(q, want, limit, truth, viewer=0, all_rows=False):
     at = _app()
     ss = at.session_state
-    ss["likes"] = {"The Dark Knight", "Spirited Away", "Knives Out"}
+    ss["likes"] = set(VIEWERS[viewer])
     ss["onboarding_complete"] = True
     ss["screen"] = "showroom"
     ss["mood_active"] = q
@@ -254,22 +288,25 @@ def run_mood(q, want, limit, truth):
     at.run()
     errors = [str(e.value)[:200] for e in at.exception]
     rows, payloads = _shown(at.session_state)
-    top = rows.get("Top Matches for You", [])
+    top = [("Top Matches for You", t) for t in rows.get("Top Matches for You", []) if t]
+    if all_rows:          # scroll the whole page: Top Picks and every row under it
+        top += [(r, t) for r, v in rows.items() if r != "Top Matches for You" for t in v if t]
     results = []
-    for t in top:
+    for row_name, t in top:
         movie = (payloads.get(t) or {}).get("movie") or {"title": t}
         genres, runtime = _movie_facts(movie, truth)
-        if genres is None:
+        if genres is None or not want:
             g_ok = None
         else:
             hit = {w for w in want if (w in genres) or (w == "Anime" and _is_anime(genres, movie))}
             g_ok = "both" if len(hit) == len(want) else ("one" if hit else "none")
         r_ok = None if limit is None else (None if runtime is None else runtime <= limit)
-        results.append({"title": t, "genres": sorted(genres) if genres else None, "runtime": runtime,
+        results.append({"row": row_name, "title": t, "genres": sorted(genres) if genres else None, "runtime": runtime,
                         "genre": g_ok, "length_ok": r_ok})
     problems = []
-    if not top:
-        problems.append("Top Matches empty")
+    from src.tmdb_catalog import tmdb_catalog_configured
+    if not top and not (limit and not tmdb_catalog_configured()):   # runtimes need TMDB
+        problems.append("nothing shown")
     for r in results:
         if r["genre"] == "none":
             problems.append(f"{r['title']}: none of {list(want)} (is {r['genres']})")
@@ -277,11 +314,12 @@ def run_mood(q, want, limit, truth):
             pass
         if limit and r["length_ok"] is False:
             problems.append(f"{r['title']}: {r['runtime']} min, over {limit}")
-    if len(want) == 2:
-        order = [r["genre"] for r in results if r["genre"] in ("both", "one")]
-        if "one" in order and "both" in order and order.index("one") < max(i for i, g in enumerate(order) if g == "both"):
-            problems.append("a one-genre movie ranks above a two-genre movie")
-    return {"query": q, "want": list(want), "limit": limit, "errors": errors, "problems": problems,
+    if len(want) >= 2:       # within each row, movies with every asked genre come before movies with one
+        for row_name in dict.fromkeys(r["row"] for r in results):
+            order = [r["genre"] for r in results if r["row"] == row_name and r["genre"] in ("both", "one")]
+            if "one" in order and "both" in order and order.index("one") < max(i for i, g in enumerate(order) if g == "both"):
+                problems.append(f"{row_name}: a one-genre movie ranks above a two-genre movie")
+    return {"query": q, "viewer": viewer, "want": list(want), "limit": limit, "errors": errors, "problems": problems,
             "results": results}
 
 
@@ -298,6 +336,16 @@ def _model_labels():
 _MODEL_LABELS = _model_labels()
 
 
+def _is_movie_summary(sentence):
+    """TMDB's own plot summaries (shown when a viewer taps a card's line) are TMDB's text, not iCinema's; they are
+    reported separately as a count, since iCinema can't rewrite them."""
+    return sentence.strip().endswith((".", "!", "?")) and len(sentence.split()) >= 12 and _SUMMARY_TEXTS and \
+        any(sentence[:40] in t for t in _SUMMARY_TEXTS)
+
+
+_SUMMARY_TEXTS = set()
+
+
 def readability(texts):
     import textstat
     flagged, grades = [], []
@@ -312,16 +360,17 @@ def readability(texts):
             flagged.append(("emoji", t[:140]))
         if any(m in low for m in MONEY):
             flagged.append(("money advice", t[:140]))
-        if not how and t not in _MODEL_LABELS and any(j in low for j in JARGON):
+        if not how and not any(m in t for m in _MODEL_LABELS) and any(re.search(rf"(?<![a-z]){re.escape(j)}(?![a-z])", low) for j in JARGON):
             flagged.append(("jargon outside How It Works", t[:140]))
-        for s in re.split(r"(?<=[.!?])\s+", t):
+        from src.descriptions import split_sentences      # the app's splitter: "U.S. President" stays whole
+        for s in split_sentences(t):
             words = s.split()
             if len(words) >= 8:
                 g = textstat.flesch_kincaid_grade(s)
                 grades.append(g)
                 if len(words) > 30:
                     flagged.append((f"long sentence ({len(words)} words)", s[:140]))
-                elif g > 12 and not how:
+                elif g > 12 and not how and not _is_movie_summary(s):
                     flagged.append((f"hard to read (grade {g:.0f})", s[:140]))
     grades.sort()
     med = grades[len(grades) // 2] if grades else 0
@@ -330,7 +379,7 @@ def readability(texts):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=["all", "consumers", "moods", "report"])
+    ap.add_argument("part", choices=["all", "consumers", "moods", "moods1000", "report"])
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--count", type=int, default=100)
     ap.add_argument("--data-dir", default=None)
@@ -344,15 +393,30 @@ def main():
         (OUT / "consumers_000.json").write_text(json.dumps(res, default=list))
         print(f"100 viewers: {sum(1 for r in res if not r['errors'] and not r['problems'])} clean", flush=True)
         truth = _truth_genres(args.data_dir)
-        res = [run_mood(q, w, l, truth) for q, w, l in mood_queries()]
-        (OUT / "moods_000.json").write_text(json.dumps(res, default=list))
-        print(f"100 moods: {sum(1 for r in res if not r['errors'] and not r['problems'])} clean", flush=True)
+        res = []
+        for k, (q, w, l, v) in enumerate(mood_queries_1000()):
+            res.append(run_mood(q, w, l, truth, viewer=v, all_rows=True))
+            if (k + 1) % 100 == 0:
+                print(f"  {k + 1} of 1000 mood searches", flush=True)
+        (OUT / "moods1000_0000.json").write_text(json.dumps(res, default=list))
+        print(f"1000 moods: {sum(1 for r in res if not r['errors'] and not r['problems'])} clean", flush=True)
         report()
     elif args.part == "consumers":
         res = [run_consumer(p) for p in personas()[args.start:args.start + args.count]]
         (OUT / f"consumers_{args.start:03d}.json").write_text(json.dumps(res, default=list))
         bad = [r for r in res if r["errors"] or r["problems"]]
         print(f"consumers {args.start}-{args.start + len(res) - 1}: {len(res) - len(bad)} clean, {len(bad)} with issues")
+    elif args.part == "moods1000":
+        truth = _truth_genres(args.data_dir)
+        qs = mood_queries_1000()[args.start:args.start + args.count]
+        res = []
+        for k, (q, w, l, v) in enumerate(qs):
+            res.append(run_mood(q, w, l, truth, viewer=v, all_rows=True))
+            if (k + 1) % 100 == 0:
+                print(f"  {args.start + k + 1} of 1000 searches", flush=True)
+        (OUT / f"moods1000_{args.start:04d}.json").write_text(json.dumps(res, default=list))
+        bad = [r for r in res if r["errors"] or r["problems"]]
+        print(f"moods1000 {args.start}-{args.start + len(res) - 1}: {len(res) - len(bad)} clean, {len(bad)} with issues")
     elif args.part == "moods":
         truth = _truth_genres(args.data_dir)
         res = [run_mood(q, w, l, truth) for q, w, l in mood_queries()[args.start:args.start + args.count]]
@@ -365,8 +429,10 @@ def main():
 
 def report():
     cons = [r for f in sorted(OUT.glob("consumers_*.json")) for r in json.loads(f.read_text())]
-    moods = [r for f in sorted(OUT.glob("moods_*.json")) for r in json.loads(f.read_text())]
+    moods = [r for f in sorted(OUT.glob("moods1000_*.json")) for r in json.loads(f.read_text())] or \
+        [r for f in sorted(OUT.glob("moods_*.json")) for r in json.loads(f.read_text())]
     texts = sorted({t for r in cons for t in r["texts"]})
+    _SUMMARY_TEXTS.update(x for r in cons for x in r.get("summaries", []))
     read = readability(texts)
     lines = ["# Simulation report", "", f"## {len(cons)} simulated viewers", ""]
     clean = [r for r in cons if not r["errors"] and not r["problems"]]
@@ -376,26 +442,27 @@ def report():
             lines.append(f"- #{r['persona']['id']} {r['persona']['taste']}: " + "; ".join(r["errors"] + r["problems"])[:300])
     lines += ["", "## Text a viewer reads", "",
               f"{len(texts)} distinct pieces of text, {read['sentences']} sentences of 8+ words, "
-              f"median grade level {read['median_grade']}.", ""]
+              f"median grade level {read['median_grade']}. Plot summaries from TMDB (shown when a card's line is "
+              f"tapped) aren't iCinema's text and aren't flagged here.", ""]
     seen = set()
     for kind, t in read["flagged"]:
         if (kind, t) not in seen:
             seen.add((kind, t))
             lines.append(f"- {kind}: \"{t}\"")
-    lines += ["", f"## {len(moods)} mood searches", ""]
+    lines += ["", f"## {len(moods)} mood searches (every movie on the page, Top Picks and the rows below)", ""]
     shown = [x for r in moods for x in r["results"]]
     g_known = [x for x in shown if x["genre"] is not None]
     l_checked = [x for r in moods if r["limit"] for x in r["results"]]
     l_known = [x for x in l_checked if x["length_ok"] is not None]
-    lines.append(f"{len(shown)} movies shown in Top Matches. Genre verified for {len(g_known)} "
+    lines.append(f"{len(shown)} movies shown. Genre verified for {len(g_known)} "
                  f"({len(shown) - len(g_known)} unverified). Length verified for {len(l_known)} of {len(l_checked)}.")
     if g_known:
         one = [x for r in moods if len(r["want"]) == 1 for x in r["results"] if x["genre"] is not None]
-        two = [x for r in moods if len(r["want"]) == 2 for x in r["results"] if x["genre"] is not None]
+        two = [x for r in moods if len(r["want"]) >= 2 for x in r["results"] if x["genre"] is not None]
         if one:
             lines.append(f"- One genre: {sum(x['genre'] == 'both' for x in one)} of {len(one)} match it.")
         if two:
-            lines.append(f"- Two genres: {sum(x['genre'] == 'both' for x in two)} of {len(two)} have both, "
+            lines.append(f"- Two or three genres: {sum(x['genre'] == 'both' for x in two)} of {len(two)} have both, "
                          f"{sum(x['genre'] == 'one' for x in two)} have one, {sum(x['genre'] == 'none' for x in two)} have neither.")
     if l_known:
         lines.append(f"- Length: {sum(x['length_ok'] for x in l_known)} of {len(l_known)} are within the limit.")

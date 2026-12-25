@@ -5,7 +5,7 @@ import re
 import numpy as np
 
 GENRES = [
-    "Action", "Adventure", "Anime", "Animation", "Comedy", "Documentary",
+    "Action", "Adventure", "Anime", "Animation", "Comedy", "Crime", "Documentary",
     "Drama", "Fantasy", "Horror", "Mystery", "Romance", "Sci-Fi", "Thriller"
 ]
 

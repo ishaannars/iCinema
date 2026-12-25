@@ -72,7 +72,8 @@ def test_genre_words_use_real_genres_when_the_table_exists(monkeypatch):
 def test_mood_rows_never_fill_with_off_mood_movies():
     src = (ROOT / "app.py").read_text()
     assert "fallback=_mood_first(fallback)" in src           # thin rows stay shorter rather than off-mood
-    assert 'both=[it for it in out if _n_genres(it)==len(_genre_sc)]' in src
+    assert 'both=[it for it in items if _n_genres(it)==len(_genre_sc)]' in src
+    assert 'ordered=_genre_order(ordered)' in src            # Top Picks follow genre words too
     assert '_m["genre"] = _mood_genre' not in src           # no more stamping the searched genre on every movie
 
 
@@ -95,3 +96,9 @@ def test_catalog_builder_retries_a_timeout(monkeypatch):
     monkeypatch.setattr(b.requests, "get", fake_get)
     monkeypatch.setattr(b.time, "sleep", lambda s: None)
     assert b.get("/x", {}, {}) == {"ok": True} and calls["n"] == 3
+
+
+def test_step2_lists_crime_and_length_chip_says_runtime():
+    from src.recommender import GENRES
+    assert "Crime" in GENRES and len(GENRES) == 14            # two full rows of seven in Step 2
+    assert '("Under 2 hours long", "under 2 hours")' in (ROOT / "src" / "actions.py").read_text()

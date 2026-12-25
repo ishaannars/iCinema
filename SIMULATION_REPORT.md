@@ -2,51 +2,44 @@
 
 ## 100 simulated viewers
 
-95 of 100 had no errors and no problems.
-- #33 cinephile: thin row: Documentaries for You has 2 movie(s)
-- #45 cinephile: thin row: Documentaries for You has 2 movie(s)
-- #80 crime: thin row: Something Different has 1 movie(s)
-- #87 romcom: thin row: Documentaries for You has 3 movie(s)
-- #98 horror: thin row: Documentaries for You has 3 movie(s)
+100 of 100 had no errors and no problems.
 
 ## Text a viewer reads
 
-4869 distinct pieces of text, 2146 sentences of 8+ words, median grade level 5.1.
+3993 distinct pieces of text, 1620 sentences of 8+ words, median grade level 7.4. Plot summaries from TMDB (shown when a card's line is tapped) aren't iCinema's text and aren't flagged here.
 
-- hard to read (grade 15): "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in t"
 - hard to read (grade 15): "A New York stockbroker refuses to cooperate in a large securities fraud case involving corruption on Wall Street, corporate banking world an"
 - hard to read (grade 15): "A Yokohama shoe executive faces a wrenching choice when kidnappers mistakenly seize his chauffeur’s son but demand the ransom anyway."
 - hard to read (grade 15): "A barber seeks vengeance after his home is burglarized, cryptically telling police his "Lakshmi" has been taken, leaving them uncertain if i"
-- jargon outside How It Works: "A brilliant but arrogant surgeon gets a new lease on life when a sorcerer takes him under her wing and trains him to defend the world agains"
 - hard to read (grade 13): "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic "
 - hard to read (grade 15): "A cameraman wanders around with a camera slung over his shoulder, documenting urban life with dazzling inventiveness."
 - hard to read (grade 17): "A cybersecurity expert becomes a whistleblower after uncovering secrets about aliens, putting him on the run from a corporation."
+- hard to read (grade 13): "A cynical TV weatherman is sent to report on Groundhog Day in the small town of Punxsutawney, where he finds himself repeating the same day "
 - hard to read (grade 15): "A determined man embarks on a high-stakes quest—and defies seemingly impossible odds—to fulfill his dream of being the first to reach the su"
 - hard to read (grade 15): "A fading celebrity decides to use a black market drug, a cell-replicating substance that temporarily creates a younger, better version of he"
 - hard to read (grade 14): "A failed stand-up comedian is driven insane and turns to a life of crime and chaos in Gotham City while becoming an infamous psychopathic cr"
 - hard to read (grade 15): "A father-to-be tries to figure out what is happening with all this AI insanity, and explores the most powerful technology humanity has ever "
 - hard to read (grade 13): "A filmmaker recalls his childhood, when he fell in love with the movies at his village's theater and formed a deep friendship with the theat"
-- hard to read (grade 13): "A former Prohibition-era Jewish gangster returns to the Lower East Side of Manhattan over thirty years later."
 - hard to read (grade 15): "A former soldier is thrown into a brutal race against time when a critical medical delivery makes him and his unlikely partner the targets o"
 - hard to read (grade 15): "A group of college students decide to investigate a local tower that has figured prominently in disturbing reoccurring dreams Claudia has be"
 - hard to read (grade 12): "A listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary, Deadpool, behind him."
-- hard to read (grade 12): "A lonely dog's friendship with his robot companion takes a sad turn when an unexpected malfunction forces him to abandon Robot at the beach."
 - hard to read (grade 13): "A man walks into a police station with a confession, but soon reveals a larger scheme that sets off a twisted game connected to an impossibl"
 - hard to read (grade 12): "A music show where hip hop artists compete with performances, and the winner gets to collaborate with a global artist to take on the Billboa"
 - hard to read (grade 14): "A mysterious story of two magicians whose intense rivalry leads them on a life-long battle for supremacy -- full of obsession, deceit."
-- hard to read (grade 13): "A nameless ronin enters a small village in feudal Japan where two rival businessmen are struggling for control of the local gambling trade."
-- hard to read (grade 14): "A paralysingly beautiful documentary with a global vision—an odyssey through landscape and time—that attempts to capture the essence of life"
+- hard to read (grade 16): "A paraplegic Marine is dispatched to the moon Pandora on a unique mission, but becomes torn between following orders and protecting an alien"
 - hard to read (grade 15): "A passionate telling of the story of Sada Abe, a woman whose affair with her master led to an obsessive and ultimately destructive sexual re"
+- hard to read (grade 14): "A powerful heroine rejects immortality and embraces vengeance, embarking on a ruthless path to destroy gods and seek justice."
+- hard to read (grade 12): "A private detective takes on a case that involves him with three eccentric criminals, a beautiful liar, and their quest for a priceless stat"
 - hard to read (grade 12): "A reclusive pawnshop owner goes on a brutal rampage to rescue a young girl kidnapped by a criminal organization."
+- hard to read (grade 16): "A retired San Francisco detective suffering from acrophobia investigates the strange activities of an old friend's wife, all the while becom"
 - hard to read (grade 14): "A secret military project endangers Neo-Tokyo when it turns a biker gang member into a rampaging psychic psychopath that only two teenagers."
 - hard to read (grade 13): "A selfish postman and a reclusive toymaker form an unlikely friendship, delivering joy to a cold, dark town that desperately needs it."
-- long sentence (31 words): "A small goat with big dreams gets a once-in-a-lifetime shot to join the pros and play roarball, a high-intensity, co-ed, full-contact sport "
+- hard to read (grade 13): "A series of pop-culture parodies using stop-motion animation of toys, action figures and dolls."
+- hard to read (grade 12): "A small suburban town receives a visit from a castaway unfinished science experiment named Edward."
 - hard to read (grade 13): "A solitary cat finds refuge on a boat with various species and must navigate the challenges of adapting to a transformed world together."
-- hard to read (grade 15): "A star athlete reluctantly returns home to take over his father's duties as Ultraman, shielding Tokyo from giant monsters as he becomes a le"
 - hard to read (grade 14): "A supernatural tale set on death row in a Southern prison, where gentle giant John Coffey possesses the mysterious power to heal people's ai"
 - hard to read (grade 14): "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy."
 - hard to read (grade 13): "A true story of two men who should never have met – a quadriplegic aristocrat who was injured in a paragliding accident and a young man from"
-- hard to read (grade 15): "A wealthy entrepreneur secretly creates a theme park featuring living dinosaurs drawn from prehistoric DNA."
 - hard to read (grade 16): "A womanizing reporter for a sleazy tabloid magazine impersonates his hen-pecked neighbor in order to get an expose on renowned psychologist "
 - hard to read (grade 15): "A young woman's hilariously confessional voicemails to her late sister are unknowingly redirected to a stranger, who begins to fall in love "
 - hard to read (grade 14): "After a deadly earthquake turns Seoul into a lawless badland, a fearless huntsman springs into action to rescue a teenager abducted by a mad"
@@ -55,222 +48,429 @@
 - hard to read (grade 16): "After being laid off and humiliated by a ruthless job market, a veteran paper mill manager descends into violence in a desperate bid to recl"
 - hard to read (grade 14): "After getting a green card in exchange for assassinating a Cuban government official, Tony Montana stakes a claim on the drug trade in Miami"
 - hard to read (grade 15): "After her husband's abrupt death, Alice seeks solace with his remaining family — descendants of a leading researcher on demonic possession."
-- hard to read (grade 12): "President Thaddeus Ross, Sam finds himself in the middle of an international incident."
+- hard to read (grade 15): "After narrowly escaping a bizarre accident, a troubled teenager is plagued by visions of a large bunny rabbit that manipulates him to commit"
 - hard to read (grade 14): "After the death of Emperor Marcus Aurelius, his devious son takes power and demotes Maximus, one of Rome's most capable generals who Marcus "
-- hard to read (grade 12): "After the devastating events of Avengers: Infinity War, the universe is in ruins due to the efforts of the Mad Titan, Thanos."
 - hard to read (grade 12): "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood."
-- hard to read (grade 15): "American car designer Carroll Shelby and the British-born driver Ken Miles work together to battle corporate interference, the laws of physi"
 - hard to read (grade 12): "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey."
 - hard to read (grade 17): "An anthology series containing drama fantasy, science fiction, suspense, and/or horror, often concluding with a macabre or unexpected twist."
 - hard to read (grade 13): "An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken."
-- hard to read (grade 13): "An aspiring musician agrees to a marriage of convenience with a soon-to-deploy Marine, but a tragedy soon turns their fake relationship all "
-- long sentence (32 words): "As the railroad builders advance unstoppably through the Arizona desert on their way to the sea, Jill arrives in the small town of Flagstone"
-- hard to read (grade 14): "Ash aging lothario and chainsaw-handed monster hunter, has spent the last 30 years avoiding responsibility, maturity and the terrors of the "
+- hard to read (grade 14): "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas P"
+- hard to read (grade 13): "An inquisitive and often naïve boy, Theodore 'The Beaver' Cleaver, has adventures at home, in school, and around his suburban neighborhood."
+- hard to read (grade 13): "An insurance representative is seduced by a dissatisfied housewife into a scheme of insurance fraud."
 - hard to read (grade 14): "Aspiring to an easy job as personal physician to a wealthy family, Noboru Yasumoto is disappointed when his first post."
+- hard to read (grade 14): "At a tiny Parisian café, the adorable yet painfully shy Amélie accidentally discovers a gift for helping others."
 - hard to read (grade 12): "Based on the real life story of legendary cryptanalyst Alan Turing, the film portrays the nail-biting race against time by Turing."
 - hard to read (grade 13): "Batman uncovers corruption in Gotham City that connects to his own family while facing a serial killer known as the Riddler."
 - hard to read (grade 15): "Bea and Ben’s fiery attraction turns ice cold — until they find themselves unexpectedly reunited at a destination wedding in Australia."
-- hard to read (grade 14): "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've eve"
+- hard to read (grade 13): "Bonded in their youth and separated by tragedy, an astronaut and a free diver bend the laws of space and time in their efforts to be togethe"
 - hard to read (grade 15): "Brooklyn’s full-time where he encounters the Spider Society, a team of Spider-People charged with protecting the Multiverse's very existence"
 - hard to read (grade 14): "CIA officer Carrie Mathison is tops in her field despite being bipolar, which makes her volatile and unpredictable."
 - hard to read (grade 12): "Caleb wins a competition to spend a week at a private mountain retreat belonging to Nathan, the reclusive CEO of the company."
 - hard to read (grade 13): "Clark's continual bad luck is worsened by his obnoxious family guests, but he manages to keep going, knowing that his Christmas bonus is due"
 - long sentence (33 words): "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old "
-- hard to read (grade 12): "Cole Reed boards a cargo ship on a one-man crusade to avenge his boss' death only to discover an international conspiracy."
 - hard to read (grade 17): "Columbo is a friendly, verbose, disheveled-looking police detective who is consistently underestimated by his suspects."
+- hard to read (grade 14): "Convict James Cole reluctantly volunteers to be sent back in time to discover the origin of a deadly virus that wiped out nearly all of the "
 - hard to read (grade 14): "Craig Foster meets an unlikely teacher: a young octopus who displays remarkable curiosity."
-- hard to read (grade 16): "Created for Disney's 100th anniversary, the short features Mickey Mouse corralling a gallery of legendary Disney characters for a group phot"
-- hard to read (grade 12): "Denji has only ever dreamed of living a simple life, eating good food, finding happiness, and experiencing the warmth of being loved."
 - hard to read (grade 13): "Desperate for a baby and burdened by family and societal expectations, a woman fakes a pregnancy and gets tangled in a crime."
-- hard to read (grade 13): "Despondent over a painful estrangement from his daughter, trainer Frankie Dunn isn't prepared for boxer Maggie Fitzgerald to enter his life."
+- hard to read (grade 16): "Detective Ma Seok-do changes his affiliation from the Geumcheon Police Station to the Metropolitan Investigation Team."
 - hard to read (grade 14): "Determined to prove its superiority, a bio-engineered Pokémon called Mewtwo lures Ash, Pikachu and others into a Pokémon match like none bef"
 - hard to read (grade 12): "Dictator Adenoid Hynkel tries to expand his empire while a poor Jewish barber tries to avoid persecution from Hynkel's regime."
-- hard to read (grade 13): "Director Bryan Fogel connects with renegade Russian scientist Dr."
-- hard to read (grade 14): "Grigory Rodchenkov—a pillar of his country's "anti-doping" program."
-- hard to read (grade 14): "Disgruntled Korean War veteran Walt Kowalski sets out to reform his neighbor, Thao Lor, a Hmong teenager who tried to steal Kowalski's prize"
-- hard to read (grade 14): "Atsuko Chiba is a research psychologist who uses a device called the DC Mini to enter her patients' dreams, wherein she adopts the alter-ego"
-- hard to read (grade 14): "During the rise of fascism in Mussolini's Italy, a wooden boy brought magically to life struggles to live up to his father's expectations."
+- hard to read (grade 13): "Director Bryan Fogel connects with renegade Russian scientist Dr. Grigory Rodchenkov—a pillar of his country's "anti-doping" program."
+- hard to read (grade 14): "Director of a care facility for the elderly, Marie-Lou strives to introduce an innovative care philosophy based on listening."
+- hard to read (grade 17): "Doctor Strange traverses the mind-bending and dangerous alternate realities of the Multiverse to confront a mysterious new adversary."
+- hard to read (grade 13): "Driven by tragedy, billionaire Bruce Wayne dedicates his life to uncovering and defeating the corruption that plagues his home, Gotham City."
+- hard to read (grade 12): "During World War II, earnest young Russian soldier Alyosha Skvortsov is rewarded with a short leave of absence for performing a heroic deed "
+- hard to read (grade 14): "Eight very different London couples deal with their romantic lives in various loosely interrelated tales all set during a frantic month befo"
 - hard to read (grade 14): "Eight-year-old Kevin McCallister makes the most of the situation after his family unwittingly leaves him behind when they go on Christmas va"
-- hard to read (grade 12): "Enraged at the slaughter of Murron, his new bride and childhood love, Scottish warrior William Wallace slays a platoon of the local English "
+- hard to read (grade 14): "Eighties teenager Marty McFly is accidentally sent back in time to 1955, inadvertently disrupting his parents' first meeting."
 - hard to read (grade 12): "Estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warri"
 - hard to read (grade 13): "Eugene, a young nobleman, asks two penniless idlers to impersonate his noble relatives to help him marry Gemma, the daughter of an enriched "
 - hard to read (grade 12): "Explore the formative years of the Red Hot Chili Peppers and the profound influence of original bandmate Hillel Slovak."
 - hard to read (grade 18): "FBI Special Agent Olivia Dunham reluctant son Peter uncover a deadly mystery involving a series of unbelievable events."
+- hard to read (grade 12): "Featuring interviews from members of the casting, production design, costume design."
+- hard to read (grade 13): "Featuring the global K-Pop sensation Stray Kids and a live performance from their record-breaking world tour, alongside exclusive behind-the"
 - hard to read (grade 14): "Filmmaker Alain Resnais documents the atrocities behind the walls of Hitler's concentration camps."
 - hard to read (grade 16): "Follow the investigations of a team of NYPD forensic scientists and police officers identified as "Crime Scene Investigators"."
-- hard to read (grade 13): "Follows the personal and professional lives of a group of doctors at Seattle's Grey Sloan Memorial Hospital."
-- hard to read (grade 17): "Gunsmoke is an American radio and television Western drama series created by director Norman MacDonnell and writer John Meston."
+- hard to read (grade 16): "Forcibly separated from her twin brother when they are orphaned, a melancholic misfit learns how to find confidence within herself amid the "
+- hard to read (grade 14): "Frank Cross is a wildly successful television executive whose cold ambition and curmudgeonly nature has driven away the love of his life."
+- hard to read (grade 13): "Go behind the scenes and witness how the "Squid Game"-inspired reality show transformed from a scripted drama to a cutthroat, nail-biting co"
+- hard to read (grade 13): "Han, a Filipino-Korean boxer hits the final punch against his opponent at an illegal game and returns home with a few dollars to pay for his"
+- hard to read (grade 14): "Harry Potter becomes a competitor in a grueling battle for glory among three wizarding schools in the Triwizard Tournament."
 - hard to read (grade 13): "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch."
-- hard to read (grade 13): "From underdog to Hollywood legend, Sylvester Stallone tells his story in this documentary."
 - hard to read (grade 13): "Humanity finds a mysterious object buried beneath the lunar surface."
 - hard to read (grade 12): "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank "
+- hard to read (grade 14): "In 1960s Hong Kong, two neighbors form an intimate bond after making a discovery about their spouses in this visually stunning tale of unreq"
 - hard to read (grade 14): "In 1965 Mexico City, Flavia, a wealthy yet lonely schoolgirl, befriends Veronica, a young orphan girl who has a fascination with witchcraft."
-- hard to read (grade 18): "In Casablanca, Morocco in December 1941, a cynical American expatriate meets a former lover, with unforeseen complications."
 - hard to read (grade 15): "In the not so distant future, Theodore, a lonely writer, purchases a newly developed operating system designed to meet the user's every need"
-- hard to read (grade 12): "It is the story of a sportsman who is a little bit dumber than most people but nevertheless he succeeds in getting a job at a sports article"
-- hard to read (grade 16): "Javi and Lu's relationship faces dangerous territory as old and new temptations emerge: a young woman reigniting Javi's chemistry and a matu"
-- hard to read (grade 13): "Kichi, is away at war, a woman and her daughter-in-law survive by killing samurai who stray into their swamp, then selling whatever valuable"
-- hard to read (grade 16): "Legendary dhampir D competes with a motley family of bounty hunters to track down Charlotte Elbourne, a young woman seemingly abducted by un"
-- hard to read (grade 13): "Love never hurt so good for two co-workers who enter a contractual relationship as partners in consensual play, pleasure and pain."
+- hard to read (grade 15): "Lowen Ashleigh uncovers Verity's autobiographical notes, and becomes involved in what may prove to be a lethal conspiracy."
 - hard to read (grade 13): "Lucero’s life appears immaculate: a wealthy household, a devoted husband, and two children who embody the promise of a perfect family."
 - hard to read (grade 13): "Macau Police brings the tracking expert police officer out of retirement to help catch a dangerous group of professional thieves."
-- hard to read (grade 14): "Marisela Escobedo began to fight for justice not only against the murderer but also against the corrupt Mexican judicial system."
+- hard to read (grade 16): "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos."
 - hard to read (grade 12): "Mia serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars."
 - hard to read (grade 12): "Moments after surviving an all-out attack from the Le Domas family, Grace discovers she’s reached the next level of the nightmarish game."
-- hard to read (grade 15): "Murnau’s epic adaptation of Goethe’s tragedy stands with Fritz Lang’s Metropolis among the supreme achievements of German silent cinema."
-- hard to read (grade 12): "Near a gray and unnamed city is the Zone, a place guarded by barbed wire and soldiers, and where the normal laws of physics are victim to fr"
+- hard to read (grade 14): "Mute Hee-Jin is working as a clerk in a fishing resort in the Korean wilderness; selling baits, food and occasionally her body to the fishin"
 - hard to read (grade 14): "Nemo, an adventurous young clownfish, is unexpectedly taken from his Great Barrier Reef home to a dentist's office aquarium."
+- hard to read (grade 13): "Nerdy but endearing high school student Peter Parker is endowed with amazing powers to become the superhero known as Spider-Man."
 - hard to read (grade 15): "Nero Wolfe enjoys a life of refined self-indulgence in his comfortable Manhattan brownstone — reading, dining, spending regular hours in his"
 - hard to read (grade 15): "New Jersey-based Italian-American mobster Tony Soprano and the difficulties he faces tries to balance the conflicting requirements of his ho"
-- hard to read (grade 14): "Notorious killer whale Tilikum is responsible for the deaths of three individuals, including a top killer whale trainer."
 - hard to read (grade 13): "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War."
 - hard to read (grade 13): "Old-fashioned boarding school in New England, a passionate English teacher inspires his students to rebel against convention."
 - hard to read (grade 13): "On an isolated island in Brittany at the end of the eighteenth century, a female painter is obliged to paint a wedding portrait of a young w"
-- hard to read (grade 13): "Paranormal investigators Ed and Lorraine Warren work to help a family terrorized by a dark presence in their farmhouse."
-- hard to read (grade 15): "Passionate about ocean life, a filmmaker sets out to document the harm that humans do to marine species — and uncovers an alarming global co"
-- hard to read (grade 13): "Pier Paolo Pasolini sets out to interview Italians about sex, apparently their least favorite thing to talk about in public."
+- hard to read (grade 15): "Ostracized and misunderstood green-skinned Elphaba is forced to share a room with the popular aristocrat Glinda at Shiz University."
+- hard to read (grade 13): "Over 93 days in Ukraine, what started as peaceful student demonstrations became a violent revolution and full-fledged civil rights movement."
+- hard to read (grade 15): "Peasants Genjuro and Tobei sell their earthenware pots to a group of soldiers in a nearby village, in defiance of a local sage's warning aga"
 - hard to read (grade 14): "Police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community."
+- hard to read (grade 12): "Police officer Asger Holm, demoted to desk work as an alarm dispatcher, answers a call from a panicked woman who claims to have been kidnapp"
 - hard to read (grade 13): "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper."
 - hard to read (grade 12): "Princess Leia is captured and held hostage by the evil Imperial forces in their effort to take over the galactic Empire."
-- hard to read (grade 14): "Professor Barbenfouillis and five of his colleagues from the Academy of Astronomy travel to the Moon aboard a rocket propelled by a giant ca"
 - hard to read (grade 14): "Racing legend Sonny Hayes is coaxed out of retirement to lead a struggling Formula 1 team—and mentor a young hotshot driver—while chasing on"
-- hard to read (grade 16): "Returning to Earth as an imitator, the legendary Mexican artist Pedro Infante must prove that he is no longer a womanizer to enter paradise."
 - hard to read (grade 12): "Revered sushi chef Jiro Ono strives for perfection in his work, while his eldest son, Yoshikazu, has trouble living up to his father's legac"
+- hard to read (grade 14): "Ripley, the sole survivor of the Nostromo's deadly encounter with the monstrous Alien, returns to Earth after drifting through space in hype"
 - hard to read (grade 16): "Roughly fifty years after an accident with a hyperspace gateway made the Earth almost uninhabitable, humanity has colonized most of the rock"
 - hard to read (grade 13): "SEELE orders an all-out attack on NERV, aiming to destroy the Evas before Gendo can advance his own plans for the Human Instrumentality Proj"
+- hard to read (grade 13): "Scientists examine underground clues from over 250,000 years ago that raise questions about our early relatives — and what it truly means to"
 - hard to read (grade 18): "Scientists have discovered how to 'hop' human consciousness into lifelike robotic animals, allowing people to communicate with animals as an"
-- hard to read (grade 13): "Second chances start when a hardened criminal crosses paths with a precocious little girl who is helped by an angel to change hearts during "
+- hard to read (grade 14): "Several friends travel to Sweden to study as anthropologists a summer festival that is held every ninety years in the remote hometown of one"
 - hard to read (grade 15): "Shakespeare's King Lear is reimagined as a singular historical epic set in sixteenth-century Japan where an aging warlord divides his kingdo"
 - hard to read (grade 13): "Sheriff's deputy Rick Grimes awakens from a coma to find a post-apocalyptic world dominated by flesh-eating zombies."
-- hard to read (grade 12): "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ."
 - hard to read (grade 13): "Since Rika is no ordinary curse, his plight is noticed by Satoru Gojo, a teacher at Jujutsu High, a school where fledgling exorcists learn h"
-- hard to read (grade 16): "Sonic, Knuckles, and Tails reunite against a powerful new adversary, Shadow, a mysterious villain with powers unlike anything they have face"
 - hard to read (grade 15): "Struggling to find his place in the world while juggling school and family, Brooklyn teenager Miles Morales is unexpectedly bitten by a radi"
-- hard to read (grade 15): "Suffering from insomnia haunting the streets nightly, growing increasingly detached from reality as he dreams of cleaning up the filthy city"
-- hard to read (grade 15): "Surrounded by brutality but bound by a tender intimacy, two World War I soldiers find a fragile sanctuary of love and art amid the shadows o"
+- hard to read (grade 15): "Superman, a journalist in Metropolis, embarks on a journey to reconcile his Kryptonian heritage with his human upbringing as Clark Kent."
 - hard to read (grade 13): "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in pea"
-- hard to read (grade 17): "Teenager Riley's mind headquarters is undergoing a sudden demolition to make room for something entirely unexpected: new Emotions."
 - hard to read (grade 13): "The Cylons, resurface and obliterate the 12 colonies, the crew of the aged Galactica protect a small civilian fleet - the last of humanity."
+- hard to read (grade 14): "The Daywalker known as "Blade" - a half-vampire, half-mortal man - becomes the protector of humanity against an underground army of vampires"
 - hard to read (grade 13): "The Matrix tells the story of a computer hacker who joins a group of underground insurgents fighting the vast and powerful computers who now"
 - hard to read (grade 13): "The barriers of our world have been broken down by the net and by cybernetics, but this brings new vulnerability to humans in the form of br"
 - hard to read (grade 14): "The cruel and abusive headmaster of a boarding school, Michel Delassalle, is murdered by an unlikely duo -- his meek wife and the mistress h"
-- hard to read (grade 15): "The decades-long friendship between three married couples is tested when one divorces, complicating their tradition of quarterly weekend get"
 - hard to read (grade 14): "The epic saga continues as Luke Skywalker, in hopes of defeating the evil Galactic Empire, learns the ways of the Jedi from aging master Yod"
 - hard to read (grade 13): "The evil Empire has fallen, and Imperial warlords remain scattered throughout the galaxy."
 - hard to read (grade 17): "The exploits of FBI Special Agents Fox Mulder and Dana Scully who investigate X-Files: marginalized, unsolved cases involving paranormal phe"
 - hard to read (grade 13): "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy."
 - hard to read (grade 15): "The invasion of a village in Belarus by German forces sends young Flyora into the forest to join the weary Resistance fighters, against his "
+- hard to read (grade 22): "The investigation continues into the once-iconic aviation giant, uncovering startling new revelations."
 - hard to read (grade 14): "The most powerful man in the world embarks on a frantic mission to prove he is humanity's savior before the disaster he's unleashed destroys"
 - hard to read (grade 16): "The mysterious Count Orlok summons a happily married real estate agent to his castle, located up in the Transylvanian mountains, to finalise"
 - hard to read (grade 14): "The origin story of former Special Forces operative turned mercenary Wade Wilson."
 - long sentence (32 words): "The origins of the world’s greatest hero–from Krypton refugee Kal-el’s arrival on Earth through his tumultuous teen years to Clark Kent’s fi"
 - hard to read (grade 13): "The show has also made name for itself in its fearless satirical take on politics, media and American life in general."
 - hard to read (grade 12): "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis while they worked as slaves in his facto"
+- hard to read (grade 13): "The true story of pianist Władysław Szpilman's experiences in Warsaw during the Nazi occupation."
 - hard to read (grade 16): "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document he"
+- hard to read (grade 15): "This documentary-drama hybrid explores the dangerous human impact of social networking, with tech experts sounding the alarm on their own cr"
 - hard to read (grade 13): "Three men – a quiet loner, a ruthless hitman, and a Mexican bandit – comb the American Southwest in search of a strongbox containing $200,00"
 - hard to read (grade 14): "Through unlikely bonds formed during night shifts at a local aquarium, Tova, an elderly widow, learns of a life-changing discovery that may "
-- hard to read (grade 13): "To take down South Boston's Irish Mafia, the police send in one of their own to infiltrate the underworld, not realizing the syndicate has d"
+- hard to read (grade 12): "Tired of scaring humans every October 31 with the same old bag of tricks, Jack Skellington, the spindly Pumpkin King of Halloween Town, kidn"
 - hard to read (grade 14): "Tony Lip is hired to drive pianist Don Shirley on a tour through the Deep South in the days when African Americans, forced to find alternate"
+- hard to read (grade 12): "Tragedy strikes when Heathcliff falls in love with Catherine Earnshaw, a woman from a wealthy family in 18th-century England."
 - hard to read (grade 13): "Trapped inside with no escape, Se-jeong along with a small group of survivors must fight to stay alive while the infected undergo horrific t"
 - hard to read (grade 12): "Twenty-six years after outrunning a suspiciously familiar masked killer, the Core Four are back in the killer's crosshairs and no horror mov"
-- hard to read (grade 13): "Two North Korean soldiers are killed in the border area between North and South Korea, prompting an investigation by a neutral body."
+- hard to read (grade 13): "Two South Africans set out to discover what happened to their unlikely musical hero, the mysterious 1970s rock 'n' roller, Rodriguez."
 - hard to read (grade 15): "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost, even his humanity."
-- hard to read (grade 15): "Upon being sent to live with relatives in the countryside due to an illness, an emotionally distant adolescent girl becomes obsessed with an"
+- hard to read (grade 14): "Veteran naturalist Sir David Attenborough tells the story of a remarkable group of gorillas, from his first encounter in the '70s to the pre"
+- hard to read (grade 16): "Violet Evergarden: Eternity and the Auto Memory Doll"
 - hard to read (grade 16): "Washed-up revolutionary Bob exists in a state of stoned paranoia, surviving off-grid with his spirited, self-reliant daughter, Willa."
 - hard to read (grade 13): "What begins as an open and shut case soon becomes a mini-drama of each of the jurors' prejudices and preconceptions about the trial, the acc"
-- jargon outside How It Works: "What it’s like · TF-IDF + SVD"
+- hard to read (grade 13): "What happens when an incurable optimist confronts an incurable disease."
+- hard to read (grade 13): "When K-pop superstars Rumi, Mira and Zoey aren't selling out stadiums, they're using their secret powers to protect their fans from supernat"
+- hard to read (grade 12): "When a rogue squad of genetically engineered super soldiers break loose in the desert, a badass Army sniper must unleash hell to protect her"
 - hard to read (grade 12): "When a zombie virus pushes Korea into a state of emergency, those trapped on an express train to Busan must fight for their own survival."
 - long sentence (32 words): "When all but one child from the same class mysteriously vanish on the same night at exactly the same time, a community is left questioning w"
-- long sentence (31 words): "When decorated soldier Captain Colter Stevens wakes up in the body of an unknown man, he discovers he's part of a mission to find the bomber"
 - long sentence (31 words): "When larcenous real estate clerk Marion Crane goes on the lam with a wad of cash and hopes of starting a new life, she ends up at the notori"
-- hard to read (grade 17): "When the matriarch of the Graham family passes away, her daughter begins to unravel cryptic and increasingly terrifying secrets about her an"
 - hard to read (grade 14): "Where Vikings and dragons have been bitter enemies for generations, Hiccup stands apart, defying centuries of tradition."
 - hard to read (grade 16): "Whether you’re a devoted disciple looking to relive treasured memories of the GHOST live spectacle or among the curious uninitiated, RITE HE"
-- hard to read (grade 13): "While working on a thesis about audiovisual violence, film student Ángela finds a snuff video where a girl is tortured until death."
-- hard to read (grade 12): "With commentary from Hollywood stars, outtakes from his movies and footage from his youth, this documentary looks at Stanley Kubrick's life "
 - hard to read (grade 14): "With his wife's disappearance having become the focus of an intense media circus, a man sees the spotlight turned on him when it's suspected"
-- hard to read (grade 14): "Marshal Teddy Daniels investigates the disappearance of a patient from a hospital for the criminally insane."
 - hard to read (grade 14): "Yoda, Obi-Wan Kenobi, Anakin Skywalker, Mace Windu and other Jedi Knights lead the Grand Army of the Republic against the droid army of the "
 - hard to read (grade 16): "Young Bela forms a relationship with a sinister entity in her home that looks uncannily like her own mother, drawing her into a terrifying a"
-- jargon outside How It Works: "item-kNN · People who loved Akira loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Blade Runner loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Cinema Paradiso loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Everything Everywhere All at Once loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Forrest Gump loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Free Solo loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Get Out loved this show"
-- jargon outside How It Works: "item-kNN · People who loved GoodFellas loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Interstellar loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Oppenheimer loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Parasite loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Perfect Blue loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Pulp Fiction loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Red Beard loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Spirited Away loved this show"
-- jargon outside How It Works: "item-kNN · People who loved The Dark Knight loved this show"
-- jargon outside How It Works: "item-kNN · People who loved The Exorcist loved this show"
-- jargon outside How It Works: "item-kNN · People who loved The Good, the Bad and the Ugly loved this show"
-- jargon outside How It Works: "item-kNN · People who loved The Lord of the Rings: The Return of the King loved this show"
-- jargon outside How It Works: "item-kNN · People who loved The Matrix loved this show"
-- jargon outside How It Works: "item-kNN · People who loved The Notebook loved this show"
-- jargon outside How It Works: "item-kNN · People who loved The Shawshank Redemption loved this show"
-- jargon outside How It Works: "item-kNN · People who loved Whiplash loved this show"
+- hard to read (grade 12): "· Fast-paced and action-heavy, like “Demon Slayer: Kimetsu no Yaiba Infinity Castle”."
 
-## 100 mood searches
+## 1000 mood searches (every movie on the page, Top Picks and the rows below)
 
-397 movies shown in Top Matches. Genre verified for 395 (2 unverified). Length verified for 197 of 197.
-- One genre: 94 of 100 match it.
-- Two genres: 62 of 295 have both, 215 have one, 18 have neither.
-- Length: 197 of 197 are within the limit.
-- "adventure": Apollo 13: To the Edge and Back: none of ['Adventure'] (is ['Documentary'])
-- "romance": Flirting: none of ['Romance'] (is ['Drama'])
-- "thriller": D.O.A.: none of ['Thriller'] (is ['Drama', 'Film-Noir', 'Mystery'])
-- "adventure under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure'] (is ['Documentary'])
-- "romance under 2 hours": Flirting: none of ['Romance'] (is ['Drama'])
-- "thriller under 2 hours": D.O.A.: none of ['Thriller'] (is ['Drama', 'Film-Noir', 'Mystery'])
-- "romance sci-fi": a one-genre movie ranks above a two-genre movie
-- "anime fantasy": a one-genre movie ranks above a two-genre movie
-- "action drama": a one-genre movie ranks above a two-genre movie
-- "fantasy horror": a one-genre movie ranks above a two-genre movie
-- "mystery romance": a one-genre movie ranks above a two-genre movie
-- "action fantasy": a one-genre movie ranks above a two-genre movie
-- "horror mystery": a one-genre movie ranks above a two-genre movie
-- "adventure thriller": Apollo 13: To the Edge and Back: none of ['Adventure', 'Thriller'] (is ['Documentary']); D.O.A.: none of ['Adventure', 'Thriller'] (is ['Drama', 'Film-Noir', 'Mystery']); a one-genre movie ranks above a two-genre movie
-- "action romance": Flirting: none of ['Action', 'Romance'] (is ['Drama'])
-- "adventure drama": Apollo 13: To the Edge and Back: none of ['Adventure', 'Drama'] (is ['Documentary']); a one-genre movie ranks above a two-genre movie
-- "action horror": a one-genre movie ranks above a two-genre movie
-- "comedy thriller": D.O.A.: none of ['Comedy', 'Thriller'] (is ['Drama', 'Film-Noir', 'Mystery'])
-- "animation fantasy": a one-genre movie ranks above a two-genre movie
-- "adventure fantasy": a one-genre movie ranks above a two-genre movie
-- "adventure animation": a one-genre movie ranks above a two-genre movie
-- "action mystery": a one-genre movie ranks above a two-genre movie
-- "drama thriller": a one-genre movie ranks above a two-genre movie
-- "adventure sci-fi": Apollo 13: To the Edge and Back: none of ['Adventure', 'Sci-Fi'] (is ['Documentary'])
-- "anime sci-fi": a one-genre movie ranks above a two-genre movie
-- "fantasy mystery": a one-genre movie ranks above a two-genre movie
-- "adventure comedy": Apollo 13: To the Edge and Back: none of ['Adventure', 'Comedy'] (is ['Documentary'])
-- "comedy mystery": The Jinx: The Life and Deaths of Robert Durst: none of ['Comedy', 'Mystery'] (is ['Documentary']); a one-genre movie ranks above a two-genre movie
-- "romance sci-fi under 2 hours": a one-genre movie ranks above a two-genre movie
-- "documentary drama under 2 hours": 20 Dates: none of ['Documentary', 'Drama'] (is ['Comedy', 'Romance'])
-- "anime fantasy under 2 hours": a one-genre movie ranks above a two-genre movie
-- "adventure mystery under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Mystery'] (is ['Documentary'])
-- "action drama under 2 hours": a one-genre movie ranks above a two-genre movie
-- "anime drama under 2 hours": a one-genre movie ranks above a two-genre movie
-- "fantasy horror under 2 hours": a one-genre movie ranks above a two-genre movie
-- "comedy horror under 2 hours": The Wood: none of ['Comedy', 'Horror'] (is ['Drama'])
-- "mystery romance under 2 hours": a one-genre movie ranks above a two-genre movie
-- "action fantasy under 2 hours": a one-genre movie ranks above a two-genre movie
-- "horror mystery under 2 hours": a one-genre movie ranks above a two-genre movie
-- "adventure thriller under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Thriller'] (is ['Documentary']); D.O.A.: none of ['Adventure', 'Thriller'] (is ['Drama', 'Film-Noir', 'Mystery'])
-- "action romance under 2 hours": Flirting: none of ['Action', 'Romance'] (is ['Drama'])
-- "adventure drama under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Drama'] (is ['Documentary']); a one-genre movie ranks above a two-genre movie
-- "action horror under 2 hours": a one-genre movie ranks above a two-genre movie
-- "documentary sci-fi under 2 hours": a one-genre movie ranks above a two-genre movie
-- "animation fantasy under 2 hours": a one-genre movie ranks above a two-genre movie
-- "adventure fantasy under 2 hours": a one-genre movie ranks above a two-genre movie
-- "adventure animation under 2 hours": a one-genre movie ranks above a two-genre movie
-- "drama thriller under 2 hours": a one-genre movie ranks above a two-genre movie
-- "adventure sci-fi under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Sci-Fi'] (is ['Documentary'])
-- "documentary horror under 2 hours": 20 Dates: none of ['Documentary', 'Horror'] (is ['Comedy', 'Romance'])
-- "adventure comedy under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Comedy'] (is ['Documentary']); a one-genre movie ranks above a two-genre movie
-- "comedy mystery under 2 hours": a one-genre movie ranks above a two-genre movie
+10844 movies shown. Genre verified for 10528 (316 unverified). Length verified for 3450 of 3613.
+- One genre: 4488 of 4595 match it.
+- Two or three genres: 2035 of 5933 have both, 3833 have one, 65 have neither.
+- Length: 3450 of 3450 are within the limit.
+- "action under 90 minutes": nothing shown
+- "drama under 90 minutes": nothing shown
+- "mystery under 90 minutes": nothing shown
+- "action adventure under 2 hours": Kiki's Delivery Service: none of ['Action', 'Adventure'] (is ['Animation', 'Family', 'Fantasy'])
+- "action anime": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action anime under 90 minutes": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action comedy under 90 minutes": The Hunt: none of ['Action', 'Comedy'] (is ['Horror'])
+- "action crime": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action crime under 90 minutes": nothing shown
+- "action drama under 90 minutes": nothing shown
+- "action fantasy": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action mystery under 90 minutes": nothing shown
+- "action romance under 90 minutes": nothing shown
+- "action sci-fi under 2 hours": Warriors of the Wind: none of ['Action', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy']); Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action thriller": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action thriller under 90 minutes": The Hunt: none of ['Action', 'Thriller'] (is ['Horror'])
+- "action thriller under 2 hours": The Hunt: none of ['Action', 'Thriller'] (is ['Horror']); Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "adventure anime under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "adventure animation": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "adventure comedy": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "adventure comedy under 2 hours": Kiki's Delivery Service: none of ['Adventure', 'Comedy'] (is ['Animation', 'Family', 'Fantasy']); Something Different: a one-genre movie ranks above a two-genre movie
+- "adventure crime under 2 hours": Kiki's Delivery Service: none of ['Adventure', 'Crime'] (is ['Animation', 'Family', 'Fantasy'])
+- "adventure documentary": Something Different: a one-genre movie ranks above a two-genre movie
+- "adventure documentary under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "adventure drama": Kiki's Delivery Service: none of ['Adventure', 'Drama'] (is ['Animation', 'Family', 'Fantasy'])
+- "adventure drama under 90 minutes": My Neighbor Totoro: none of ['Adventure', 'Drama'] (is ['Animation', 'Family', 'Fantasy'])
+- "adventure drama under 2 hours": Kiki's Delivery Service: none of ['Adventure', 'Drama'] (is ['Animation', 'Family', 'Fantasy']); My Neighbor Totoro: none of ['Adventure', 'Drama'] (is ['Animation', 'Family', 'Fantasy'])
+- "adventure horror under 2 hours": Kiki's Delivery Service: none of ['Adventure', 'Horror'] (is ['Animation', 'Family', 'Fantasy'])
+- "adventure mystery under 90 minutes": nothing shown
+- "adventure romance": Something Different: a one-genre movie ranks above a two-genre movie
+- "adventure romance under 2 hours": Kiki's Delivery Service: none of ['Adventure', 'Romance'] (is ['Animation', 'Family', 'Fantasy']); Something Different: a one-genre movie ranks above a two-genre movie
+- "adventure sci-fi": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "adventure sci-fi under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "adventure thriller under 2 hours": Kiki's Delivery Service: none of ['Adventure', 'Thriller'] (is ['Animation', 'Family', 'Fantasy'])
+- "anime documentary": Something Different: a one-genre movie ranks above a two-genre movie
+- "anime drama under 90 minutes": Dou kyu sei – Classmates: none of ['Anime', 'Drama'] (is ['Comedy', 'Romance']); Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime drama under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime fantasy": Something Different: a one-genre movie ranks above a two-genre movie
+- "anime mystery under 2 hours": Top Matches for You: a one-genre movie ranks above a two-genre movie
+- "anime romance under 90 minutes": Top Matches for You: a one-genre movie ranks above a two-genre movie
+- "anime sci-fi": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime sci-fi under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "animation comedy under 90 minutes": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation crime": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation drama under 90 minutes": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation fantasy under 90 minutes": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation fantasy under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation horror": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation horror under 90 minutes": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation horror under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation romance": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation romance under 90 minutes": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation romance under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation sci-fi": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation sci-fi under 90 minutes": Something Different: a one-genre movie ranks above a two-genre movie
+- "animation sci-fi under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "comedy crime under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "comedy drama": Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "comedy fantasy under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "comedy horror": Something Different: a one-genre movie ranks above a two-genre movie
+- "comedy horror under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "comedy romance": Howl's Moving Castle: none of ['Comedy', 'Romance'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "comedy romance under 2 hours": Howl's Moving Castle: none of ['Comedy', 'Romance'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "comedy sci-fi": Something Different: a one-genre movie ranks above a two-genre movie
+- "comedy sci-fi under 2 hours": Warriors of the Wind: none of ['Comedy', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy']); Something Different: a one-genre movie ranks above a two-genre movie
+- "comedy thriller": Something Different: a one-genre movie ranks above a two-genre movie
+- "comedy thriller under 90 minutes": The Hunt: none of ['Comedy', 'Thriller'] (is ['Horror'])
+- "crime drama under 90 minutes": nothing shown
+- "crime drama under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "crime fantasy": Something Different: a one-genre movie ranks above a two-genre movie
+- "crime horror under 90 minutes": nothing shown
+- "crime mystery": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "crime mystery under 90 minutes": nothing shown
+- "crime romance under 90 minutes": nothing shown
+- "crime sci-fi under 2 hours": Warriors of the Wind: none of ['Crime', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "crime thriller": Critically Acclaimed: a one-genre movie ranks above a two-genre movie; Something Different: a one-genre movie ranks above a two-genre movie
+- "drama fantasy": Something Different: a one-genre movie ranks above a two-genre movie
+- "drama fantasy under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "drama horror": Something Different: a one-genre movie ranks above a two-genre movie
+- "drama horror under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "drama mystery under 90 minutes": nothing shown
+- "drama romance under 90 minutes": nothing shown
+- "drama sci-fi under 2 hours": Warriors of the Wind: none of ['Drama', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy']); Something Different: a one-genre movie ranks above a two-genre movie
+- "drama thriller": The Contender: none of ['Drama', 'Thriller'] (is ['Documentary'])
+- "fantasy horror": Something Different: a one-genre movie ranks above a two-genre movie
+- "horror mystery": Something Different: a one-genre movie ranks above a two-genre movie
+- "horror sci-fi under 90 minutes": Something Different: a one-genre movie ranks above a two-genre movie
+- "horror sci-fi under 2 hours": Warriors of the Wind: none of ['Horror', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "horror thriller": Something Different: a one-genre movie ranks above a two-genre movie
+- "horror thriller under 90 minutes": Top Matches for You: a one-genre movie ranks above a two-genre movie
+- "horror thriller under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "mystery romance under 90 minutes": nothing shown
+- "romance sci-fi under 2 hours": Warriors of the Wind: none of ['Romance', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "romance thriller": Something Different: a one-genre movie ranks above a two-genre movie
+- "sci-fi thriller under 2 hours": Warriors of the Wind: none of ['Sci-Fi', 'Thriller'] (is ['Adventure', 'Animation', 'Fantasy']); Something Different: a one-genre movie ranks above a two-genre movie
+- "dark action": The Hunt: none of ['Action'] (is ['Horror'])
+- "dark horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "dark thriller": Reservoir Dogs: none of ['Thriller'] (is ['Crime', 'Drama'])
+- "funny adventure": Dumb & Dumber: none of ['Adventure'] (is ['Comedy'])
+- "feel-good adventure": Kiki's Delivery Service: none of ['Adventure'] (is ['Animation', 'Family', 'Fantasy'])
+- "feel-good drama": My Neighbor Totoro: none of ['Drama'] (is ['Animation', 'Family', 'Fantasy']); Kiki's Delivery Service: none of ['Drama'] (is ['Animation', 'Family', 'Fantasy'])
+- "tense romance": Audition: none of ['Romance'] (is ['Drama', 'Horror']); Femme Nikita, La: none of ['Romance'] (is ['Action', 'Thriller'])
+- "tense sci-fi": Warriors of the Wind: none of ['Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "romantic romance": Howl's Moving Castle: none of ['Romance'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "epic anime": nothing shown
+- "epic animation": nothing shown
+- "epic comedy": nothing shown
+- "epic documentary": nothing shown
+- "epic drama": nothing shown
+- "epic horror": nothing shown
+- "epic mystery": nothing shown
+- "epic romance": nothing shown
+- "epic sci-fi": nothing shown
+- "epic thriller": nothing shown
+- "sad crime": Memories of Murder: none of ['Crime'] (is ['Thriller']); Lights in the Dusk: none of ['Crime'] (is ['Drama'])
+- "sad mystery": Memories of Murder: none of ['Mystery'] (is ['Thriller'])
+- "sad romance": One Day: none of ['Romance'] (is ['(no genres listed)'])
+- "scary romance": nothing shown
+- "quirky thriller": Léon: The Professional: none of ['Thriller'] (is ['Action', 'Crime', 'Drama']); Reservoir Dogs: none of ['Thriller'] (is ['Crime', 'Drama'])
+- "action crime drama": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime": Rurouni Kenshin: none of ['Anime'] (is ['Action', 'Adventure', 'Fantasy', 'History', 'War'])
+- "crime under 90 minutes": nothing shown
+- "documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "drama under 90 minutes": nothing shown
+- "horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "romance": The Girl Who Leapt Through Time: none of ['Romance'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi']); One Day: none of ['Romance'] (is ['(no genres listed)'])
+- "thriller": With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Mystery'])
+- "thriller under 2 hours": With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Mystery'])
+- "action adventure": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action anime": Critically Acclaimed: a one-genre movie ranks above a two-genre movie; Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "action comedy under 90 minutes": The Hunt: none of ['Action', 'Comedy'] (is ['Horror'])
+- "action crime": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action crime under 90 minutes": nothing shown
+- "action documentary": Icarus: none of ['Action', 'Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "action fantasy": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "action horror": Thirst: none of ['Action', 'Horror'] (is ['Drama'])
+- "action mystery": Memories of Murder: none of ['Action', 'Mystery'] (is ['Thriller'])
+- "action romance": The Girl Who Leapt Through Time: none of ['Action', 'Romance'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi']); Critically Acclaimed: a one-genre movie ranks above a two-genre movie; Something Different: a one-genre movie ranks above a two-genre movie
+- "action sci-fi under 2 hours": Warriors of the Wind: none of ['Action', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "action thriller under 90 minutes": The Hunt: none of ['Action', 'Thriller'] (is ['Horror'])
+- "adventure anime": Top Matches for You: a one-genre movie ranks above a two-genre movie; Something Different: a one-genre movie ranks above a two-genre movie
+- "adventure anime under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "adventure comedy under 90 minutes": Top Matches for You: a one-genre movie ranks above a two-genre movie
+- "adventure drama": Kiki's Delivery Service: none of ['Adventure', 'Drama'] (is ['Animation', 'Family', 'Fantasy']); Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "adventure drama under 90 minutes": My Neighbor Totoro: none of ['Adventure', 'Drama'] (is ['Animation', 'Family', 'Fantasy'])
+- "adventure drama under 2 hours": My Neighbor Totoro: none of ['Adventure', 'Drama'] (is ['Animation', 'Family', 'Fantasy']); Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "adventure horror": Thirst: none of ['Adventure', 'Horror'] (is ['Drama'])
+- "adventure sci-fi": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime comedy": Something Different: a one-genre movie ranks above a two-genre movie
+- "anime drama": Critically Acclaimed: a one-genre movie ranks above a two-genre movie; Something Different: a one-genre movie ranks above a two-genre movie
+- "anime drama under 90 minutes": Critically Acclaimed: a one-genre movie ranks above a two-genre movie; Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "anime drama under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime fantasy": Something Different: a one-genre movie ranks above a two-genre movie
+- "anime fantasy under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "anime horror": Something Different: a one-genre movie ranks above a two-genre movie
+- "anime mystery": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime mystery under 90 minutes": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime mystery under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime romance": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime sci-fi": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime sci-fi under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime thriller": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime thriller under 90 minutes": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "anime thriller under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "animation comedy": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "animation horror": Thirst: none of ['Animation', 'Horror'] (is ['Drama'])
+- "animation romance": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "animation thriller": Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "animation thriller under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "comedy drama": Destination Wedding: none of ['Comedy', 'Drama'] (is ['Romance']); Critically Acclaimed: a one-genre movie ranks above a two-genre movie; Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "comedy horror": Thirst: none of ['Comedy', 'Horror'] (is ['Drama'])
+- "comedy romance": The Girl Who Leapt Through Time: none of ['Comedy', 'Romance'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi'])
+- "comedy romance under 2 hours": Howl's Moving Castle: none of ['Comedy', 'Romance'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "comedy sci-fi under 2 hours": Warriors of the Wind: none of ['Comedy', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "comedy thriller under 90 minutes": The Hunt: none of ['Comedy', 'Thriller'] (is ['Horror'])
+- "comedy thriller under 2 hours": With a Friend Like Harry...: none of ['Comedy', 'Thriller'] (is ['Drama', 'Mystery'])
+- "crime drama under 90 minutes": nothing shown
+- "crime horror": Thirst: none of ['Crime', 'Horror'] (is ['Drama'])
+- "crime mystery": Memories of Murder: none of ['Crime', 'Mystery'] (is ['Thriller'])
+- "crime romance under 90 minutes": nothing shown
+- "crime sci-fi under 2 hours": Warriors of the Wind: none of ['Crime', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "crime thriller": Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "documentary romance": Icarus: none of ['Documentary', 'Romance'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "drama fantasy": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "drama fantasy under 2 hours": Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "drama horror": Frozen: none of ['Drama', 'Horror'] (is ['Fantasy', 'Romance']); Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "drama mystery": Memories of Murder: none of ['Drama', 'Mystery'] (is ['Thriller']); Something Different: a one-genre movie ranks above a two-genre movie
+- "drama mystery under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "drama romance": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "drama romance under 90 minutes": nothing shown
+- "drama sci-fi": Warriors of the Wind: none of ['Drama', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "drama sci-fi under 2 hours": Warriors of the Wind: none of ['Drama', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "drama thriller": Something Different: a one-genre movie ranks above a two-genre movie
+- "drama thriller under 2 hours": Top Matches for You: a one-genre movie ranks above a two-genre movie
+- "fantasy horror": Thirst: none of ['Fantasy', 'Horror'] (is ['Drama'])
+- "fantasy romance under 2 hours": Critically Acclaimed: a one-genre movie ranks above a two-genre movie
+- "fantasy sci-fi": Something Different: a one-genre movie ranks above a two-genre movie
+- "fantasy sci-fi under 2 hours": Something Different: a one-genre movie ranks above a two-genre movie
+- "fantasy thriller under 2 hours": With a Friend Like Harry...: none of ['Fantasy', 'Thriller'] (is ['Drama', 'Mystery'])
+- "horror mystery": Thirst: none of ['Horror', 'Mystery'] (is ['Drama'])
+- "horror romance": Thirst: none of ['Horror', 'Romance'] (is ['Drama'])
+- "horror sci-fi": Thirst: none of ['Horror', 'Sci-Fi'] (is ['Drama'])
+- "horror sci-fi under 2 hours": Warriors of the Wind: none of ['Horror', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "horror thriller": Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "horror thriller under 2 hours": Hidden Gems: a one-genre movie ranks above a two-genre movie
+- "mystery romance": Memories of Murder: none of ['Mystery', 'Romance'] (is ['Thriller'])
+- "romance sci-fi": Warriors of the Wind: none of ['Romance', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "romance sci-fi under 2 hours": Warriors of the Wind: none of ['Romance', 'Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "romance thriller": Sunset Boulevard: none of ['Romance', 'Thriller'] (is ['Drama'])
+- "romance thriller under 2 hours": Sunset Boulevard: none of ['Romance', 'Thriller'] (is ['Drama']); With a Friend Like Harry...: none of ['Romance', 'Thriller'] (is ['Drama', 'Mystery'])
+- "sci-fi thriller under 2 hours": Warriors of the Wind: none of ['Sci-Fi', 'Thriller'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "dark comedy": Control: none of ['Comedy'] (is ['Crime', 'Sci-Fi', 'Thriller'])
+- "dark crime": Sympathy for Mr. Vengeance: none of ['Crime'] (is ['Action', 'Drama', 'Thriller'])
+- "dark documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "dark drama": Control: none of ['Drama'] (is ['Crime', 'Sci-Fi', 'Thriller']); The Chaser: none of ['Drama'] (is ['Action', 'Crime', 'Thriller'])
+- "dark horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "dark mystery": Control: none of ['Mystery'] (is ['Crime', 'Sci-Fi', 'Thriller'])
+- "dark romance": Sunset Boulevard: none of ['Romance'] (is ['Drama'])
+- "dark sci-fi": Warriors of the Wind: none of ['Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "dark thriller": With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Mystery'])
+- "funny adventure": Dumb & Dumber: none of ['Adventure'] (is ['Comedy']); A Dog's Will: none of ['Adventure'] (is ['Comedy', 'Drama', 'Fantasy', 'Romance'])
+- "funny documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "funny horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "funny romance": It Boy: none of ['Romance'] (is ['Comedy'])
+- "feel-good adventure": Kiki's Delivery Service: none of ['Adventure'] (is ['Animation', 'Family', 'Fantasy'])
+- "feel-good comedy": Summer Wars: none of ['Comedy'] (is ['Animation', 'Sci-Fi'])
+- "feel-good documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "feel-good drama": My Neighbor Totoro: none of ['Drama'] (is ['Animation', 'Family', 'Fantasy'])
+- "feel-good horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "feel-good romance": The Girl Who Leapt Through Time: none of ['Romance'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi'])
+- "feel-good thriller": With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Mystery'])
+- "tense action": The Wages of Fear: none of ['Action'] (is ['Adventure', 'Drama', 'Thriller'])
+- "tense comedy": Ichi the Killer: none of ['Comedy'] (is ['Action', 'Crime', 'Horror'])
+- "tense crime": Lady Vengeance: none of ['Crime'] (is ['Drama', 'Thriller'])
+- "tense documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "tense drama": Thesis: none of ['Drama'] (is ['Horror', 'Thriller']); Warriors of the Wind: none of ['Drama'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "tense horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "tense romance": Audition: none of ['Romance'] (is ['Drama', 'Horror']); Femme Nikita, La: none of ['Romance'] (is ['Action', 'Thriller'])
+- "tense sci-fi": Warriors of the Wind: none of ['Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "tense thriller": A Tale of Two Sisters: none of ['Thriller'] (is ['Drama', 'Horror', 'Mystery']); With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Mystery'])
+- "romantic action": Mr. Right: none of ['Action'] (is ['Comedy', 'Romance'])
+- "romantic comedy": The Girl Who Leapt Through Time: none of ['Comedy'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi'])
+- "romantic documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "romantic horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "romantic romance": The Girl Who Leapt Through Time: none of ['Romance'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi'])
+- "romantic sci-fi": Warriors of the Wind: none of ['Sci-Fi'] (is ['Adventure', 'Animation', 'Fantasy'])
+- "mind-bending anime": Rurouni Kenshin: none of ['Anime'] (is ['Action', 'Adventure', 'Fantasy', 'History', 'War'])
+- "mind-bending documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "mind-bending horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "mind-bending mystery": Memories of Murder: none of ['Mystery'] (is ['Thriller'])
+- "mind-bending romance": The Girl Who Leapt Through Time: none of ['Romance'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi']); One Day: none of ['Romance'] (is ['(no genres listed)'])
+- "mind-bending thriller": With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Mystery'])
+- "cozy anime": Rurouni Kenshin: none of ['Anime'] (is ['Action', 'Adventure', 'Fantasy', 'History', 'War'])
+- "cozy documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "cozy horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "cozy romance": The Girl Who Leapt Through Time: none of ['Romance'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi']); One Day: none of ['Romance'] (is ['(no genres listed)'])
+- "cozy thriller": An American Werewolf in London: none of ['Thriller'] (is ['Comedy', 'Horror']); With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Mystery'])
+- "epic action": nothing shown
+- "epic animation": nothing shown
+- "epic comedy": nothing shown
+- "epic horror": nothing shown
+- "epic mystery": nothing shown
+- "sad crime": Memories of Murder: none of ['Crime'] (is ['Thriller']); Lights in the Dusk: none of ['Crime'] (is ['Drama'])
+- "sad documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "sad drama": The Chaser: none of ['Drama'] (is ['Action', 'Crime', 'Thriller'])
+- "sad horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "sad mystery": Memories of Murder: none of ['Mystery'] (is ['Thriller'])
+- "sad romance": Life Is Beautiful: none of ['Romance'] (is ['Comedy', 'Drama'])
+- "scary comedy": The Host: none of ['Comedy'] (is ['Drama', 'Horror', 'Sci-Fi'])
+- "scary documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "scary mystery": Ring: none of ['Mystery'] (is ['Horror', 'Thriller'])
+- "scary thriller": A Tale of Two Sisters: none of ['Thriller'] (is ['Drama', 'Horror', 'Mystery'])
+- "slow-burn anime": Rurouni Kenshin: none of ['Anime'] (is ['Action', 'Adventure', 'Fantasy', 'History', 'War'])
+- "slow-burn documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "slow-burn horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "slow-burn romance": The Girl Who Leapt Through Time: none of ['Romance'] (is ['Animation', 'Drama', 'Fantasy', 'Sci-Fi']); One Day: none of ['Romance'] (is ['(no genres listed)'])
+- "slow-burn thriller": With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Mystery'])
+- "quirky action": The Good, the Bad and the Ugly: none of ['Action'] (is ['Western'])
+- "quirky crime": Lady Vengeance: none of ['Crime'] (is ['Drama', 'Thriller'])
+- "quirky documentary": Icarus: none of ['Documentary'] (is ['Adventure', 'Drama', 'Sci-Fi'])
+- "quirky drama": A Clockwork Orange: none of ['Drama'] (is ['Crime', 'Sci-Fi'])
+- "quirky fantasy": The Triplets of Belleville: none of ['Fantasy'] (is ['Adventure', 'Animation', 'Comedy', 'Drama'])
+- "quirky horror": Thirst: none of ['Horror'] (is ['Drama'])
+- "quirky mystery": Memories of Murder: none of ['Mystery'] (is ['Thriller']); Lady Vengeance: none of ['Mystery'] (is ['Drama', 'Thriller'])
+- "quirky thriller": A Clockwork Orange: none of ['Thriller'] (is ['Crime', 'Sci-Fi']); Léon: The Professional: none of ['Thriller'] (is ['Action', 'Crime', 'Drama']); A Girl Walks Home Alone at Night: none of ['Thriller'] (is ['Horror', 'Romance']); With a Friend Like Harry...: none of ['Thriller'] (is ['Drama', 'Myste

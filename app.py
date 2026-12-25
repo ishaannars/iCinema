@@ -3436,6 +3436,19 @@ def _render_showroom(p):
                     if _v is not None:
                         _genre_sc[_g]=_v
 
+        def _genre_order(items):
+            """Genre words: a movie must be in an asked genre (its real genres from data/cf_genres.json, or fans'
+            tags until that file exists). One genre: only that genre. "horror comedy": both first, then one; a movie
+            in neither never shows. Used by Top Picks and every other row."""
+            if not _genre_sc:
+                return items
+            def _n_genres(it):
+                i=_cf_idx(it[1])
+                return sum(1 for g in _genre_sc.values() if i is not None and float(g[i])>0)
+            both=[it for it in items if _n_genres(it)==len(_genre_sc)]
+            one=[it for it in items if 0<_n_genres(it)<len(_genre_sc)]
+            return both+one
+
         def _mood_first(items):
             """A mood narrows the row: movies fans describe that way first (top 20% of tag matches), then other
             clear matches (top half). Movies fans never describe that way, or in a clashing genre (a comedy
@@ -3454,17 +3467,7 @@ def _render_showroom(p):
             hit=[it for it in keep if _sc(it)>=_hi]
             near=[it for it in keep if _mid<=_sc(it)<_hi]
             out=hit+near
-            if _genre_sc:
-                # Genre words: a movie must be in an asked genre (its real genres from data/cf_genres.json, or fans'
-                # tags until that file exists). One genre: only that genre. "horror comedy": both first, then one;
-                # a movie in neither never shows.
-                def _n_genres(it):
-                    i=_cf_idx(it[1])
-                    return sum(1 for g in _genre_sc.values() if i is not None and float(g[i])>0)
-                both=[it for it in out if _n_genres(it)==len(_genre_sc)]
-                one=[it for it in out if 0<_n_genres(it)<len(_genre_sc)]
-                out=both+one
-            return out
+            return _genre_order(out)
         content_memo={}
         # Recent movies MovieLens fans haven't rated: placed by the new-release model (if it passed).
         from src.new_releases import viewer as _nr_viewer, affinity as _nr_affinity
@@ -3852,6 +3855,8 @@ def _render_showroom(p):
             ordered=_time_filter(ordered,_tspec)    # "under 2 hours": a filter; order stays the models'
             if _only:
                 ordered=[it for it in ordered if it[1]["title"] in _mine_ok]
+            if row_name=="Top Matches for You":
+                ordered=_genre_order(ordered)       # Top Picks keep their own mood order; genre words still hold
             if row_name!="Top Matches for You":
                 ordered=_mood_first(ordered)        # a mood reaches every row, not only Top Picks
                 if _src:
@@ -3918,6 +3923,8 @@ def _render_showroom(p):
             if row_name=="Top Matches for You" and _state!="none":
                 continue   # a search sets this row's order (closest to X first, or mood-led); re-sorting by fit undid it
             row_choices[row_name].sort(key=lambda item:0.91*(item[0]/100.0)+0.09*service_availability_utility(watch_by_title.get(item[1]["title"])),reverse=True)
+            if len(_genre_sc)>=2:
+                row_choices[row_name]=_genre_order(row_choices[row_name])   # "horror comedy": both genres first, in every row
 
         recommendation_context={}
         for row_name in row_order:

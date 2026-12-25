@@ -263,10 +263,17 @@ The people who pay for discovery problems are the streaming services: hard disco
   them right there and still see where your top picks stream. List prices default to no-ads plans. It gives no
   switching or savings advice: a money tool would need its own evidence and is a separate idea.
 - **Which two services hold your future favorites (research finding):** on 3,000 held-out viewers, two services
-  chosen by each viewer's predicted favorites held 47.1% of the movies they later loved, versus 44.9% for the two
-  most popular services, 43.3% for the two biggest catalogs, and 28.2% for a random pair (+2.15 points, 95%
-  interval +0.86 to +3.45; rule written first in `training/confirm_plan.py`). A modest gain, reported, not used
-  for advice in the app.
+  chosen by each viewer's predicted favorites held 46.3% of the movies they later loved, versus 43.4% for the two
+  most popular services, 42.9% for the two biggest catalogs, and 28.2% for a random pair (+2.9 points, 95% interval
+  +1.9 to +4.0; rule written first in `training/confirm_plan.py`). Reported as a finding, not used for advice.
+- **Your Services from the whole catalog (shipped):** re-tested on every movie with fan data that streams on a paid
+  service today (2,909 movies), the service-fit model found the service holding a viewer's future favorites 36.1%
+  of the time, versus 31.4% for the biggest catalog and 29.0% for the most popular service (+4.7 points, 95%
+  interval +2.3 to +7.2; `training/confirm_service_fit.py --pool all`). Your Services' top picks now come from that
+  whole catalog.
+- **New releases placed by their filmmakers (shipped):** for hidden movies, the facts model found 9.7% of each
+  movie's 20 closest movies by fans, versus 2.2% from genres alone and 1.0% for the most popular (both 95% intervals
+  above zero). It now places 4,396 recent movies, including every recent movie on the services that Wikidata knows.
 - **Catalogs count only the service itself:** add-on channels sold through another app (Starz on Apple TV), stores,
   Amazon's free tier, and cable-login apps (DisneyNOW) don't count as the paid service.
 
@@ -284,14 +291,18 @@ The people who pay for discovery problems are the streaming services: hard disco
 
 - **Odds on show cards: didn't ship.** The same calibration that works for movies was tried on shows, with the rule written first. On 5,000 held-out Amazon reviewers the ranking couldn't tell loved shows from the rest (AUC 0.498). Reviewers rated 90% of their shows 4+ stars, because people mostly review what they already chose to watch. A flat "about 90%" would have passed on calibration error alone (0.5 points), which is why a validity check comes first. Show cards keep their rank: the show model does pick which shows fans watch better than popularity, it just can't promise you'll love them.
 
+## Simulations (checks, not user studies)
+
+- `tools/simulate_decisions.py`: 100 simulated viewers with very different hidden tastes (genres they love and
+  avoid, era, mainstream or niche) use the Showroom until a movie fits them, against scrolling the most popular
+  movies on their services. Results go to DECISION_SIM.md. Simulated viewers find bugs and set expectations;
+  only real people can show iCinema saves time.
+- `tools/simulate_consumers.py all`: 100 viewers through every screen (errors, repeats, text readability) and
+  1,000 mood searches checked against each movie's real genres and runtime. Results go to SIMULATION_REPORT.md.
+
 ## Waiting on a test
 
-- **Your Services from the whole catalog:** the service tests ranked the 3,000 most-loved movies; the re-test
-  (`training/confirm_service_fit.py --pool all`, same rules) ranks every MovieLens movie on a service. The app
-  switches to whole-catalog top picks only if it ships.
-- **Every recent movie placed:** the new-release model placed the 1,310 best-known recent films. It now also
-  places every recent film on the services, matched through Wikidata's own TMDB-id field (Wikidata only), so a
-  new movie's odds rest on its filmmakers instead of story and style alone.
+- Nothing right now. Each result above, including the losses, is kept in `data/*_confirm.json`.
 
 
 ## Coming next

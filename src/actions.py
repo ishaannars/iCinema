@@ -596,7 +596,7 @@ def _fork_seen(title):
 
 
 _MOOD_PRESETS = [("Feel-good", "feel-good"), ("Funny", "funny"), ("Mind-bending", "mind-bending"),
-                 ("Dark and tense", "dark tense"), ("Under 2 hours", "under 2 hours"), ("Nothing too violent", "not violent")]
+                 ("Dark and tense", "dark tense"), ("Under 2 hours long", "under 2 hours"), ("Nothing too violent", "not violent")]
 
 
 # The search is one designed system. Four states, and one written rule for what every part of the
