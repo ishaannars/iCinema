@@ -1,0 +1,276 @@
+# Simulation report
+
+## 100 simulated viewers
+
+95 of 100 had no errors and no problems.
+- #33 cinephile: thin row: Documentaries for You has 2 movie(s)
+- #45 cinephile: thin row: Documentaries for You has 2 movie(s)
+- #80 crime: thin row: Something Different has 1 movie(s)
+- #87 romcom: thin row: Documentaries for You has 3 movie(s)
+- #98 horror: thin row: Documentaries for You has 3 movie(s)
+
+## Text a viewer reads
+
+4869 distinct pieces of text, 2146 sentences of 8+ words, median grade level 5.1.
+
+- hard to read (grade 15): "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in t"
+- hard to read (grade 15): "A New York stockbroker refuses to cooperate in a large securities fraud case involving corruption on Wall Street, corporate banking world an"
+- hard to read (grade 15): "A Yokohama shoe executive faces a wrenching choice when kidnappers mistakenly seize his chauffeur’s son but demand the ransom anyway."
+- hard to read (grade 15): "A barber seeks vengeance after his home is burglarized, cryptically telling police his "Lakshmi" has been taken, leaving them uncertain if i"
+- jargon outside How It Works: "A brilliant but arrogant surgeon gets a new lease on life when a sorcerer takes him under her wing and trains him to defend the world agains"
+- hard to read (grade 13): "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic "
+- hard to read (grade 15): "A cameraman wanders around with a camera slung over his shoulder, documenting urban life with dazzling inventiveness."
+- hard to read (grade 17): "A cybersecurity expert becomes a whistleblower after uncovering secrets about aliens, putting him on the run from a corporation."
+- hard to read (grade 15): "A determined man embarks on a high-stakes quest—and defies seemingly impossible odds—to fulfill his dream of being the first to reach the su"
+- hard to read (grade 15): "A fading celebrity decides to use a black market drug, a cell-replicating substance that temporarily creates a younger, better version of he"
+- hard to read (grade 14): "A failed stand-up comedian is driven insane and turns to a life of crime and chaos in Gotham City while becoming an infamous psychopathic cr"
+- hard to read (grade 15): "A father-to-be tries to figure out what is happening with all this AI insanity, and explores the most powerful technology humanity has ever "
+- hard to read (grade 13): "A filmmaker recalls his childhood, when he fell in love with the movies at his village's theater and formed a deep friendship with the theat"
+- hard to read (grade 13): "A former Prohibition-era Jewish gangster returns to the Lower East Side of Manhattan over thirty years later."
+- hard to read (grade 15): "A former soldier is thrown into a brutal race against time when a critical medical delivery makes him and his unlikely partner the targets o"
+- hard to read (grade 15): "A group of college students decide to investigate a local tower that has figured prominently in disturbing reoccurring dreams Claudia has be"
+- hard to read (grade 12): "A listless Wade Wilson toils away in civilian life with his days as the morally flexible mercenary, Deadpool, behind him."
+- hard to read (grade 12): "A lonely dog's friendship with his robot companion takes a sad turn when an unexpected malfunction forces him to abandon Robot at the beach."
+- hard to read (grade 13): "A man walks into a police station with a confession, but soon reveals a larger scheme that sets off a twisted game connected to an impossibl"
+- hard to read (grade 12): "A music show where hip hop artists compete with performances, and the winner gets to collaborate with a global artist to take on the Billboa"
+- hard to read (grade 14): "A mysterious story of two magicians whose intense rivalry leads them on a life-long battle for supremacy -- full of obsession, deceit."
+- hard to read (grade 13): "A nameless ronin enters a small village in feudal Japan where two rival businessmen are struggling for control of the local gambling trade."
+- hard to read (grade 14): "A paralysingly beautiful documentary with a global vision—an odyssey through landscape and time—that attempts to capture the essence of life"
+- hard to read (grade 15): "A passionate telling of the story of Sada Abe, a woman whose affair with her master led to an obsessive and ultimately destructive sexual re"
+- hard to read (grade 12): "A reclusive pawnshop owner goes on a brutal rampage to rescue a young girl kidnapped by a criminal organization."
+- hard to read (grade 14): "A secret military project endangers Neo-Tokyo when it turns a biker gang member into a rampaging psychic psychopath that only two teenagers."
+- hard to read (grade 13): "A selfish postman and a reclusive toymaker form an unlikely friendship, delivering joy to a cold, dark town that desperately needs it."
+- long sentence (31 words): "A small goat with big dreams gets a once-in-a-lifetime shot to join the pros and play roarball, a high-intensity, co-ed, full-contact sport "
+- hard to read (grade 13): "A solitary cat finds refuge on a boat with various species and must navigate the challenges of adapting to a transformed world together."
+- hard to read (grade 15): "A star athlete reluctantly returns home to take over his father's duties as Ultraman, shielding Tokyo from giant monsters as he becomes a le"
+- hard to read (grade 14): "A supernatural tale set on death row in a Southern prison, where gentle giant John Coffey possesses the mysterious power to heal people's ai"
+- hard to read (grade 14): "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy."
+- hard to read (grade 13): "A true story of two men who should never have met – a quadriplegic aristocrat who was injured in a paragliding accident and a young man from"
+- hard to read (grade 15): "A wealthy entrepreneur secretly creates a theme park featuring living dinosaurs drawn from prehistoric DNA."
+- hard to read (grade 16): "A womanizing reporter for a sleazy tabloid magazine impersonates his hen-pecked neighbor in order to get an expose on renowned psychologist "
+- hard to read (grade 15): "A young woman's hilariously confessional voicemails to her late sister are unknowingly redirected to a stranger, who begins to fall in love "
+- hard to read (grade 14): "After a deadly earthquake turns Seoul into a lawless badland, a fearless huntsman springs into action to rescue a teenager abducted by a mad"
+- hard to read (grade 13): "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan w"
+- hard to read (grade 14): "After an outburst at school involving her son, a concerned single mother demands answers, triggering a sequence of deepening suspicion and t"
+- hard to read (grade 16): "After being laid off and humiliated by a ruthless job market, a veteran paper mill manager descends into violence in a desperate bid to recl"
+- hard to read (grade 14): "After getting a green card in exchange for assassinating a Cuban government official, Tony Montana stakes a claim on the drug trade in Miami"
+- hard to read (grade 15): "After her husband's abrupt death, Alice seeks solace with his remaining family — descendants of a leading researcher on demonic possession."
+- hard to read (grade 12): "President Thaddeus Ross, Sam finds himself in the middle of an international incident."
+- hard to read (grade 14): "After the death of Emperor Marcus Aurelius, his devious son takes power and demotes Maximus, one of Rome's most capable generals who Marcus "
+- hard to read (grade 12): "After the devastating events of Avengers: Infinity War, the universe is in ruins due to the efforts of the Mad Titan, Thanos."
+- hard to read (grade 12): "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood."
+- hard to read (grade 15): "American car designer Carroll Shelby and the British-born driver Ken Miles work together to battle corporate interference, the laws of physi"
+- hard to read (grade 12): "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey."
+- hard to read (grade 17): "An anthology series containing drama fantasy, science fiction, suspense, and/or horror, often concluding with a macabre or unexpected twist."
+- hard to read (grade 13): "An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken."
+- hard to read (grade 13): "An aspiring musician agrees to a marriage of convenience with a soon-to-deploy Marine, but a tragedy soon turns their fake relationship all "
+- long sentence (32 words): "As the railroad builders advance unstoppably through the Arizona desert on their way to the sea, Jill arrives in the small town of Flagstone"
+- hard to read (grade 14): "Ash aging lothario and chainsaw-handed monster hunter, has spent the last 30 years avoiding responsibility, maturity and the terrors of the "
+- hard to read (grade 14): "Aspiring to an easy job as personal physician to a wealthy family, Noboru Yasumoto is disappointed when his first post."
+- hard to read (grade 12): "Based on the real life story of legendary cryptanalyst Alan Turing, the film portrays the nail-biting race against time by Turing."
+- hard to read (grade 13): "Batman uncovers corruption in Gotham City that connects to his own family while facing a serial killer known as the Riddler."
+- hard to read (grade 15): "Bea and Ben’s fiery attraction turns ice cold — until they find themselves unexpectedly reunited at a destination wedding in Australia."
+- hard to read (grade 14): "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've eve"
+- hard to read (grade 15): "Brooklyn’s full-time where he encounters the Spider Society, a team of Spider-People charged with protecting the Multiverse's very existence"
+- hard to read (grade 14): "CIA officer Carrie Mathison is tops in her field despite being bipolar, which makes her volatile and unpredictable."
+- hard to read (grade 12): "Caleb wins a competition to spend a week at a private mountain retreat belonging to Nathan, the reclusive CEO of the company."
+- hard to read (grade 13): "Clark's continual bad luck is worsened by his obnoxious family guests, but he manages to keep going, knowing that his Christmas bonus is due"
+- long sentence (33 words): "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old "
+- hard to read (grade 12): "Cole Reed boards a cargo ship on a one-man crusade to avenge his boss' death only to discover an international conspiracy."
+- hard to read (grade 17): "Columbo is a friendly, verbose, disheveled-looking police detective who is consistently underestimated by his suspects."
+- hard to read (grade 14): "Craig Foster meets an unlikely teacher: a young octopus who displays remarkable curiosity."
+- hard to read (grade 16): "Created for Disney's 100th anniversary, the short features Mickey Mouse corralling a gallery of legendary Disney characters for a group phot"
+- hard to read (grade 12): "Denji has only ever dreamed of living a simple life, eating good food, finding happiness, and experiencing the warmth of being loved."
+- hard to read (grade 13): "Desperate for a baby and burdened by family and societal expectations, a woman fakes a pregnancy and gets tangled in a crime."
+- hard to read (grade 13): "Despondent over a painful estrangement from his daughter, trainer Frankie Dunn isn't prepared for boxer Maggie Fitzgerald to enter his life."
+- hard to read (grade 14): "Determined to prove its superiority, a bio-engineered Pokémon called Mewtwo lures Ash, Pikachu and others into a Pokémon match like none bef"
+- hard to read (grade 12): "Dictator Adenoid Hynkel tries to expand his empire while a poor Jewish barber tries to avoid persecution from Hynkel's regime."
+- hard to read (grade 13): "Director Bryan Fogel connects with renegade Russian scientist Dr."
+- hard to read (grade 14): "Grigory Rodchenkov—a pillar of his country's "anti-doping" program."
+- hard to read (grade 14): "Disgruntled Korean War veteran Walt Kowalski sets out to reform his neighbor, Thao Lor, a Hmong teenager who tried to steal Kowalski's prize"
+- hard to read (grade 14): "Atsuko Chiba is a research psychologist who uses a device called the DC Mini to enter her patients' dreams, wherein she adopts the alter-ego"
+- hard to read (grade 14): "During the rise of fascism in Mussolini's Italy, a wooden boy brought magically to life struggles to live up to his father's expectations."
+- hard to read (grade 14): "Eight-year-old Kevin McCallister makes the most of the situation after his family unwittingly leaves him behind when they go on Christmas va"
+- hard to read (grade 12): "Enraged at the slaughter of Murron, his new bride and childhood love, Scottish warrior William Wallace slays a platoon of the local English "
+- hard to read (grade 12): "Estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warri"
+- hard to read (grade 13): "Eugene, a young nobleman, asks two penniless idlers to impersonate his noble relatives to help him marry Gemma, the daughter of an enriched "
+- hard to read (grade 12): "Explore the formative years of the Red Hot Chili Peppers and the profound influence of original bandmate Hillel Slovak."
+- hard to read (grade 18): "FBI Special Agent Olivia Dunham reluctant son Peter uncover a deadly mystery involving a series of unbelievable events."
+- hard to read (grade 14): "Filmmaker Alain Resnais documents the atrocities behind the walls of Hitler's concentration camps."
+- hard to read (grade 16): "Follow the investigations of a team of NYPD forensic scientists and police officers identified as "Crime Scene Investigators"."
+- hard to read (grade 13): "Follows the personal and professional lives of a group of doctors at Seattle's Grey Sloan Memorial Hospital."
+- hard to read (grade 17): "Gunsmoke is an American radio and television Western drama series created by director Norman MacDonnell and writer John Meston."
+- hard to read (grade 13): "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch."
+- hard to read (grade 13): "From underdog to Hollywood legend, Sylvester Stallone tells his story in this documentary."
+- hard to read (grade 13): "Humanity finds a mysterious object buried beneath the lunar surface."
+- hard to read (grade 12): "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank "
+- hard to read (grade 14): "In 1965 Mexico City, Flavia, a wealthy yet lonely schoolgirl, befriends Veronica, a young orphan girl who has a fascination with witchcraft."
+- hard to read (grade 18): "In Casablanca, Morocco in December 1941, a cynical American expatriate meets a former lover, with unforeseen complications."
+- hard to read (grade 15): "In the not so distant future, Theodore, a lonely writer, purchases a newly developed operating system designed to meet the user's every need"
+- hard to read (grade 12): "It is the story of a sportsman who is a little bit dumber than most people but nevertheless he succeeds in getting a job at a sports article"
+- hard to read (grade 16): "Javi and Lu's relationship faces dangerous territory as old and new temptations emerge: a young woman reigniting Javi's chemistry and a matu"
+- hard to read (grade 13): "Kichi, is away at war, a woman and her daughter-in-law survive by killing samurai who stray into their swamp, then selling whatever valuable"
+- hard to read (grade 16): "Legendary dhampir D competes with a motley family of bounty hunters to track down Charlotte Elbourne, a young woman seemingly abducted by un"
+- hard to read (grade 13): "Love never hurt so good for two co-workers who enter a contractual relationship as partners in consensual play, pleasure and pain."
+- hard to read (grade 13): "Lucero’s life appears immaculate: a wealthy household, a devoted husband, and two children who embody the promise of a perfect family."
+- hard to read (grade 13): "Macau Police brings the tracking expert police officer out of retirement to help catch a dangerous group of professional thieves."
+- hard to read (grade 14): "Marisela Escobedo began to fight for justice not only against the murderer but also against the corrupt Mexican judicial system."
+- hard to read (grade 12): "Mia serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars."
+- hard to read (grade 12): "Moments after surviving an all-out attack from the Le Domas family, Grace discovers she’s reached the next level of the nightmarish game."
+- hard to read (grade 15): "Murnau’s epic adaptation of Goethe’s tragedy stands with Fritz Lang’s Metropolis among the supreme achievements of German silent cinema."
+- hard to read (grade 12): "Near a gray and unnamed city is the Zone, a place guarded by barbed wire and soldiers, and where the normal laws of physics are victim to fr"
+- hard to read (grade 14): "Nemo, an adventurous young clownfish, is unexpectedly taken from his Great Barrier Reef home to a dentist's office aquarium."
+- hard to read (grade 15): "Nero Wolfe enjoys a life of refined self-indulgence in his comfortable Manhattan brownstone — reading, dining, spending regular hours in his"
+- hard to read (grade 15): "New Jersey-based Italian-American mobster Tony Soprano and the difficulties he faces tries to balance the conflicting requirements of his ho"
+- hard to read (grade 14): "Notorious killer whale Tilikum is responsible for the deaths of three individuals, including a top killer whale trainer."
+- hard to read (grade 13): "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War."
+- hard to read (grade 13): "Old-fashioned boarding school in New England, a passionate English teacher inspires his students to rebel against convention."
+- hard to read (grade 13): "On an isolated island in Brittany at the end of the eighteenth century, a female painter is obliged to paint a wedding portrait of a young w"
+- hard to read (grade 13): "Paranormal investigators Ed and Lorraine Warren work to help a family terrorized by a dark presence in their farmhouse."
+- hard to read (grade 15): "Passionate about ocean life, a filmmaker sets out to document the harm that humans do to marine species — and uncovers an alarming global co"
+- hard to read (grade 13): "Pier Paolo Pasolini sets out to interview Italians about sex, apparently their least favorite thing to talk about in public."
+- hard to read (grade 14): "Police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community."
+- hard to read (grade 13): "Popular, outgoing Fujino is celebrated by her classmates for her funny comics in the class newspaper."
+- hard to read (grade 12): "Princess Leia is captured and held hostage by the evil Imperial forces in their effort to take over the galactic Empire."
+- hard to read (grade 14): "Professor Barbenfouillis and five of his colleagues from the Academy of Astronomy travel to the Moon aboard a rocket propelled by a giant ca"
+- hard to read (grade 14): "Racing legend Sonny Hayes is coaxed out of retirement to lead a struggling Formula 1 team—and mentor a young hotshot driver—while chasing on"
+- hard to read (grade 16): "Returning to Earth as an imitator, the legendary Mexican artist Pedro Infante must prove that he is no longer a womanizer to enter paradise."
+- hard to read (grade 12): "Revered sushi chef Jiro Ono strives for perfection in his work, while his eldest son, Yoshikazu, has trouble living up to his father's legac"
+- hard to read (grade 16): "Roughly fifty years after an accident with a hyperspace gateway made the Earth almost uninhabitable, humanity has colonized most of the rock"
+- hard to read (grade 13): "SEELE orders an all-out attack on NERV, aiming to destroy the Evas before Gendo can advance his own plans for the Human Instrumentality Proj"
+- hard to read (grade 18): "Scientists have discovered how to 'hop' human consciousness into lifelike robotic animals, allowing people to communicate with animals as an"
+- hard to read (grade 13): "Second chances start when a hardened criminal crosses paths with a precocious little girl who is helped by an angel to change hearts during "
+- hard to read (grade 15): "Shakespeare's King Lear is reimagined as a singular historical epic set in sixteenth-century Japan where an aging warlord divides his kingdo"
+- hard to read (grade 13): "Sheriff's deputy Rick Grimes awakens from a coma to find a post-apocalyptic world dominated by flesh-eating zombies."
+- hard to read (grade 12): "Shortly before the 1973 Chilean coup, CIA agents Chris and Lee are dispatched from Santiago to Easter Island by their bureau chief, MJ."
+- hard to read (grade 13): "Since Rika is no ordinary curse, his plight is noticed by Satoru Gojo, a teacher at Jujutsu High, a school where fledgling exorcists learn h"
+- hard to read (grade 16): "Sonic, Knuckles, and Tails reunite against a powerful new adversary, Shadow, a mysterious villain with powers unlike anything they have face"
+- hard to read (grade 15): "Struggling to find his place in the world while juggling school and family, Brooklyn teenager Miles Morales is unexpectedly bitten by a radi"
+- hard to read (grade 15): "Suffering from insomnia haunting the streets nightly, growing increasingly detached from reality as he dreams of cleaning up the filthy city"
+- hard to read (grade 15): "Surrounded by brutality but bound by a tender intimacy, two World War I soldiers find a fragile sanctuary of love and art amid the shadows o"
+- hard to read (grade 13): "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in pea"
+- hard to read (grade 17): "Teenager Riley's mind headquarters is undergoing a sudden demolition to make room for something entirely unexpected: new Emotions."
+- hard to read (grade 13): "The Cylons, resurface and obliterate the 12 colonies, the crew of the aged Galactica protect a small civilian fleet - the last of humanity."
+- hard to read (grade 13): "The Matrix tells the story of a computer hacker who joins a group of underground insurgents fighting the vast and powerful computers who now"
+- hard to read (grade 13): "The barriers of our world have been broken down by the net and by cybernetics, but this brings new vulnerability to humans in the form of br"
+- hard to read (grade 14): "The cruel and abusive headmaster of a boarding school, Michel Delassalle, is murdered by an unlikely duo -- his meek wife and the mistress h"
+- hard to read (grade 15): "The decades-long friendship between three married couples is tested when one divorces, complicating their tradition of quarterly weekend get"
+- hard to read (grade 14): "The epic saga continues as Luke Skywalker, in hopes of defeating the evil Galactic Empire, learns the ways of the Jedi from aging master Yod"
+- hard to read (grade 13): "The evil Empire has fallen, and Imperial warlords remain scattered throughout the galaxy."
+- hard to read (grade 17): "The exploits of FBI Special Agents Fox Mulder and Dana Scully who investigate X-Files: marginalized, unsolved cases involving paranormal phe"
+- hard to read (grade 13): "The intertwined lives of three men in three different eras, three lives intimately linked by sexuality and desire, pain, and legacy."
+- hard to read (grade 15): "The invasion of a village in Belarus by German forces sends young Flyora into the forest to join the weary Resistance fighters, against his "
+- hard to read (grade 14): "The most powerful man in the world embarks on a frantic mission to prove he is humanity's savior before the disaster he's unleashed destroys"
+- hard to read (grade 16): "The mysterious Count Orlok summons a happily married real estate agent to his castle, located up in the Transylvanian mountains, to finalise"
+- hard to read (grade 14): "The origin story of former Special Forces operative turned mercenary Wade Wilson."
+- long sentence (32 words): "The origins of the world’s greatest hero–from Krypton refugee Kal-el’s arrival on Earth through his tumultuous teen years to Clark Kent’s fi"
+- hard to read (grade 13): "The show has also made name for itself in its fearless satirical take on politics, media and American life in general."
+- hard to read (grade 12): "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis while they worked as slaves in his facto"
+- hard to read (grade 16): "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document he"
+- hard to read (grade 13): "Three men – a quiet loner, a ruthless hitman, and a Mexican bandit – comb the American Southwest in search of a strongbox containing $200,00"
+- hard to read (grade 14): "Through unlikely bonds formed during night shifts at a local aquarium, Tova, an elderly widow, learns of a life-changing discovery that may "
+- hard to read (grade 13): "To take down South Boston's Irish Mafia, the police send in one of their own to infiltrate the underworld, not realizing the syndicate has d"
+- hard to read (grade 14): "Tony Lip is hired to drive pianist Don Shirley on a tour through the Deep South in the days when African Americans, forced to find alternate"
+- hard to read (grade 13): "Trapped inside with no escape, Se-jeong along with a small group of survivors must fight to stay alive while the infected undergo horrific t"
+- hard to read (grade 12): "Twenty-six years after outrunning a suspiciously familiar masked killer, the Core Four are back in the killer's crosshairs and no horror mov"
+- hard to read (grade 13): "Two North Korean soldiers are killed in the border area between North and South Korea, prompting an investigation by a neutral body."
+- hard to read (grade 15): "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost, even his humanity."
+- hard to read (grade 15): "Upon being sent to live with relatives in the countryside due to an illness, an emotionally distant adolescent girl becomes obsessed with an"
+- hard to read (grade 16): "Washed-up revolutionary Bob exists in a state of stoned paranoia, surviving off-grid with his spirited, self-reliant daughter, Willa."
+- hard to read (grade 13): "What begins as an open and shut case soon becomes a mini-drama of each of the jurors' prejudices and preconceptions about the trial, the acc"
+- jargon outside How It Works: "What it’s like · TF-IDF + SVD"
+- hard to read (grade 12): "When a zombie virus pushes Korea into a state of emergency, those trapped on an express train to Busan must fight for their own survival."
+- long sentence (32 words): "When all but one child from the same class mysteriously vanish on the same night at exactly the same time, a community is left questioning w"
+- long sentence (31 words): "When decorated soldier Captain Colter Stevens wakes up in the body of an unknown man, he discovers he's part of a mission to find the bomber"
+- long sentence (31 words): "When larcenous real estate clerk Marion Crane goes on the lam with a wad of cash and hopes of starting a new life, she ends up at the notori"
+- hard to read (grade 17): "When the matriarch of the Graham family passes away, her daughter begins to unravel cryptic and increasingly terrifying secrets about her an"
+- hard to read (grade 14): "Where Vikings and dragons have been bitter enemies for generations, Hiccup stands apart, defying centuries of tradition."
+- hard to read (grade 16): "Whether you’re a devoted disciple looking to relive treasured memories of the GHOST live spectacle or among the curious uninitiated, RITE HE"
+- hard to read (grade 13): "While working on a thesis about audiovisual violence, film student Ángela finds a snuff video where a girl is tortured until death."
+- hard to read (grade 12): "With commentary from Hollywood stars, outtakes from his movies and footage from his youth, this documentary looks at Stanley Kubrick's life "
+- hard to read (grade 14): "With his wife's disappearance having become the focus of an intense media circus, a man sees the spotlight turned on him when it's suspected"
+- hard to read (grade 14): "Marshal Teddy Daniels investigates the disappearance of a patient from a hospital for the criminally insane."
+- hard to read (grade 14): "Yoda, Obi-Wan Kenobi, Anakin Skywalker, Mace Windu and other Jedi Knights lead the Grand Army of the Republic against the droid army of the "
+- hard to read (grade 16): "Young Bela forms a relationship with a sinister entity in her home that looks uncannily like her own mother, drawing her into a terrifying a"
+- jargon outside How It Works: "item-kNN · People who loved Akira loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Blade Runner loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Cinema Paradiso loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Everything Everywhere All at Once loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Forrest Gump loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Free Solo loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Get Out loved this show"
+- jargon outside How It Works: "item-kNN · People who loved GoodFellas loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Interstellar loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Oppenheimer loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Parasite loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Perfect Blue loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Pulp Fiction loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Red Beard loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Spirited Away loved this show"
+- jargon outside How It Works: "item-kNN · People who loved The Dark Knight loved this show"
+- jargon outside How It Works: "item-kNN · People who loved The Exorcist loved this show"
+- jargon outside How It Works: "item-kNN · People who loved The Good, the Bad and the Ugly loved this show"
+- jargon outside How It Works: "item-kNN · People who loved The Lord of the Rings: The Return of the King loved this show"
+- jargon outside How It Works: "item-kNN · People who loved The Matrix loved this show"
+- jargon outside How It Works: "item-kNN · People who loved The Notebook loved this show"
+- jargon outside How It Works: "item-kNN · People who loved The Shawshank Redemption loved this show"
+- jargon outside How It Works: "item-kNN · People who loved Whiplash loved this show"
+
+## 100 mood searches
+
+397 movies shown in Top Matches. Genre verified for 395 (2 unverified). Length verified for 197 of 197.
+- One genre: 94 of 100 match it.
+- Two genres: 62 of 295 have both, 215 have one, 18 have neither.
+- Length: 197 of 197 are within the limit.
+- "adventure": Apollo 13: To the Edge and Back: none of ['Adventure'] (is ['Documentary'])
+- "romance": Flirting: none of ['Romance'] (is ['Drama'])
+- "thriller": D.O.A.: none of ['Thriller'] (is ['Drama', 'Film-Noir', 'Mystery'])
+- "adventure under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure'] (is ['Documentary'])
+- "romance under 2 hours": Flirting: none of ['Romance'] (is ['Drama'])
+- "thriller under 2 hours": D.O.A.: none of ['Thriller'] (is ['Drama', 'Film-Noir', 'Mystery'])
+- "romance sci-fi": a one-genre movie ranks above a two-genre movie
+- "anime fantasy": a one-genre movie ranks above a two-genre movie
+- "action drama": a one-genre movie ranks above a two-genre movie
+- "fantasy horror": a one-genre movie ranks above a two-genre movie
+- "mystery romance": a one-genre movie ranks above a two-genre movie
+- "action fantasy": a one-genre movie ranks above a two-genre movie
+- "horror mystery": a one-genre movie ranks above a two-genre movie
+- "adventure thriller": Apollo 13: To the Edge and Back: none of ['Adventure', 'Thriller'] (is ['Documentary']); D.O.A.: none of ['Adventure', 'Thriller'] (is ['Drama', 'Film-Noir', 'Mystery']); a one-genre movie ranks above a two-genre movie
+- "action romance": Flirting: none of ['Action', 'Romance'] (is ['Drama'])
+- "adventure drama": Apollo 13: To the Edge and Back: none of ['Adventure', 'Drama'] (is ['Documentary']); a one-genre movie ranks above a two-genre movie
+- "action horror": a one-genre movie ranks above a two-genre movie
+- "comedy thriller": D.O.A.: none of ['Comedy', 'Thriller'] (is ['Drama', 'Film-Noir', 'Mystery'])
+- "animation fantasy": a one-genre movie ranks above a two-genre movie
+- "adventure fantasy": a one-genre movie ranks above a two-genre movie
+- "adventure animation": a one-genre movie ranks above a two-genre movie
+- "action mystery": a one-genre movie ranks above a two-genre movie
+- "drama thriller": a one-genre movie ranks above a two-genre movie
+- "adventure sci-fi": Apollo 13: To the Edge and Back: none of ['Adventure', 'Sci-Fi'] (is ['Documentary'])
+- "anime sci-fi": a one-genre movie ranks above a two-genre movie
+- "fantasy mystery": a one-genre movie ranks above a two-genre movie
+- "adventure comedy": Apollo 13: To the Edge and Back: none of ['Adventure', 'Comedy'] (is ['Documentary'])
+- "comedy mystery": The Jinx: The Life and Deaths of Robert Durst: none of ['Comedy', 'Mystery'] (is ['Documentary']); a one-genre movie ranks above a two-genre movie
+- "romance sci-fi under 2 hours": a one-genre movie ranks above a two-genre movie
+- "documentary drama under 2 hours": 20 Dates: none of ['Documentary', 'Drama'] (is ['Comedy', 'Romance'])
+- "anime fantasy under 2 hours": a one-genre movie ranks above a two-genre movie
+- "adventure mystery under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Mystery'] (is ['Documentary'])
+- "action drama under 2 hours": a one-genre movie ranks above a two-genre movie
+- "anime drama under 2 hours": a one-genre movie ranks above a two-genre movie
+- "fantasy horror under 2 hours": a one-genre movie ranks above a two-genre movie
+- "comedy horror under 2 hours": The Wood: none of ['Comedy', 'Horror'] (is ['Drama'])
+- "mystery romance under 2 hours": a one-genre movie ranks above a two-genre movie
+- "action fantasy under 2 hours": a one-genre movie ranks above a two-genre movie
+- "horror mystery under 2 hours": a one-genre movie ranks above a two-genre movie
+- "adventure thriller under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Thriller'] (is ['Documentary']); D.O.A.: none of ['Adventure', 'Thriller'] (is ['Drama', 'Film-Noir', 'Mystery'])
+- "action romance under 2 hours": Flirting: none of ['Action', 'Romance'] (is ['Drama'])
+- "adventure drama under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Drama'] (is ['Documentary']); a one-genre movie ranks above a two-genre movie
+- "action horror under 2 hours": a one-genre movie ranks above a two-genre movie
+- "documentary sci-fi under 2 hours": a one-genre movie ranks above a two-genre movie
+- "animation fantasy under 2 hours": a one-genre movie ranks above a two-genre movie
+- "adventure fantasy under 2 hours": a one-genre movie ranks above a two-genre movie
+- "adventure animation under 2 hours": a one-genre movie ranks above a two-genre movie
+- "drama thriller under 2 hours": a one-genre movie ranks above a two-genre movie
+- "adventure sci-fi under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Sci-Fi'] (is ['Documentary'])
+- "documentary horror under 2 hours": 20 Dates: none of ['Documentary', 'Horror'] (is ['Comedy', 'Romance'])
+- "adventure comedy under 2 hours": Apollo 13: To the Edge and Back: none of ['Adventure', 'Comedy'] (is ['Documentary']); a one-genre movie ranks above a two-genre movie
+- "comedy mystery under 2 hours": a one-genre movie ranks above a two-genre movie
