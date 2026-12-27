@@ -102,3 +102,10 @@ def test_step2_lists_crime_and_length_chip_says_runtime():
     from src.recommender import GENRES
     assert "Crime" in GENRES and len(GENRES) == 14            # two full rows of seven in Step 2
     assert '("Under 2 hours long", "under 2 hours")' in (ROOT / "src" / "actions.py").read_text()
+
+
+def test_length_search_looks_deeper_and_says_why_when_empty():
+    src = (ROOT / "app.py").read_text()
+    assert "for end in (cap, cap * 3, cap * 6):" in src           # under 90 minutes scans up to 480 candidates
+    assert "Nothing in your matches is that short." in src and "Nothing in your matches is that long." in src
+    assert "_asked = _asked_genre_scores()" in src                 # both-genre order survives slot replacements

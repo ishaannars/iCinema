@@ -1423,6 +1423,19 @@ def _avoid_ok(movie):
         st.session_state._avoid_thin = thin
 
 
+def _asked_genre_scores():
+    """Genre words in the search ("horror comedy") and, for each, which movies are in it (data/cf_genres.json)."""
+    from src.mood import genre_scores
+    q = str(_mood_spec().get("mood") or "").casefold()
+    out = {}
+    for g in GENRES:
+        if re.search(rf"\b{re.escape(g.casefold())}\b", q):
+            v = genre_scores(g)
+            if v is not None:
+                out[g] = v
+    return out
+
+
 def _time_filter(items, spec, cap=80):
     """Keep (match, movie) items whose runtime fits the time limit, minus anything you asked to avoid;
     the models' order is unchanged."""
@@ -1430,9 +1443,20 @@ def _time_filter(items, spec, cap=80):
     items = _avoid_filter(items, spec)
     if not (spec.get("max") or spec.get("min")) or not items:
         return items
-    head = items[:cap]
-    ids = get_movie_identity_batch(tuple((m["title"], int(m.get("year") or 0), int(m.get("tmdb_id") or 0)) for _, m in head))
-    return [it for it in head if fits((ids.get(it[1]["title"]) or {}).get("runtime"), spec)]
+    # Look deeper when few fit: "action under 90 minutes" found nothing in the first 80 (most action movies run
+    # longer), so the search widens to 240, then 480 candidates before giving up. Runtimes are cached.
+    out, start = [], 0
+    for end in (cap, cap * 3, cap * 6):
+        head = items[start:end]
+        if not head:
+            break
+        ids = get_movie_identity_batch(tuple((m["title"], int(m.get("year") or 0), int(m.get("tmdb_id") or 0))
+                                             for _, m in head))
+        out += [it for it in head if fits((ids.get(it[1]["title"]) or {}).get("runtime"), spec)]
+        start = end
+        if len(out) >= 8:
+            break
+    return out
 
 
 def mood_reason(movie):
@@ -2632,8 +2656,13 @@ def render_tonight_pick_fragment():
         _render_services_picker(services)
 
     if not ordered:
+        _ts = _mood_spec()
+        _len_note = (("Nothing in your matches is that short. Try “under 2 hours.”" if (_ts.get("max") or 0) < 120 else
+                      "Nothing in your matches is that short. Try it without the time limit.") if _ts.get("max") else
+                     "Nothing in your matches is that long. Try without “epic” or “long.”" if _ts.get("min") else None)
         st.caption("Nothing on your services fits right now. Add a service, or turn off “Only show movies on my services.”"
                    if (services and st.session_state.get("only_mine")) else
+                   _len_note if _len_note else
                    (f"Nothing closely matches “{_words}” yet. Try fewer or different words." if _words else
                     "No pick available right now. Try refreshing."))
         return
@@ -4142,7 +4171,21 @@ def _render_showroom(p):
             for i in range(n):
                 if not ok(i):
                     _advance_showroom_slot(row_name, i)
-            slots = st.session_state.get("showroom_slots") or {}
+            slots = dict(st.session_state.get("showroom_slots") or {})
+            _asked = _asked_genre_scores()      # works on the fast path too (no full build needed)
+            if len(_asked) >= 2:
+                # A replacement (for a weak pick, or Tonight's Show's movie) lands in its slot; with "horror comedy"
+                # on, re-order the row so movies in both genres still come first.
+                from src.cf_model import _index as _idx
+                keys = [_showroom_slot_key(row_name, i) for i in range(n)]
+                titles = [slots.get(k) for k in keys]
+                def _both(t):
+                    i = _idx((pays.get(t) or {}).get("movie") or {"title": t}) if t else None
+                    return i is not None and all(float(g[i]) > 0 for g in _asked.values())
+                order = sorted(range(n), key=lambda j: (titles[j] is None, not _both(titles[j]), j))
+                for k, j in zip(keys, order):
+                    slots[k] = titles[j]
+                st.session_state.showroom_slots = slots
             return [i for i in range(n) if ok(i) and slots.get(_showroom_slot_key(row_name, i))]
 
         def _header(title, note):

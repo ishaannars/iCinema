@@ -217,11 +217,13 @@ def mood_queries():
 
 def _truth_genres(data_dir):
     """MovieLens genres by fan-model row (through the same title/year match the app uses), if movies.csv exists."""
+    # The app's own genre table first (tools/build_genres.py matched each movie by TMDB id). Matching movies.csv
+    # by title here mixed up same-title movies (The Hunt 2012 vs 2020), which flagged correct results as wrong.
+    table = ROOT / "data" / "cf_genres.json"
+    if table.exists():
+        return {i: set(g.split("|")) for i, g in enumerate(json.loads(table.read_text())["genres"]) if g}
     path = Path(data_dir or "") / "movies.csv"
     if not data_dir or not path.exists():
-        table = ROOT / "data" / "cf_genres.json"          # the same MovieLens genres, saved by tools/build_genres.py
-        if table.exists():
-            return {i: set(g.split("|")) for i, g in enumerate(json.loads(table.read_text())["genres"]) if g}
         return {}
     import pandas as pd
     from src.cf_model import _index
