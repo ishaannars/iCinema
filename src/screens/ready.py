@@ -119,7 +119,7 @@ def render_ready_summary(ctx):
         f'<span class="ready-model-job">{html.escape(job)}</span></div>' for nm, tech, job in models)
     st.markdown(
         '<div class="page-top-heading">Your Showroom Is Ready</div>'
-        '<div class="page-top-subtitle">What iCinema starts from. Change anything later in Profile.</div>'
+        '<div class="page-top-subtitle">Built from your likes and answers. Change them anytime in Profile.</div>'
         '<div class="ready-grid">'
         '<div class="ready-card"><div class="ready-kicker">Starting from</div>'
         + (f'<div class="ready-posters">{stack}</div>' if stack else "")

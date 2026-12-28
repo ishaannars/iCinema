@@ -6227,3 +6227,157 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
     color:var(--kinari) !important;margin:0 !important;line-height:1 !important;}
 [class*="st-key-sf_pick_"] button:hover{border-color:rgba(173,169,162,.55) !important;}
 @media (max-width:640px){[class*="st-key-sf_pick_"] button{height:44px !important;min-height:44px !important;}}
+
+/* ==== launch-d: one final layer. "html body" raises priority above every older rule. ==== */
+
+/* Shared pill: one height, one radius, one type size, label centered. */
+html body .sel-count{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid rgba(173,169,162,.28);
+    border-radius:999px;font-family:var(--ui-font);font-size:.84rem;font-weight:600;color:var(--kinari);white-space:nowrap;margin:4px 0 0;}
+html body .st-key-mood_suggest_row button,
+html body [class*="st-key-mood_tok_"] button,
+html body .st-key-search_pick_card button,
+html body [class*="st-key-sf_all_"] button,
+html body .st-key-sf_why_cand button,
+html body .st-key-sf_notnow_btn button,
+html body .st-key-imp_go button,
+html body .st-key-privacy_link button,
+html body .st-key-privacy_reset button,
+html body .st-key-privacy_cancel button{
+    height:40px !important;min-height:40px !important;padding:0 18px !important;border-radius:999px !important;
+    display:inline-flex !important;align-items:center !important;justify-content:center !important;line-height:1 !important;}
+html body .st-key-mood_suggest_row button p,
+html body [class*="st-key-mood_tok_"] button p,
+html body .st-key-search_pick_card button p,
+html body [class*="st-key-sf_all_"] button p,
+html body .st-key-sf_why_cand button p,
+html body .st-key-sf_notnow_btn button p,
+html body .st-key-imp_go button p,
+html body .st-key-privacy_link button p,
+html body .st-key-privacy_reset button p,
+html body .st-key-privacy_cancel button p{font-size:.86rem !important;font-weight:650 !important;line-height:1 !important;margin:0 !important;
+    white-space:nowrap !important;}
+@media (max-width:640px){
+    html body .st-key-mood_suggest_row button,html body .st-key-search_pick_card button,html body .st-key-imp_go button{
+        height:44px !important;min-height:44px !important;}}
+
+/* Mood row: every chip visible (wraps instead of scrolling off the left edge); the selected chip is the same size. */
+html body .st-key-mood_suggest_row{flex-wrap:wrap !important;overflow:visible !important;row-gap:8px !important;}
+html body .st-key-mood_suggest_row button[kind="primary"],html body .st-key-mood_suggest_row [data-testid="stBaseButton-primary"]{
+    border:1px solid var(--kinari) !important;box-sizing:border-box !important;}
+html body .st-key-mood_suggest_row button:disabled{opacity:.38 !important;}
+html body .search-limit{font-family:var(--ui-font);font-size:.8rem;color:var(--muted);margin:6px 0 0;}
+
+/* Your Services pill (top right of Tonight's Show) never runs past the page edge. */
+html body .st-key-services_picker{max-width:100% !important;}
+html body .st-key-services_picker div[data-testid="stPopover"],html body .st-key-services_picker button{width:100% !important;max-width:100% !important;}
+html body .st-key-services_picker button{height:40px !important;min-height:40px !important;border-radius:999px !important;}
+html body .st-key-services_picker button p{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+
+/* Tonight's chance pill: wraps inside the card instead of running off it. */
+html body .st-key-tonight_why button{max-width:100% !important;height:auto !important;min-height:40px !important;border-radius:999px !important;}
+html body .st-key-tonight_why button p{white-space:normal !important;text-align:left !important;}
+
+/* Step 2 genres: selected = kinari fill with dark text (the selected mood chip's look), readable at a glance. */
+html body .st-key-genre_chips div.stButton > button[kind="primary"],
+html body .st-key-genre_chips [data-testid="stBaseButton-primary"]{background:var(--kinari) !important;border:1px solid var(--kinari) !important;}
+html body .st-key-genre_chips div.stButton > button[kind="primary"] p,
+html body .st-key-genre_chips [data-testid="stBaseButton-primary"] p,
+html body .st-key-genre_chips div.stButton > button[kind="primary"] div{color:#1C1C1C !important;opacity:1 !important;}
+html body .st-key-genre_chips div.stButton > button{height:40px !important;min-height:40px !important;border-radius:999px !important;padding:0 18px !important;}
+
+/* Service tiles (Step 2 and the Your Services popover): logo and name drawn once; an invisible button covers the
+   whole tile as the tap target, so its label can never show through. */
+html body [class*="st-key-svc_tile_"]{position:relative !important;border:1px solid var(--border) !important;border-radius:999px !important;
+    padding:0 16px !important;height:44px !important;justify-content:center !important;gap:0 !important;background:transparent !important;}
+html body [class*="st-key-svc_tile_on_"]{border-color:var(--kinari) !important;background:rgba(243,240,234,.10) !important;}
+html body [class*="st-key-svc_tile_"]:hover{border-color:rgba(173,169,162,.6) !important;}
+html body [class*="st-key-svc_tile_"] .svc-row{display:flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;
+    height:42px !important;white-space:nowrap !important;}
+html body [class*="st-key-svc_tile_"] .svc-art{display:inline-flex !important;width:22px !important;height:22px !important;}
+html body [class*="st-key-svc_tile_"] .svc-art img{width:22px !important;height:22px !important;border-radius:6px !important;object-fit:cover !important;margin:0 !important;}
+html body [class*="st-key-svc_tile_"] .svc-art:empty{display:none !important;}
+html body [class*="st-key-svc_tile_"] .svc-name{font-family:var(--ui-font) !important;font-size:.86rem !important;font-weight:600 !important;
+    color:var(--kinari) !important;line-height:1 !important;margin:0 !important;}
+html body [class*="st-key-svc_tile_"] [data-testid="stElementContainer"]:has(div.stButton){position:absolute !important;inset:0 !important;
+    margin:0 !important;z-index:2 !important;width:100% !important;}
+html body [class*="st-key-svc_tile_"] div.stButton,html body [class*="st-key-svc_tile_"] div.stButton > button{width:100% !important;height:100% !important;
+    min-height:0 !important;opacity:0 !important;margin:0 !important;padding:0 !important;}
+
+/* Step 1 import: one settings row, title on the left, Import on the right. */
+html body .st-key-imp_row{border:1px solid var(--border) !important;border-radius:16px !important;background:rgba(243,240,234,.04) !important;
+    padding:14px 18px !important;margin:16px 0 0 !important;gap:10px !important;}
+html body .imp-x-label{font-family:var(--ui-font);font-size:.95rem;font-weight:700;color:var(--kinari);line-height:1.3;}
+html body .imp-x-note{font-family:var(--ui-font);font-size:.82rem;color:var(--muted);line-height:1.4;margin-top:2px;}
+html body .imp-x-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-family:var(--ui-font);font-size:.82rem;color:var(--muted);line-height:1.45;}
+html body .imp-x-steps b{display:block;color:var(--kinari);font-weight:650;}
+html body .imp-x-fine{font-family:var(--ui-font);font-size:.76rem;color:var(--muted2);}
+@media (max-width:640px){html body .imp-x-steps{grid-template-columns:1fr;}}
+
+/* Ready page: posters always fit their card; one column below ~1000px (a half-width window). */
+html body .ready-posters{max-width:100% !important;overflow:hidden !important;padding-top:4px !important;}
+html body .ready-posters img{width:min(3.3rem, 26%) !important;flex:0 0 auto !important;}
+html body .ready-pills{display:flex !important;flex-wrap:wrap !important;gap:6px !important;justify-content:flex-start !important;}
+html body .ready-pills i.ready-pill{white-space:nowrap !important;}
+@media (max-width:1000px){html body .ready-grid{grid-template-columns:1fr !important;}
+    html body .ready-grid .ready-card:last-child{grid-column:auto !important;}}
+
+/* Why it's here: "Tap a bar to see how" sits on the label line; nothing hangs below the box. */
+html body .why-models-label{display:flex !important;justify-content:space-between !important;align-items:baseline !important;gap:12px !important;}
+html body .why-tap{font-family:var(--ui-font);font-size:.72rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted2);}
+html body .why-more-d{margin:10px 0 0 !important;}
+html body .why-more-d summary{font-size:.78rem !important;line-height:1.45 !important;}
+
+/* Search results: tight, even rhythm. */
+html body .live-hits-label{margin:12px 0 2px !important;}
+html body .live-hits-hint{margin:0 0 10px !important;font-size:.8rem !important;}
+html body .hit-year{margin:6px 0 0 !important;}
+html body .st-key-search_pick_card{gap:10px !important;margin:12px 0 0 !important;}
+
+/* Profile: Your Likes as tall posters (the "Starting from" style), × on each corner. */
+html body .st-key-likes_posters [data-testid="stHorizontalBlock"]{gap:12px !important;flex-wrap:wrap !important;}
+html body [class*="st-key-like_poster_"]{position:relative !important;}
+html body .plike-poster{display:block;width:100%;max-width:6rem;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:2px solid var(--surface);
+    box-shadow:0 6px 16px rgba(0,0,0,.35);}
+html body .plike-none{display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--ui-font);font-size:.72rem;
+    color:var(--muted);background:rgba(243,240,234,.04);padding:6px;box-sizing:border-box;}
+html body [class*="st-key-like_poster_"] [data-testid="stElementContainer"]:has(div.stButton){position:absolute !important;top:6px !important;
+    left:calc(min(100%, 6rem) - 32px) !important;width:26px !important;margin:0 !important;z-index:3 !important;}
+html body [class*="st-key-like_poster_"] div.stButton > button{width:26px !important;height:26px !important;min-height:26px !important;padding:0 !important;
+    border-radius:999px !important;background:rgba(28,28,28,.82) !important;border:1px solid rgba(243,240,234,.35) !important;}
+html body [class*="st-key-like_poster_"] div.stButton > button p{font-size:.9rem !important;line-height:1 !important;color:var(--kinari) !important;}
+
+/* Your Services: logo + name pill (Home's "Works with" look), posters in the "Starting from" style, aligned rows. */
+html body .sf-svc{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 8px;border:1px solid var(--border);border-radius:999px;
+    font-family:var(--ui-font);font-size:.86rem;font-weight:650;color:var(--kinari);white-space:nowrap;}
+html body .sf-svc img{width:22px;height:22px;border-radius:6px;object-fit:cover;}
+html body .sf-posters{display:flex !important;align-items:flex-end !important;}
+html body .sf-posters img{width:3.2rem !important;height:auto !important;aspect-ratio:2/3 !important;object-fit:cover !important;border-radius:8px !important;
+    border:2px solid var(--surface) !important;box-shadow:0 6px 16px rgba(0,0,0,.35) !important;margin:0 !important;}
+html body .sf-posters img + img{margin-left:-.9rem !important;}
+html body [class*="st-key-sf_svc_"]{padding:12px 0 !important;border-bottom:1px solid var(--border) !important;}
+html body [class*="st-key-sf_svc_"] [data-testid="stHorizontalBlock"]{align-items:center !important;}
+html body [class*="st-key-sf_svc_"] [data-testid="stColumn"]:last-child{display:flex !important;justify-content:flex-end !important;}
+html body .sf-phrase{font-family:var(--ui-font);font-size:.88rem;font-weight:600;color:var(--kinari);}
+html body .sf-cand-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;}
+html body .sf-reason{font-family:var(--ui-font);font-size:.84rem;color:var(--muted);}
+html body .sf-foot{margin:16px 0 0 !important;font-size:.76rem !important;color:var(--muted2) !important;line-height:1.5 !important;}
+
+/* How It Works: three columns (dot, name, what it does); the description no longer lands in a 3rem column. */
+html body .profile-wrap.pf .pf-model,html body .pf-model{display:grid !important;grid-template-columns:16px minmax(180px,280px) minmax(0,1fr) !important;
+    gap:6px 16px !important;align-items:start !important;padding:12px 0 !important;}
+html body .pf-model-note{min-width:0 !important;width:auto !important;}
+@media (max-width:700px){html body .profile-wrap.pf .pf-model,html body .pf-model{grid-template-columns:16px minmax(0,1fr) !important;}
+    html body .pf-model-note{grid-column:2 !important;}}
+
+/* Privacy: even rows, controls right-aligned and the same width, red only on the reset buttons. */
+html body .st-key-privacy_card [class*="st-key-privacy_row_"]{padding:14px 0 !important;}
+html body .st-key-privacy_card [data-testid="stHorizontalBlock"]{align-items:center !important;}
+html body .st-key-privacy_card [data-testid="stColumn"]:not(:first-child){display:flex !important;justify-content:flex-end !important;}
+html body .st-key-privacy_card [data-testid="stToggle"]{display:flex !important;justify-content:flex-end !important;width:100% !important;}
+html body .st-key-privacy_card .pc-label{font-family:var(--ui-font) !important;font-size:.92rem !important;font-weight:600 !important;
+    color:var(--kinari) !important;margin:0 !important;}
+html body .st-key-privacy_link,html body .st-key-privacy_reset,html body .st-key-privacy_cancel{width:100% !important;max-width:9rem !important;margin-left:auto !important;}
+html body .st-key-privacy_link button,html body .st-key-privacy_reset button,html body .st-key-privacy_cancel button{width:100% !important;}
+html body .st-key-privacy_reset button{border-color:rgba(181,68,59,.7) !important;background:transparent !important;}
+html body .st-key-privacy_reset button p{color:#B5443B !important;}
+html body .pc-hr{height:1px;background:var(--border);margin:0 !important;}

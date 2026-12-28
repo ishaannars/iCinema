@@ -65,18 +65,17 @@ def _card(ctx, slot, entry):
                     f'<div class="why-model-method">{html.escape(t)} · {html.escape(d)}</div></details>' for n, t, sh, d in mix)
                 head = f"About {chance}% chance you’ll love it" if chance is not None else f"#{rank:,} of {total:,} shows for you"
                 lead = (mix[0][3] if mix else "Loved by fans of the movies you love")
-                foot = (f"{len(mix)} models picked it" + (" · 1 set your odds" if chance is not None else "")
-                        + f" · #{rank:,} of {total:,} shows")
+                foot = (f"{len(mix)} models chose it" + (". One more turned that into your chance" if chance is not None else "")
+                        + f". #{rank:,} of {total:,} shows for you")
                 st.markdown(
                     '<div class="why-pop-kicker">Why it’s here · Show</div>'
                     f'<div class="why-pop-head">{html.escape(head)}</div>'
                     f'<div class="why-lead">{html.escape(lead)}</div>'
-                    + (f'<div class="why-models-label">What decided this pick</div><div class="why-models">{bars}</div>' if bars else "")
+                    + (f'<div class="why-models-label">What decided this pick<span class="why-tap">Tap a bar to see how</span></div><div class="why-models">{bars}</div>' if bars else "")
                     + f'<details class="why-more-d"><summary>{html.escape(foot)} ›</summary>'
                     + '<div class="why-out-head">Shows get a rank, not a percent: a show percent was tested and failed '
                       '(reviewers loved 90% of the shows they rated, so it couldn’t tell loves apart). The rank beat '
-                      '“most popular shows” on viewers it never saw.</div></details>'
-                    + '<div class="why-hint">Tap a bar for its method</div>',
+                      '“most popular shows” on viewers it never saw.</div></details>',
                     unsafe_allow_html=True)
         with skip:
             st.button("Skip", key=f"skip_tv_{slot}_{title}", use_container_width=True,

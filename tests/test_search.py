@@ -291,8 +291,8 @@ def test_avoiding_violence_is_never_quietly_undone():
 
 def test_home_says_what_it_does_first():
     src = (ROOT / "src" / "screens" / "home.py").read_text()
-    assert "Your next favorite movie" in src and "home-free-pill" in src and '"No account"' in src
-    assert "ranks movies across every streaming app" in src          # the promise in one sentence (no pillar pills)
+    assert "Always know" in src and "home-free-pill" in src and '"No account"' in src
+    assert "best match across every streaming service" in src          # the promise in one sentence (no pillar pills)
     assert "taste" not in src.lower().replace("taste_", "")          # the word stays out of iCinema copy
     assert '"Max": "HBO Max"' in src and '"Apple TV+": "Apple TV"' in src
 
@@ -343,7 +343,7 @@ def test_value_proposition_is_on_every_surface():
     """Every service. Ranked for you.: front page pillars, README opening and founder table, and the Showroom
     showing it learns (one line per founder question: painful, shared, recurring)."""
     home = (ROOT / "src" / "screens" / "home.py").read_text()
-    assert "Your next favorite movie" in home and "on any service" in home
+    assert "Always know" in home and "every streaming service" in home
     readme = (ROOT / "README.md").read_text()
     assert "**Your next favorite movie, on any service.**" in readme and "**Recurring?**" in readme
     assert "pf-readout" in _app_src()      # what it has learned from you: "Based on …" in Your Likes
@@ -373,7 +373,7 @@ def test_batch96_screens_follow_the_feedback():
     """Profile has three sections (no Activity); How It Works opens on the active models; the popup hint is
     "Tap a bar for its method"; the learning line is gone; the "+ Add" tile is gone; the edit button covers likes."""
     src = _app_src()
-    assert '["Your Likes", "Your Services", "How It Works", "Privacy"]' in src and "Tap a bar for its method" in src
+    assert '["Your Likes", "Your Services", "How It Works", "Privacy"]' in src and "Tap a bar to see how" in src
     assert "Learning from" not in src and "add_like_tile" not in src and "Edit Your Answers & Likes" in src
     assert '"models": models_html + methodology_html' in src
 
@@ -443,7 +443,7 @@ def test_final5_honesty_and_consistency():
     same pill row; a Seen "Loved it" becomes a like; Your Money compares value only across priced services."""
     src = _app_src()
     assert "_fu = _fans_usable()" in src and "Like one older favorite" in src
-    assert "price_line(cand)" in src and "len(adds[n]) >= 5" in src
+    assert "price_line(cand)" not in src and "len(adds[n]) >= 5" in src
     cards = (ROOT / "src" / "ui" / "cards.py").read_text()
     assert '"TMDB {' not in cards and "Viewers {" in cards
     assert "[3.35, 0.90]" in (ROOT / "src" / "ui" / "shows.py").read_text()
@@ -457,7 +457,7 @@ def test_new_release_bridge_and_matching_popups():
     assert "_nr.nearest(m, 2)" in acts and '"_cf_index"' in acts
     assert 'movie.get("_cf_index") is not None' in (ROOT / "src" / "cf_model.py").read_text()
     shows = (ROOT / "src" / "ui" / "shows.py").read_text()
-    assert "why-models-label" in shows and "why-hint" in shows and "why-model-count" in shows
+    assert "why-models-label" in shows and "why-tap" in shows and "why-model-count" in shows
     from src.service_prices import from_price
     assert from_price("Netflix") == 8.99 and from_price("Free with Ads") is None
 
@@ -483,7 +483,7 @@ def test_your_services_combined_page():
     """Facts first (posters + plain phrases, no counts), one service you don't have with a Why, recent releases,
     a picker when no services are chosen, and no switching or savings advice; one heading style across Profile."""
     src = _app_src()
-    for s in ("On Your Services", "Also Has Your Top Picks", "New For You", "How This Works",
+    for s in ("On Your Services", "Also Has Your Top Picks", "New For You", "How Your Services Works",
               "Most of your top picks", "Plenty of your top picks", "Where Your Top Picks Stream",
               "ranked by your taste, never by who pays"):
         assert s in src, s

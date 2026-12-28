@@ -109,3 +109,15 @@ def test_length_search_looks_deeper_and_says_why_when_empty():
     assert "for end in (cap, cap * 3, cap * 6):" in src           # under 90 minutes scans up to 480 candidates
     assert "Nothing in your matches is that short." in src and "Nothing in your matches is that long." in src
     assert "_asked = _asked_genre_scores()" in src                 # both-genre order survives slot replacements
+
+
+def test_launch_d_showroom_and_profile_rules():
+    src = (ROOT / "app.py").read_text()
+    assert "MAX_SEARCH_PARTS = 3" in src and "Up to 3 at a time." in src           # mood bar: three parts at most
+    assert 'unverified = {"violent": {"Action", "Thriller"}' in src               # no fan tags: don't vouch for it
+    assert "500 if (_spec_t.get(\"max\") or _spec_t.get(\"min\")) else 150" in src  # time limits pull a deeper pool
+    assert "sf_prices_wrap" not in src and "How Your Services Works" in src         # prices gone; explanation moved
+    assert 'key="imp_row"' in src and 'key="privacy_cancel"' in src
+    css = (ROOT / "src" / "ui" / "styles.css").read_text()
+    assert "grid-template-columns:16px minmax(180px,280px) minmax(0,1fr)" in css   # How It Works: three columns
+    assert '[class*="st-key-svc_tile_"] div.stButton > button{width:100% !important;height:100% !important;' in css

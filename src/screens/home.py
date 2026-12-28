@@ -70,10 +70,11 @@ def render_home(ctx):
 
     # Minimal, wabi-sabi: the problem in one quiet line, the promise, one sentence, the button, one proof line.
     # Every number is read from the result files.
-    st.markdown('<div class="hero-title">Your next favorite movie,<br>on any service.</div>'
-                '<div class="home-problem">US viewers spend 12 minutes deciding what to watch.</div>'
-                '<div class="hero-subtitle">iCinema ranks movies across every streaming app by how likely you are to love them, '
-                'and shows which of your services carry them, so you get more from what you already pay for.</div>',
+    # Headline = the promise (always, the next one). Subtitle = the problem, then how, in two short sentences
+    # (US viewers spend about 12 minutes choosing; Gracenote, 2026).
+    st.markdown('<div class="hero-title">Always know<br>what to watch next.</div>'
+                '<div class="hero-subtitle">Skip the 12-minute scroll. iCinema learns what you love and finds your '
+                'best match across every streaming service you have.</div>',
                 unsafe_allow_html=True)
     st.button("Start Personalizing →", type="primary", key="start_personalizing", on_click=ctx["go"], args=("shelf",))
     st.markdown('<div class="home-free">' + "".join(f'<span class="home-free-pill">{t}</span>'

@@ -55,32 +55,35 @@ def movie_thumb(movie, poster_url=None, compact=False, library_mode=None, landsc
 
 
 def _render_profile_likes():
-    """Your likes, editable from the Showroom: small posters with ×, and a way to add more."""
+    """Your likes as tall posters, the same style as "Starting from" on the page before the Showroom, each with
+    its own ×, and the count as the same pill."""
     ss = st.session_state
     liked = [t for t in (ss.get("selection_order") or []) if t in ss.likes] + sorted(set(ss.likes) - set(ss.get("selection_order") or []))
+    n = len(liked)
     st.markdown(f'<div class="pf-title profile-likes-title">Your Likes</div>'
-                f'<div class="profile-likes-copy">{len(liked)} movie{"s" if len(liked) != 1 else ""}. Every pick starts from these, and your 3 most recent shape “What you liked last.”</div>',
+                f'<div class="profile-likes-copy">Every pick starts from these. Your 3 most recent count the most.</div>',
                 unsafe_allow_html=True)
     if liked:
         ms = [get_movie(t, ss.external_movies) or {"title": t} for t in liked]
-        keys = tuple((m["title"], int(m.get("year") or 0), int(m.get("tmdb_id") or 0)) for m in ms)
-        art = get_landscape_batch(keys) if keys else {}
-        with st.container(key="profile_likes"):
-            cols = st.columns(6, gap="small")
+        need = tuple((m["title"], int(m.get("year") or 0)) for m in ms if not str(m.get("poster_url") or "").startswith("https://"))
+        try:
+            fetched = get_poster_batch(need) if need else {}
+        except Exception:
+            fetched = {}
+        with st.container(key="likes_posters"):
+            cols = st.columns(8, gap="small")
             for i, t in enumerate(liked):
                 m = ms[i]
-                u = (art.get(f"tmdb:{int(m.get('tmdb_id') or 0)}") or art.get(f"{t} ({int(m.get('year') or 0)})")
-                     or m.get("backdrop_url") or art.get(t) or m.get("poster_url"))
-                with cols[i % 6]:
-                    with st.container(key=f"selection_card_p{i}"):
-                        # Same wide art and title treatment as a Showroom card, small, with no caption below.
-                        # Plain image at full tile width (the shared card wrapper kept its small fixed size here).
-                        st.markdown(f'<div class="plike-art"><img class="plike-img" src="{html.escape(str(u or ""), quote=True)}" '
-                                    f'alt="{html.escape(t)}"></div>' if str(u or "").startswith("https://") else
-                                    f'<div class="plike-art plike-blank">{html.escape(t[:30])}</div>', unsafe_allow_html=True)
-                        if len(liked) > 1:   # × is always visible; the last like stays so picks have a start
-                            st.button("×", key=f"remove_selection_p{i}",
+                u = str(m.get("poster_url") or fetched.get(t) or "")
+                with cols[i % 8]:
+                    with st.container(key=f"like_poster_{i}"):
+                        st.markdown(f'<img class="plike-poster" src="{html.escape(u, quote=True)}" alt="{html.escape(t)}" '
+                                    f'title="{html.escape(t)}">' if u.startswith("https://") else
+                                    f'<div class="plike-poster plike-none">{html.escape(t[:24])}</div>', unsafe_allow_html=True)
+                        if n > 1:   # the last like stays, so picks always have a start
+                            st.button("×", key=f"remove_selection_p{i}", help=f"Remove {t}",
                                       on_click=_remove_like_from_profile, args=(t,))
+        st.markdown(f'<span class="sel-count">{n} movie{"s" if n != 1 else ""} you like</span>', unsafe_allow_html=True)
 
 
 def _render_more_choices():

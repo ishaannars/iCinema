@@ -1052,19 +1052,22 @@ def render_shelf_fragment():
     with st.container(key="step1_letterboxd"):
         # One settings-style row, the same shape as the Privacy rows: a title, one line of why, and its
         # control on the right. The steps and the file picker open on tap, so the page stays calm.
-        with st.container(key="import_card"):
-            # Everything centered on one axis: title, one line, the button; the uploader opens in place.
-            st.markdown('<div class="imp-label">Import From Letterboxd or IMDb</div>'
-                        '<div class="imp-note">Add every movie you’ve rated in one step.</div>', unsafe_allow_html=True)
+        with st.container(key="imp_row"):
+            # One settings-style row: the title and one line on the left, the Import pill on the right.
+            # The steps and the file picker open underneath on tap.
             _open = bool(st.session_state.get("_imp_open"))
-            with st.container(key="import_link"):
-                st.button("Close" if _open else "Import", key="import_btn",
+            t_col, b_col = st.columns([5, 1.2], gap="small", vertical_alignment="center")
+            with t_col:
+                st.markdown('<div class="imp-x-label">Import From Letterboxd or IMDb</div>'
+                            '<div class="imp-x-note">Every movie you rated 4 stars or more becomes a like, in one step.</div>',
+                            unsafe_allow_html=True)
+            with b_col:
+                st.button("Close" if _open else "Import", key="imp_go", use_container_width=True,
                           on_click=lambda: st.session_state.update(_imp_open=not st.session_state.get("_imp_open")))
             if _open:
-                st.markdown('<div class="imp-pop-row"><span>Letterboxd</span>Export your data from Settings, then upload the ZIP.</div>'
-                            '<div class="imp-pop-row"><span>IMDb</span>Export Your Ratings, then upload the CSV.</div>'
-                            '<div class="imp-pop-note">Movies you rated highly become likes. Your file stays in this browser.</div>',
-                            unsafe_allow_html=True)
+                st.markdown('<div class="imp-x-steps"><div><b>Letterboxd</b>Settings, then Data, then Export. Upload the ZIP.</div>'
+                            '<div><b>IMDb</b>Your Ratings, then Export. Upload the CSV.</div></div>'
+                            '<div class="imp-x-fine">Your file stays in this browser.</div>', unsafe_allow_html=True)
                 st.file_uploader("Letterboxd export (ZIP or ratings.csv) or IMDb ratings.csv", type=["zip", "csv"],
                                  key="lb_upload", label_visibility="collapsed", on_change=import_letterboxd)
         _imp = st.session_state.get("import_summary")
@@ -1122,7 +1125,9 @@ def render_shelf_fragment():
             if chosen_count and not _fans_usable():
                 st.markdown('<div class="selection-hint step1-hint">Your likes are all new releases, so the fan models can’t learn from them yet. '
                             'Like one older favorite for sharper picks.</div>', unsafe_allow_html=True)
-            st.markdown(f'<div class="step1-count">{"Like at least one movie to continue." if chosen_count == 0 else f"{chosen_count} movie" + ("s" if chosen_count != 1 else "") + " liked"}</div>',
+            # The count as the same pill as "4 movies you like" on the next page.
+            st.markdown('<div class="step1-count">Like at least one movie to continue.</div>' if chosen_count == 0 else
+                        f'<span class="sel-count">{chosen_count} movie{"s" if chosen_count != 1 else ""} you like</span>',
                         unsafe_allow_html=True)
 
 
@@ -1400,7 +1405,11 @@ def _avoid_filter(items, spec):
             return False
         i = _ix(m)
         if i is None or sc is None:
-            return not (_genres(m) & rough_genres)
+            # No fan tags to check (new releases like Badland Hunters): don't vouch for it. Under "nothing too
+            # violent", Action and Thriller with no fan evidence leave too, rather than slip through untested.
+            unverified = {"violent": {"Action", "Thriller"}, "gory": {"Action"}, "scary": {"Thriller"}}
+            risky = rough_genres | set().union(*(unverified.get(w, set()) for w in words))
+            return not (_genres(m) & risky)
         if cut is not None and sc[i] >= cut:
             return False
         return not (sc[i] > 0 and _genres(m) & rough_genres)
@@ -1823,6 +1832,25 @@ def _fans_reason(movie=None):
     return {"label": f"Loved by fans of “{src['title']}”", "text": text, "rank": rank}
 
 
+MAX_SEARCH_PARTS = 3
+
+
+def _search_parts(query):
+    """How many separate things a search asks for: each mood preset, any other typed words (one part), a movie,
+    each "not …", and each time limit. Three at most, so every pick can honestly match all of them."""
+    from src.ui.mood_time import parse
+    sp = parse(query or "")
+    words = (sp.get("mood") or "").split()
+    n = 0
+    for _, t in _MOOD_PRESETS:
+        if t and not t.startswith(("under", "like ", "not ")) and set(t.split()) <= set(words):
+            n += 1
+            words = [w for w in words if w not in set(t.split())]
+    n += 1 if words else 0
+    n += (1 if sp.get("like") else 0) + len(sp.get("avoid") or []) + sum(1 for k in ("max", "min", "episodes") if sp.get(k))
+    return n
+
+
 def _toggle_preset(text):
     """Tap a starting point to add it to the search; tap it again to take it out. Other parts stay."""
     from src.ui.mood_time import parse, compose
@@ -1887,12 +1915,15 @@ def render_mood_suggestions():
             with tok:
                 st.button(label, key=f"mood_edit_{i}", on_click=_edit_token, args=(rest, edit))
                 st.button("×", key=f"mood_chip_{i}", on_click=_set_mood_live, args=(rest,))
+        _full = _search_parts(_mood_text()) >= MAX_SEARCH_PARTS
         for i, (label, text) in enumerate(opts):
             on = _preset_active(text, spec)
-            tip = ("Removes Horror, War, and Crime, and movies fans tag as violent. It filters by genre and fans' tags, "
-                   "so a violent scene can still slip through.") if text == "not violent" else None
+            tip = ("Removes Horror, War, Crime, and movies fans tag as violent. New movies without fan tags leave "
+                   "too if they're Action or Thriller.") if text == "not violent" else None
             st.button(label, key=f"mood_suggest_{'on_' if on else ''}{i}" if on else f"Add {label}", on_click=_toggle_preset,
-                      args=(text,), help=tip)
+                      args=(text,), help=tip, disabled=(_full and not on))
+    if _search_parts(_mood_text()) >= MAX_SEARCH_PARTS:
+        st.markdown('<div class="search-limit">Up to 3 at a time. Remove one to add another.</div>', unsafe_allow_html=True)
     _spx = _mood_spec()
     mood = _spx["mood"]
     if mood and scores(mood) is None and not _spx.get("lookup"):
@@ -2022,8 +2053,8 @@ def _render_live_suggestions(typed):
         st.button(f"Search “{typed[:60]}”", key="live_search_go", type="primary", on_click=_commit_search, args=(typed,))
     if not hits:
         return
-    st.markdown('<div class="live-hits-label">Movies</div><div class="live-hits-hint">Tap one to save it, mark it seen, '
-                'or adjust your Showroom around it.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="live-hits-label">Movies</div><div class="live-hits-hint">Tap one for options.</div>',
+                unsafe_allow_html=True)
     pick = st.session_state.get("search_pick") or {}
     _render_search_tiles(hits[:4], "live_hit", lambda m: (m,), _pick_search_movie,
                          selected_id=pick.get("tmdb_id") if pick else None)
@@ -2038,13 +2069,13 @@ def _render_live_suggestions(typed):
                         + (f' <span>{int(pick["year"])}</span>' if pick.get("year") else "") + '</div></div>', unsafe_allow_html=True)
             c1, c2, c3 = st.columns(3, gap="small")
             with c1:
-                st.button("Saved" if saved else "Save to Watch", key="pick_save", use_container_width=True,
+                st.button("Saved" if saved else "Save", key="pick_save", use_container_width=True,
                           disabled=saved, on_click=save_movie, args=(t, pick))
             with c2:
-                st.button("Seen" if seen else "I’ve Seen It", key="pick_seen", use_container_width=True,
+                st.button("Seen" if seen else "Seen It", key="pick_seen", use_container_width=True,
                           disabled=seen, on_click=mark_movie_seen, args=(t, pick))
             with c3:
-                st.button("Adjust My Showroom", key="pick_adjust", type="primary", use_container_width=True,
+                st.button("More Like This", key="pick_adjust", type="primary", use_container_width=True,
                           on_click=_commit_exact,
                           args=("like " + (f'{t} ({pick["year"]})' if pick.get("year") else t), pick))
 
@@ -2281,15 +2312,16 @@ def why_popup_html(payload, movie, reasons, live_rating, availability, match, ro
     return (f'<div class="why-pop-kicker">Why it’s here{html.escape(kind_tag)}</div>'
             f'<div class="why-pop-head">{html.escape(odds)}</div>'
             + (f'<div class="why-lead">{html.escape(lead_line)}</div>' if lead_line else "")
-            + (f'<div class="why-models-label">What decided this pick</div><div class="why-models">{models}</div>' if models else "")
+            + (f'<div class="why-models-label">What decided this pick<span class="why-tap">Tap a bar to see how</span></div>'
+               f'<div class="why-models">{models}</div>' if models else "")
             + (f'<div class="why-extra" style="display:none"><strong>{html.escape(extra[0])}</strong>'
                + (f' · {html.escape(extra[1])}' if extra[1] else "") + '</div>' if extra else "")
             + f'<details class="why-more-d"><summary>'
-            + f'{len(_ids) - 1} model{"s" if len(_ids) != 2 else ""} picked it · 1 set your odds · {len(_ids)} of {MODELS_TOTAL} ›</summary>'
-            + f'<div class="why-out-head">{len(_ids)} models shaped this pick. The other {MODELS_TOTAL - len(_ids)} do other jobs:</div>'
+            + (f'{len(_ids) - 1} model{"s" if len(_ids) != 2 else ""} chose it. One more turned that into your chance. ›'
+               if len(_ids) > 1 else "How your chance is set ›") + '</summary>'
+            + f'<div class="why-out-head">{len(_ids)} of iCinema’s {MODELS_TOTAL} models worked on this pick. The others do other jobs:</div>'
             + "".join(f'<div class="why-out"><span>{html.escape(k)}</span>{html.escape(v)}</div>' for k, v in _sat_out(_ids, payload))
-            + '</details>'
-            + '<div class="why-hint">Tap a bar for its method</div>')
+            + '</details>')
 
 
 def why_this_movie(reasons, rows, payload, movie, availability, fans_reason=None, limit=3):
@@ -2572,11 +2604,10 @@ def _render_services_picker(services):
                 on = name in services
                 short = _SERVICE_SHORT.get(name, name)
                 imgs = [u for u in (logos.get(name) or []) if str(u).startswith("https://")][:3]
-                art = ("".join(f'<img src="{html.escape(u, quote=True)}" alt="">' for u in imgs) if imgs
-                       else f'<span class="svc-word">{html.escape(short)}</span>')
+                art = "".join(f'<img src="{html.escape(u, quote=True)}" alt="">' for u in imgs[:1])
                 with st.container(key=f"svc_tile_{'on_' if on else ''}{i}"):
-                    st.markdown(f'<div class="svc-art{" multi" if len(imgs) > 1 else ""}">{art}</div>'
-                                f'<div class="svc-name">{html.escape(short)}</div>', unsafe_allow_html=True)
+                    st.markdown(f'<div class="svc-row"><span class="svc-art">{art if imgs else ""}</span>'
+                                f'<span class="svc-name">{html.escape(short)}</span></div>', unsafe_allow_html=True)
                     st.button(short, key=f"svc_btn_{i}", use_container_width=True,
                               on_click=toggle_streaming_service, args=(name,))
         if services:
@@ -2633,12 +2664,12 @@ def render_tonight_pick_fragment():
     if _src:
         base = f"Your best match like {_src['title']}"
     elif _state == "mood" and _words:
-        base = f"Your best match for {_words}"
+        base = f"Your best match · {_words}"
     else:
         base = SEARCH_RULE["none"]["tonight"]
     if services:
         shown = ", ".join(_SERVICE_SHORT.get(x, x) for x in services[:2]) + (f" +{len(services) - 2}" if len(services) > 2 else "")
-        note = (f"{base} on {shown}" if fits else
+        note = (f"{base} · on your services" if fits else
                 (f"Nothing {'like ' + _src['title'] if _src else 'in your top matches'} streams on {shown} right now, "
                  "so here’s the best overall") if ordered else base)
     else:
@@ -2738,8 +2769,8 @@ def render_tonight_pick_fragment():
 
     _love = love_line(_love_pct(payload))
     _love_short = _love.replace("If you watch it: about ", "About ").replace(" chance you'll love it", " chance you’ll love it") if _love else ""
-    tonight_badge = (("Best on your services · " if services and title in fits else "")
-                     + (_love_short or fit_head(payload, match)))
+    # The chance alone: "On your services: Netflix" right under it already says where it streams.
+    tonight_badge = _love_short or fit_head(payload, match)
     with st.container(key=f"tonight_hero_{title}"):
         poster_col, info_col = st.columns([1, 6.2], gap="medium")
         with poster_col:
@@ -3042,6 +3073,18 @@ def _render_service_fit():
             f'<img src="{html.escape(u, quote=True)}" alt="{html.escape(t)}" title="{html.escape(t)}">' for t, u in imgs)
             + '</div>')
 
+    from src.watch_providers import service_logos as _svc_logos
+    try:
+        _logos = _svc_logos() or {}
+    except Exception:
+        _logos = {}
+
+    def svc_label(n):
+        """The service's own logo with its name, the same pill as Home's "Works with" row."""
+        u = next((x for x in (_logos.get(n) or []) if str(x).startswith("https://")), "")
+        img = f'<img src="{html.escape(u, quote=True)}" alt="">' if u else ""
+        return f'<span class="sf-svc">{img}<span>{html.escape(short(n))}</span></span>'
+
     def price_line(n):
         own = (ss.get("sf_prices") or {}).get(n)
         if own is not None:
@@ -3084,7 +3127,7 @@ def _render_service_fit():
             with st.container(key=f"sf_svc_{i}"):
                 c1, c2, c3, c4 = st.columns([1.3, 2.6, 2.6, 1.1], vertical_alignment="center")
                 with c1:
-                    st.markdown(f'<span class="sf-name">{html.escape(short(n))}</span>', unsafe_allow_html=True)
+                    st.markdown(svc_label(n), unsafe_allow_html=True)
                 with c2:
                     st.markdown(posters(on_set[n]), unsafe_allow_html=True)
                 with c3:
@@ -3108,7 +3151,7 @@ def _render_service_fit():
                 with st.container(key=f"sf_svc_{i}"):
                     c1, c2, c3, c4 = st.columns([1.3, 2.6, 2.6, 1.1], vertical_alignment="center")
                     with c1:
-                        st.markdown(f'<span class="sf-name">{html.escape(short(n))}</span>', unsafe_allow_html=True)
+                        st.markdown(svc_label(n), unsafe_allow_html=True)
                     with c2:
                         st.markdown(posters(on_set[n]), unsafe_allow_html=True)
                     with c3:
@@ -3138,14 +3181,13 @@ def _render_service_fit():
         sure = "Clear choice" if (not second or add_w[cand] >= 1.5 * add_w[second]) else "Close call"
         st.markdown('<div class="sf-k">Also Has Your Top Picks</div>', unsafe_allow_html=True)
         with st.container(key="sf_cand"):
-            st.markdown(f'<div class="sf-cand-head"><span class="sf-name">{html.escape(short(cand))}</span>'
-                        f'<span class="sf-reason">{html.escape(reason)}</span></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="sf-cand-head">{svc_label(cand)}'
+                        f'<span class="sf-reason">{html.escape(reason.lstrip(" ·"))}</span></div>', unsafe_allow_html=True)
             c1, c2 = st.columns([2.6, 3.0], vertical_alignment="center")
             with c1:
                 st.markdown(posters(adds[cand]), unsafe_allow_html=True)
             with c2:
-                st.markdown(f'<span class="sf-phrase">{amount}</span><span class="sf-price">{html.escape(price_line(cand))}</span>',
-                            unsafe_allow_html=True)
+                st.markdown(f'<span class="sf-phrase">{amount}</span>', unsafe_allow_html=True)
             with st.container(key="sf_cand_actions", horizontal=True, gap="small"):
                 see_all(cand, adds[cand], "sf_all_cand")
                 with st.container(key="sf_why_cand"):
@@ -3182,42 +3224,15 @@ def _render_service_fit():
                 st.markdown(f'<span class="sf-phrase">Recent releases on {html.escape(" and ".join(short(m) for m in mine[:2]))}'
                             f'{" and more" if len(mine) > 2 else ""}</span>', unsafe_allow_html=True)
 
-    # Controls: the services switch, prices, and how this works.
+    # Controls: the services switch (prices left this page; how it works lives in How It Works).
     with st.container(key="sf_controls", horizontal=True, gap="small"):
         if mine:
             with st.container(key="sf_only_mine"):
                 st.toggle("Only show movies on my services", value=bool(ss.get("only_mine")), key="only_mine_profile",
                           on_change=lambda: ss.update(only_mine=bool(ss.get("only_mine_profile"))))
-        with st.container(key="sf_prices_wrap"):
-            with st.popover(f"Prices: {'With ads' if ads else 'No ads'}"):
-                st.radio("Show list prices for", ["No ads", "With ads"], index=1 if ads else 0, horizontal=True,
-                         key="sf_tier_pick",
-                         on_change=lambda: ss.update(sf_tier="ads" if ss.get("sf_tier_pick") == "With ads" else "noads"))
-                st.markdown('<div class="rs-line">Your own price, if you enter one, always wins. Enter 0 if a service '
-                            'comes with another plan.</div>', unsafe_allow_html=True)
-                own = dict(ss.get("sf_prices") or {})
-                for n in mine:
-                    v = st.number_input(short(n), min_value=0.0, max_value=200.0, step=1.0, format="%.2f",
-                                        value=(float(own[n]) if own.get(n) is not None else None),
-                                        placeholder=f"from {from_price(n, ads):.2f}" if from_price(n, ads) else "",
-                                        key=f"sf_price_{n}")
-                    own[n] = v
-                ss.sf_prices = {k: v for k, v in own.items() if v is not None}
-        with st.container(key="sf_how"):
-            with st.popover("How This Works"):
-                st.markdown('<div class="rs-title">How this works</div>'
-                            '<div class="rs-line">Top picks are the movies iCinema ranks highest for you, from your usual '
-                            'picks (never a search). Saved movies count twice and come first.</div>'
-                            '<div class="rs-line">Phrases compare services: the one with the most of your top picks gets '
-                            '“Most,” half as many or more gets “Plenty,” fewer gets “A few.”</div>'
-                            '<div class="rs-line">A service you don’t have appears only with 5 or more of your top picks '
-                            'not on your services.</div>'
-                            f'<div class="rs-line">Where movies stream: JustWatch via TMDB'
-                            + (f', catalogs from {_six.built()}' if _six.available() else "") + f'. List prices: {AS_OF}.</div>',
-                            unsafe_allow_html=True)
     st.markdown('<div class="sf-foot">Top picks are the movies iCinema ranks highest for you, '
-                'ranked by your taste, never by who pays. This page covers movies only, in the US.<br>'
-                f'Where they stream: JustWatch via TMDB. List prices: {AS_OF}.</div>', unsafe_allow_html=True)
+                'ranked by your taste, never by who pays. It covers movies only, in the US. '
+                'Where they stream: JustWatch via TMDB.</div>', unsafe_allow_html=True)
 
 
 @st.fragment
@@ -3240,6 +3255,17 @@ def render_profile_tab():
                           use_container_width=True, on_click=_set_profile_section, args=(_name,))
     if _sec in ("Your Likes", "How It Works"):
         render_live_profile({"Your Likes": "taste", "How It Works": "models"}[_sec])
+        if _sec == "How It Works":
+            from src import service_index as _six2
+            st.markdown('<div class="pf-section"><div class="pf-title">How Your Services Works</div>'
+                        '<div class="pf-sub">Top picks are the movies iCinema ranks highest for you, from your usual picks '
+                        '(never a search). Saved movies count twice and come first.</div>'
+                        '<div class="pf-sub">The service with the most of your top picks gets “Most,” half as many or more '
+                        'gets “Plenty,” and fewer gets “A few.” A service you don’t have appears only with 5 or more of '
+                        'your top picks.</div>'
+                        '<div class="pf-sub">Where movies stream: JustWatch via TMDB'
+                        + (f', catalogs from {_six2.built()}' if _six2.available() else "") + '.</div></div>',
+                        unsafe_allow_html=True)
     if _sec == "Your Services":
         _render_service_fit()
     if _sec == "Your Likes":
@@ -3279,27 +3305,30 @@ def render_profile_tab():
                     st.code(f"https://{_host}/?p={_encode_profile_link(profile_snapshot())}", language=None, wrap_lines=True)
             st.markdown('<div class="pc-hr"></div>', unsafe_allow_html=True)
             with st.container(key="privacy_row_reset"):
-                txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
-                with txt:
-                    st.markdown('<div class="pc-label pc-danger">Reset Profile</div>', unsafe_allow_html=True)
-                with ctl:
-                    with st.container(key="privacy_reset"):
-                        st.button("Reset", key="privacy_reset_btn", use_container_width=True,
-                                  on_click=lambda: st.session_state.update(_pv_reset=True))
-            if st.session_state.get("_pv_reset"):
-                # Destructive, so it asks once more, in place, before clearing anything.
-                with st.container(key="privacy_reset_box"):
-                    st.markdown('<div class="pc-note">Clear your likes, saves, Seen, and answers in this browser?</div>',
-                                unsafe_allow_html=True)
-                    a, b, _sp = st.columns([1, 1, 3], gap="small")
-                    with a:
-                        if st.button("Yes, Reset", key="reset_profile_tab", use_container_width=True):
-                            st.session_state._pv_reset = False
-                            reset_profile_state()
-                            st.rerun(scope="app")
-                    with b:
-                        st.button("Cancel", key="privacy_reset_cancel", use_container_width=True,
-                                  on_click=lambda: st.session_state.update(_pv_reset=False))
+                if not st.session_state.get("_pv_reset"):
+                    txt, ctl = st.columns([5, 1.3], vertical_alignment="center")
+                    with txt:
+                        st.markdown('<div class="pc-label">Reset Profile</div>', unsafe_allow_html=True)
+                    with ctl:
+                        with st.container(key="privacy_reset"):
+                            st.button("Reset", key="privacy_reset_btn", use_container_width=True,
+                                      on_click=lambda: st.session_state.update(_pv_reset=True))
+                else:
+                    # Destructive, so it asks once more, in the same row, before clearing anything.
+                    txt, c1, c2 = st.columns([3.8, 1.3, 1.3], gap="small", vertical_alignment="center")
+                    with txt:
+                        st.markdown('<div class="pc-label">Clear your likes, saves, Seen, and answers?</div>',
+                                    unsafe_allow_html=True)
+                    with c1:
+                        with st.container(key="privacy_cancel"):
+                            st.button("Cancel", key="privacy_reset_cancel", use_container_width=True,
+                                      on_click=lambda: st.session_state.update(_pv_reset=False))
+                    with c2:
+                        with st.container(key="privacy_reset"):
+                            if st.button("Yes, Reset", key="reset_profile_tab", use_container_width=True):
+                                st.session_state._pv_reset = False
+                                reset_profile_state()
+                                st.rerun(scope="app")
         st.markdown('<div class="pc-footer">iCinema never sells personal information. Everything stays in this browser. No account, nothing personal. Usage counts are visits '
                     'and saves with a random ID, never titles, names, email, or location. The link carries your likes, saves, '
                     'and answers, so keep it to yourself.</div>', unsafe_allow_html=True)
@@ -3388,7 +3417,10 @@ def _render_showroom(p):
             # searched genre only when fans tag it that way (before, every pulled-in movie was labeled with it).
             _asked = [g for g in GENRES if re.search(rf"\b{re.escape(g.casefold())}\b", _mq.casefold())]
             _gsc = {g: _gs(g) for g in _asked}
-            for _r in _mood_rows(_mq, 150):
+            # With a time limit, pull more of the mood's movies: "action under 90 minutes" found none among the
+            # 150 closest (most popular action movies run longer). The runtime check stops once 8 fit.
+            _spec_t = _mood_spec()
+            for _r in _mood_rows(_mq, 500 if (_spec_t.get("max") or _spec_t.get("min")) else 150):
                 _m = _movie_at(_r)
                 _tagged = [g for g in _asked if _gsc[g] is not None and float(_gsc[g][_r]) > 0]
                 if _m and _tagged:
