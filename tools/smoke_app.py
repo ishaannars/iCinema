@@ -21,6 +21,9 @@ APP = str(ROOT / "app.py")
 
 def check(at, step):
     errs = [str(e.value)[:300] for e in at.exception]
+    # A caught error shows the viewer "This part didn't load"; that is a failure too.
+    if any('class="friendly-error"' in str(m.value) for m in at.markdown):
+        errs.append("a section showed 'This part didn't load' (see the iCinema error above)")
     print(f"{step:<28} {'OK' if not errs else 'ERROR: ' + ' | '.join(errs)}")
     return not errs
 

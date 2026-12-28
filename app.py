@@ -191,6 +191,17 @@ if _incoming and st.session_state.get("_link_handled") != _incoming:
                 st.query_params.clear()
                 st.rerun()
 
+# A shared pick (?m=TMDB id&t=title&y=year): shown on Home as "Shared with you", counted once with no ID.
+_sm, _st = st.query_params.get("m"), st.query_params.get("t")
+if _sm and _st and str(_sm).isdigit() and st.session_state.get("_shared_seen") != _sm:
+    st.session_state._shared_seen = _sm
+    st.session_state.shared_pick = {"tmdb_id": int(_sm), "title": str(_st)[:80],
+                                    "year": int(st.query_params.get("y") or 0) if str(st.query_params.get("y") or "0").isdigit() else 0}
+    try:
+        __import__("src.telemetry", fromlist=["count"]).count(st.session_state, "shared_link_opened")
+    except Exception:
+        pass
+
 # Profile-changing actions queue a snapshot, but we deliberately do NOT mount
 # the browser-storage component before the destination page renders. Mounting
 # that component at the top of a page transition can briefly expose its iframe
@@ -1835,6 +1846,15 @@ def _fans_reason(movie=None):
 MAX_SEARCH_PARTS = 3
 
 
+def _hbox(key):
+    """A row container. Streamlit older than 1.50 (some local installs) has no horizontal=True; fall back to a
+    plain container there, and CSS lays its children out in a row."""
+    try:
+        return st.container(key=key, horizontal=True, gap="small")
+    except TypeError:
+        return st.container(key=key)
+
+
 def _search_parts(query):
     """How many separate things a search asks for: each mood preset, any other typed words (one part), a movie,
     each "not …", and each time limit. Three at most, so every pick can honestly match all of them."""
@@ -2414,19 +2434,6 @@ def render_showroom_card_fragment(row_name, row_index, slot_index):
 
     undo_title = (st.session_state.get("showroom_undo") or {}).get(slot_key)
     ask_title = (st.session_state.get("showroom_rate_ask") or {}).get(slot_key)
-    if ask_title and not undo_title:
-        try:
-            _ask_box = st.container(key=f"card_rate_{row_index}_{slot_index}", horizontal=True, gap="small")
-        except TypeError:
-            _ask_box = st.container(key=f"card_rate_{row_index}_{slot_index}")
-        with _ask_box:
-            st.markdown(f'<div class="rate-ask">Liked {html.escape(ask_title[:22])}?</div>', unsafe_allow_html=True)
-            st.button(":material/thumb_up:", key=f"rate_up_{row_index}_{slot_index}", help="Liked it",
-                      on_click=_answer_seen, args=(slot_key, ask_title, 1))
-            st.button(":material/thumb_down:", key=f"rate_down_{row_index}_{slot_index}", help="Didn't like it",
-                      on_click=_answer_seen, args=(slot_key, ask_title, -1))
-            st.button(":material/close:", key=f"rate_x_{row_index}_{slot_index}", help="Not now",
-                      on_click=_answer_seen, args=(slot_key, ask_title, 0))
     with st.container(key=f"showroom_controls_{row_index}_{slot_index}_{title}"):
         # One action row: odds and Skip, plus Undo right after a Skip (no floating buttons on the art).
         if undo_title:
@@ -2518,6 +2525,20 @@ def render_showroom_card_fragment(row_name, row_index, slot_index):
     # Save / Seen live inside the card too, so every tap on a card reruns only that card. The Saved and
     # Seen tabs pick the change up when you open them (version check in src/scroll_keeper_component).
     render_card_actions(row_name, row_index, slot_index)
+    # "Liked it?" sits at the bottom of the card, so it never pushes this card's controls below its neighbors'.
+    if ask_title and not undo_title:
+        try:
+            _ask_box = st.container(key=f"card_rate_{row_index}_{slot_index}", horizontal=True, gap="small")
+        except TypeError:
+            _ask_box = st.container(key=f"card_rate_{row_index}_{slot_index}")
+        with _ask_box:
+            st.markdown(f'<div class="rate-ask">Liked {html.escape(ask_title[:22])}?</div>', unsafe_allow_html=True)
+            st.button(":material/thumb_up:", key=f"rate_up_{row_index}_{slot_index}", help="Liked it",
+                      on_click=_answer_seen, args=(slot_key, ask_title, 1))
+            st.button(":material/thumb_down:", key=f"rate_down_{row_index}_{slot_index}", help="Didn't like it",
+                      on_click=_answer_seen, args=(slot_key, ask_title, -1))
+            st.button(":material/close:", key=f"rate_x_{row_index}_{slot_index}", help="Not now",
+                      on_click=_answer_seen, args=(slot_key, ask_title, 0))
     # Persist Skip / Save / Seen / Undo during this card-only rerun without creating a visible loader.
     persist_from_fragment()
     _ver_mark()
@@ -2809,6 +2830,21 @@ def render_tonight_pick_fragment():
                 with cols[2]:
                     st.button("Skip", key=f"tonight_skip_{title}", use_container_width=True,
                               on_click=tonight_skip, args=(title, movie))
+                with cols[4]:
+                    # Share: a friend opens iCinema with this movie, then gets their own picks after two quick steps.
+                    with st.container(key="tonight_share"):
+                        with st.popover("Share", use_container_width=True):
+                            _tm = int(movie.get("tmdb_id") or 0)
+                            _yr = int(movie.get("year") or 0)
+                            from urllib.parse import urlencode as _ue
+                            try:
+                                _h = st.context.headers.get("host") or "icinema.streamlit.app"
+                            except Exception:
+                                _h = "icinema.streamlit.app"
+                            _q = _ue({"m": _tm, "t": str(display_title)[:80], "y": _yr})
+                            st.markdown('<div class="rs-line">Send this to a friend. iCinema opens with this movie, '
+                                        'then builds their own picks in two quick steps.</div>', unsafe_allow_html=True)
+                            st.code(f"https://{_h}/?{_q}", language=None, wrap_lines=True)
                 with cols[3]:
                     if last_skip:
                         with st.container(key=f"undo_pop_tonight"):
@@ -3097,12 +3133,14 @@ def _render_service_fit():
     def see_all(n, titles, key):
         with st.container(key=key):
             with st.popover("See All"):
+                # Rank, not percent: the top picks' odds round to the same few numbers (70%, 70%, 70%), which reads
+                # as made up; their order is what the models are surest about.
                 rows = "".join(
                     f'<div class="sf-movie"><span>{html.escape(t)}</span><span class="sf-chance">'
-                    + ("Saved" if t in saved else f"{int((chance_of.get(t) or 0) * 100 // 5 * 5)}%") + '</span></div>'
-                    for t in titles[:10])
+                    + ("Saved" if t in saved else f"#{k}") + '</span></div>'
+                    for k, t in enumerate(titles[:10], start=1))
                 st.markdown(f'<div class="rs-title">Your top picks on {html.escape(short(n))}</div>' + rows
-                            + '<div class="rs-line">% = the models’ odds you’ll love it. Saved movies come first.</div>',
+                            + '<div class="rs-line">In the order iCinema ranks them for you. Saved movies come first.</div>',
                             unsafe_allow_html=True)
 
     st.markdown('<div class="pf-section sf-top"><div class="pf-title">Your Services</div>'
@@ -3138,7 +3176,7 @@ def _render_service_fit():
     else:
         # No services chosen yet: pick them right here, and still show where your top picks stream.
         st.markdown('<div class="sf-k">Which services do you pay for?</div>', unsafe_allow_html=True)
-        with st.container(key="sf_pick", horizontal=True, gap="small"):
+        with _hbox("sf_pick"):
             for j, n in enumerate(STREAMING_SERVICES):
                 st.button(short(n), key=f"sf_pick_{j}", on_click=_sf_toggle_service, args=(n,))
         leaders = sorted([n for n in names if score[n] > 0], key=lambda n: -score[n])[:3]
@@ -3188,7 +3226,7 @@ def _render_service_fit():
                 st.markdown(posters(adds[cand]), unsafe_allow_html=True)
             with c2:
                 st.markdown(f'<span class="sf-phrase">{amount}</span>', unsafe_allow_html=True)
-            with st.container(key="sf_cand_actions", horizontal=True, gap="small"):
+            with _hbox("sf_cand_actions"):
                 see_all(cand, adds[cand], "sf_all_cand")
                 with st.container(key="sf_why_cand"):
                     with st.popover("Why"):
@@ -3225,7 +3263,7 @@ def _render_service_fit():
                             f'{" and more" if len(mine) > 2 else ""}</span>', unsafe_allow_html=True)
 
     # Controls: the services switch (prices left this page; how it works lives in How It Works).
-    with st.container(key="sf_controls", horizontal=True, gap="small"):
+    with _hbox("sf_controls"):
         if mine:
             with st.container(key="sf_only_mine"):
                 st.toggle("Only show movies on my services", value=bool(ss.get("only_mine")), key="only_mine_profile",

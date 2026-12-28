@@ -121,3 +121,26 @@ def test_launch_d_showroom_and_profile_rules():
     css = (ROOT / "src" / "ui" / "styles.css").read_text()
     assert "grid-template-columns:16px minmax(180px,280px) minmax(0,1fr)" in css   # How It Works: three columns
     assert '[class*="st-key-svc_tile_"] div.stButton > button{width:100% !important;height:100% !important;' in css
+
+
+def test_no_bare_horizontal_containers():
+    """Older Streamlit (1.48, allowed by requirements) has no horizontal=True; every use goes through a fallback."""
+    import re
+    src = (ROOT / "app.py").read_text()
+    for m in re.finditer(r"st\.container\([^)]*horizontal=True", src):
+        before = src[max(0, m.start() - 200):m.start()]
+        assert "try:" in before, src[m.start() - 80:m.end()]
+
+
+def test_launch_d3_rank_and_prompt_position():
+    src = (ROOT / "app.py").read_text()
+    assert 'f"#{k}") + \'</span></div>\'' in src                     # See All: rank, not identical percents
+    card = src[src.index("def render_showroom_card_fragment"):src.index("def render_card_actions")]
+    assert card.index('key=f"showroom_controls_') < card.index('key=f"card_rate_')   # "Liked it?" below the controls
+
+
+def test_mission_and_reproducibility_are_consistent():
+    readme = (ROOT / "README.md").read_text()
+    assert "**Mission:**" in readme and "Always know what to watch next." in readme    # same promise as the app
+    assert (ROOT / "training" / "benchmark_ml20m.ipynb").exists()                      # anyone can rerun the test
+    assert not (ROOT / "LICENSE").exists() and "All rights reserved" in readme         # license opens after usage proof

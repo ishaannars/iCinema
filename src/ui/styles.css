@@ -6233,78 +6233,78 @@ div[data-testid="stPopoverBody"] .sf-chance{display:inline-flex;align-items:cent
 /* Shared pill: one height, one radius, one type size, label centered. */
 html body .sel-count{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid rgba(173,169,162,.28);
     border-radius:999px;font-family:var(--ui-font);font-size:.84rem;font-weight:600;color:var(--kinari);white-space:nowrap;margin:4px 0 0;}
-html body .st-key-mood_suggest_row button,
-html body [class*="st-key-mood_tok_"] button,
-html body .st-key-search_pick_card button,
-html body [class*="st-key-sf_all_"] button,
-html body .st-key-sf_why_cand button,
-html body .st-key-sf_notnow_btn button,
-html body .st-key-imp_go button,
-html body .st-key-privacy_link button,
-html body .st-key-privacy_reset button,
-html body .st-key-privacy_cancel button{
+[data-testid="stApp"][data-test-script-state] .st-key-mood_suggest_row button,
+[data-testid="stApp"][data-test-script-state] [class*="st-key-mood_tok_"] button,
+[data-testid="stApp"][data-test-script-state] .st-key-search_pick_card button,
+[data-testid="stApp"][data-test-script-state] [class*="st-key-sf_all_"] button,
+[data-testid="stApp"][data-test-script-state] .st-key-sf_why_cand button,
+[data-testid="stApp"][data-test-script-state] .st-key-sf_notnow_btn button,
+[data-testid="stApp"][data-test-script-state] .st-key-imp_go button,
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_link button,
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_reset button,
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_cancel button{
     height:40px !important;min-height:40px !important;padding:0 18px !important;border-radius:999px !important;
     display:inline-flex !important;align-items:center !important;justify-content:center !important;line-height:1 !important;}
-html body .st-key-mood_suggest_row button p,
-html body [class*="st-key-mood_tok_"] button p,
-html body .st-key-search_pick_card button p,
-html body [class*="st-key-sf_all_"] button p,
-html body .st-key-sf_why_cand button p,
-html body .st-key-sf_notnow_btn button p,
-html body .st-key-imp_go button p,
-html body .st-key-privacy_link button p,
-html body .st-key-privacy_reset button p,
-html body .st-key-privacy_cancel button p{font-size:.86rem !important;font-weight:650 !important;line-height:1 !important;margin:0 !important;
+[data-testid="stApp"][data-test-script-state] .st-key-mood_suggest_row button p,
+[data-testid="stApp"][data-test-script-state] [class*="st-key-mood_tok_"] button p,
+[data-testid="stApp"][data-test-script-state] .st-key-search_pick_card button p,
+[data-testid="stApp"][data-test-script-state] [class*="st-key-sf_all_"] button p,
+[data-testid="stApp"][data-test-script-state] .st-key-sf_why_cand button p,
+[data-testid="stApp"][data-test-script-state] .st-key-sf_notnow_btn button p,
+[data-testid="stApp"][data-test-script-state] .st-key-imp_go button p,
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_link button p,
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_reset button p,
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_cancel button p{font-size:.86rem !important;font-weight:650 !important;line-height:1 !important;margin:0 !important;
     white-space:nowrap !important;}
 @media (max-width:640px){
-    html body .st-key-mood_suggest_row button,html body .st-key-search_pick_card button,html body .st-key-imp_go button{
+    [data-testid="stApp"][data-test-script-state] .st-key-mood_suggest_row button,[data-testid="stApp"][data-test-script-state] .st-key-search_pick_card button,[data-testid="stApp"][data-test-script-state] .st-key-imp_go button{
         height:44px !important;min-height:44px !important;}}
 
 /* Mood row: every chip visible (wraps instead of scrolling off the left edge); the selected chip is the same size. */
-html body .st-key-mood_suggest_row{flex-wrap:wrap !important;overflow:visible !important;row-gap:8px !important;}
-html body .st-key-mood_suggest_row button[kind="primary"],html body .st-key-mood_suggest_row [data-testid="stBaseButton-primary"]{
+[data-testid="stApp"][data-test-script-state] .st-key-mood_suggest_row{flex-wrap:wrap !important;overflow:visible !important;row-gap:8px !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-mood_suggest_row button[kind="primary"],[data-testid="stApp"][data-test-script-state] .st-key-mood_suggest_row [data-testid="stBaseButton-primary"]{
     border:1px solid var(--kinari) !important;box-sizing:border-box !important;}
-html body .st-key-mood_suggest_row button:disabled{opacity:.38 !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-mood_suggest_row button:disabled{opacity:.38 !important;}
 html body .search-limit{font-family:var(--ui-font);font-size:.8rem;color:var(--muted);margin:6px 0 0;}
 
 /* Your Services pill (top right of Tonight's Show) never runs past the page edge. */
-html body .st-key-services_picker{max-width:100% !important;}
-html body .st-key-services_picker div[data-testid="stPopover"],html body .st-key-services_picker button{width:100% !important;max-width:100% !important;}
-html body .st-key-services_picker button{height:40px !important;min-height:40px !important;border-radius:999px !important;}
-html body .st-key-services_picker button p{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-services_picker{max-width:100% !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-services_picker div[data-testid="stPopover"],[data-testid="stApp"][data-test-script-state] .st-key-services_picker button{width:100% !important;max-width:100% !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-services_picker button{height:40px !important;min-height:40px !important;border-radius:999px !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-services_picker button p{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
 
 /* Tonight's chance pill: wraps inside the card instead of running off it. */
-html body .st-key-tonight_why button{max-width:100% !important;height:auto !important;min-height:40px !important;border-radius:999px !important;}
-html body .st-key-tonight_why button p{white-space:normal !important;text-align:left !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-tonight_why button{max-width:100% !important;height:auto !important;min-height:40px !important;border-radius:999px !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-tonight_why button p{white-space:normal !important;text-align:left !important;}
 
 /* Step 2 genres: selected = kinari fill with dark text (the selected mood chip's look), readable at a glance. */
-html body .st-key-genre_chips div.stButton > button[kind="primary"],
-html body .st-key-genre_chips [data-testid="stBaseButton-primary"]{background:var(--kinari) !important;border:1px solid var(--kinari) !important;}
-html body .st-key-genre_chips div.stButton > button[kind="primary"] p,
-html body .st-key-genre_chips [data-testid="stBaseButton-primary"] p,
-html body .st-key-genre_chips div.stButton > button[kind="primary"] div{color:#1C1C1C !important;opacity:1 !important;}
-html body .st-key-genre_chips div.stButton > button{height:40px !important;min-height:40px !important;border-radius:999px !important;padding:0 18px !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-genre_chips div.stButton > button[kind="primary"],
+[data-testid="stApp"][data-test-script-state] .st-key-genre_chips [data-testid="stBaseButton-primary"]{background:var(--kinari) !important;border:1px solid var(--kinari) !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-genre_chips div.stButton > button[kind="primary"] p,
+[data-testid="stApp"][data-test-script-state] .st-key-genre_chips [data-testid="stBaseButton-primary"] p,
+[data-testid="stApp"][data-test-script-state] .st-key-genre_chips div.stButton > button[kind="primary"] div{color:#1C1C1C !important;opacity:1 !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-genre_chips div.stButton > button{height:40px !important;min-height:40px !important;border-radius:999px !important;padding:0 18px !important;}
 
 /* Service tiles (Step 2 and the Your Services popover): logo and name drawn once; an invisible button covers the
    whole tile as the tap target, so its label can never show through. */
-html body [class*="st-key-svc_tile_"]{position:relative !important;border:1px solid var(--border) !important;border-radius:999px !important;
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"]{position:relative !important;border:1px solid var(--border) !important;border-radius:999px !important;
     padding:0 16px !important;height:44px !important;justify-content:center !important;gap:0 !important;background:transparent !important;}
-html body [class*="st-key-svc_tile_on_"]{border-color:var(--kinari) !important;background:rgba(243,240,234,.10) !important;}
-html body [class*="st-key-svc_tile_"]:hover{border-color:rgba(173,169,162,.6) !important;}
-html body [class*="st-key-svc_tile_"] .svc-row{display:flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_on_"]{border-color:var(--kinari) !important;background:rgba(243,240,234,.10) !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"]:hover{border-color:rgba(173,169,162,.6) !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] .svc-row{display:flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;
     height:42px !important;white-space:nowrap !important;}
-html body [class*="st-key-svc_tile_"] .svc-art{display:inline-flex !important;width:22px !important;height:22px !important;}
-html body [class*="st-key-svc_tile_"] .svc-art img{width:22px !important;height:22px !important;border-radius:6px !important;object-fit:cover !important;margin:0 !important;}
-html body [class*="st-key-svc_tile_"] .svc-art:empty{display:none !important;}
-html body [class*="st-key-svc_tile_"] .svc-name{font-family:var(--ui-font) !important;font-size:.86rem !important;font-weight:600 !important;
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] .svc-art{display:inline-flex !important;width:22px !important;height:22px !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] .svc-art img{width:22px !important;height:22px !important;border-radius:6px !important;object-fit:cover !important;margin:0 !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] .svc-art:empty{display:none !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] .svc-name{font-family:var(--ui-font) !important;font-size:.86rem !important;font-weight:600 !important;
     color:var(--kinari) !important;line-height:1 !important;margin:0 !important;}
-html body [class*="st-key-svc_tile_"] [data-testid="stElementContainer"]:has(div.stButton){position:absolute !important;inset:0 !important;
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] [data-testid="stElementContainer"]:has(div.stButton){position:absolute !important;inset:0 !important;
     margin:0 !important;z-index:2 !important;width:100% !important;}
-html body [class*="st-key-svc_tile_"] div.stButton,html body [class*="st-key-svc_tile_"] div.stButton > button{width:100% !important;height:100% !important;
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] div.stButton,[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] div.stButton > button{width:100% !important;height:100% !important;
     min-height:0 !important;opacity:0 !important;margin:0 !important;padding:0 !important;}
 
 /* Step 1 import: one settings row, title on the left, Import on the right. */
-html body .st-key-imp_row{border:1px solid var(--border) !important;border-radius:16px !important;background:rgba(243,240,234,.04) !important;
+[data-testid="stApp"][data-test-script-state] .st-key-imp_row{border:1px solid var(--border) !important;border-radius:16px !important;background:rgba(243,240,234,.04) !important;
     padding:14px 18px !important;margin:16px 0 0 !important;gap:10px !important;}
 html body .imp-x-label{font-family:var(--ui-font);font-size:.95rem;font-weight:700;color:var(--kinari);line-height:1.3;}
 html body .imp-x-note{font-family:var(--ui-font);font-size:.82rem;color:var(--muted);line-height:1.4;margin-top:2px;}
@@ -6331,20 +6331,20 @@ html body .why-more-d summary{font-size:.78rem !important;line-height:1.45 !impo
 html body .live-hits-label{margin:12px 0 2px !important;}
 html body .live-hits-hint{margin:0 0 10px !important;font-size:.8rem !important;}
 html body .hit-year{margin:6px 0 0 !important;}
-html body .st-key-search_pick_card{gap:10px !important;margin:12px 0 0 !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-search_pick_card{gap:10px !important;margin:12px 0 0 !important;}
 
 /* Profile: Your Likes as tall posters (the "Starting from" style), × on each corner. */
-html body .st-key-likes_posters [data-testid="stHorizontalBlock"]{gap:12px !important;flex-wrap:wrap !important;}
-html body [class*="st-key-like_poster_"]{position:relative !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-likes_posters [data-testid="stHorizontalBlock"]{gap:12px !important;flex-wrap:wrap !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-like_poster_"]{position:relative !important;}
 html body .plike-poster{display:block;width:100%;max-width:6rem;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:2px solid var(--surface);
     box-shadow:0 6px 16px rgba(0,0,0,.35);}
 html body .plike-none{display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--ui-font);font-size:.72rem;
     color:var(--muted);background:rgba(243,240,234,.04);padding:6px;box-sizing:border-box;}
-html body [class*="st-key-like_poster_"] [data-testid="stElementContainer"]:has(div.stButton){position:absolute !important;top:6px !important;
+[data-testid="stApp"][data-test-script-state] [class*="st-key-like_poster_"] [data-testid="stElementContainer"]:has(div.stButton){position:absolute !important;top:6px !important;
     left:calc(min(100%, 6rem) - 32px) !important;width:26px !important;margin:0 !important;z-index:3 !important;}
-html body [class*="st-key-like_poster_"] div.stButton > button{width:26px !important;height:26px !important;min-height:26px !important;padding:0 !important;
+[data-testid="stApp"][data-test-script-state] [class*="st-key-like_poster_"] div.stButton > button{width:26px !important;height:26px !important;min-height:26px !important;padding:0 !important;
     border-radius:999px !important;background:rgba(28,28,28,.82) !important;border:1px solid rgba(243,240,234,.35) !important;}
-html body [class*="st-key-like_poster_"] div.stButton > button p{font-size:.9rem !important;line-height:1 !important;color:var(--kinari) !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-like_poster_"] div.stButton > button p{font-size:.9rem !important;line-height:1 !important;color:var(--kinari) !important;}
 
 /* Your Services: logo + name pill (Home's "Works with" look), posters in the "Starting from" style, aligned rows. */
 html body .sf-svc{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 8px;border:1px solid var(--border);border-radius:999px;
@@ -6354,9 +6354,9 @@ html body .sf-posters{display:flex !important;align-items:flex-end !important;}
 html body .sf-posters img{width:3.2rem !important;height:auto !important;aspect-ratio:2/3 !important;object-fit:cover !important;border-radius:8px !important;
     border:2px solid var(--surface) !important;box-shadow:0 6px 16px rgba(0,0,0,.35) !important;margin:0 !important;}
 html body .sf-posters img + img{margin-left:-.9rem !important;}
-html body [class*="st-key-sf_svc_"]{padding:12px 0 !important;border-bottom:1px solid var(--border) !important;}
-html body [class*="st-key-sf_svc_"] [data-testid="stHorizontalBlock"]{align-items:center !important;}
-html body [class*="st-key-sf_svc_"] [data-testid="stColumn"]:last-child{display:flex !important;justify-content:flex-end !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-sf_svc_"]{padding:12px 0 !important;border-bottom:1px solid var(--border) !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-sf_svc_"] [data-testid="stHorizontalBlock"]{align-items:center !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-sf_svc_"] [data-testid="stColumn"]:last-child{display:flex !important;justify-content:flex-end !important;}
 html body .sf-phrase{font-family:var(--ui-font);font-size:.88rem;font-weight:600;color:var(--kinari);}
 html body .sf-cand-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;}
 html body .sf-reason{font-family:var(--ui-font);font-size:.84rem;color:var(--muted);}
@@ -6370,14 +6370,59 @@ html body .pf-model-note{min-width:0 !important;width:auto !important;}
     html body .pf-model-note{grid-column:2 !important;}}
 
 /* Privacy: even rows, controls right-aligned and the same width, red only on the reset buttons. */
-html body .st-key-privacy_card [class*="st-key-privacy_row_"]{padding:14px 0 !important;}
-html body .st-key-privacy_card [data-testid="stHorizontalBlock"]{align-items:center !important;}
-html body .st-key-privacy_card [data-testid="stColumn"]:not(:first-child){display:flex !important;justify-content:flex-end !important;}
-html body .st-key-privacy_card [data-testid="stToggle"]{display:flex !important;justify-content:flex-end !important;width:100% !important;}
-html body .st-key-privacy_card .pc-label{font-family:var(--ui-font) !important;font-size:.92rem !important;font-weight:600 !important;
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_card [class*="st-key-privacy_row_"]{padding:14px 0 !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_card [data-testid="stHorizontalBlock"]{align-items:center !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_card [data-testid="stColumn"]:not(:first-child){display:flex !important;justify-content:flex-end !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_card [data-testid="stToggle"]{display:flex !important;justify-content:flex-end !important;width:100% !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_card .pc-label{font-family:var(--ui-font) !important;font-size:.92rem !important;font-weight:600 !important;
     color:var(--kinari) !important;margin:0 !important;}
-html body .st-key-privacy_link,html body .st-key-privacy_reset,html body .st-key-privacy_cancel{width:100% !important;max-width:9rem !important;margin-left:auto !important;}
-html body .st-key-privacy_link button,html body .st-key-privacy_reset button,html body .st-key-privacy_cancel button{width:100% !important;}
-html body .st-key-privacy_reset button{border-color:rgba(181,68,59,.7) !important;background:transparent !important;}
-html body .st-key-privacy_reset button p{color:#B5443B !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_link,[data-testid="stApp"][data-test-script-state] .st-key-privacy_reset,[data-testid="stApp"][data-test-script-state] .st-key-privacy_cancel{width:100% !important;max-width:9rem !important;margin-left:auto !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_link button,[data-testid="stApp"][data-test-script-state] .st-key-privacy_reset button,[data-testid="stApp"][data-test-script-state] .st-key-privacy_cancel button{width:100% !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_reset button{border-color:rgba(181,68,59,.7) !important;background:transparent !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-privacy_reset button p{color:#B5443B !important;}
 html body .pc-hr{height:1px;background:var(--border);margin:0 !important;}
+/* Rows that fall back to a plain container on older Streamlit still lay out in a row. */
+[data-testid="stApp"][data-test-script-state] .st-key-sf_pick,[data-testid="stApp"][data-test-script-state] .st-key-sf_cand_actions,[data-testid="stApp"][data-test-script-state] .st-key-sf_controls{display:flex !important;flex-direction:row !important;
+    flex-wrap:wrap !important;align-items:center !important;gap:8px !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-sf_pick > div,[data-testid="stApp"][data-test-script-state] .st-key-sf_cand_actions > div,[data-testid="stApp"][data-test-script-state] .st-key-sf_controls > div{width:auto !important;}
+
+/* ==== launch-d3: spacing and alignment pass from the Dec 28 screenshots ==== */
+/* Home: the headline and its line breathe. */
+html body .hero-title{margin-bottom:0 !important;}
+html body .hero-subtitle{margin-top:16px !important;max-width:46rem !important;}
+/* Step 1: Continue and its hint share one center line; less empty space before the search. */
+[data-testid="stApp"][data-test-script-state] .st-key-nav_row_rate [data-testid="stHorizontalBlock"]{align-items:center !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-nav_row_rate .step1-count{margin:0 !important;line-height:1.3 !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-nav_row_rate .sel-count{margin:0 !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-step1_search{margin-top:24px !important;}
+[data-testid="stApp"][data-test-script-state] .st-key-step1_search .search-shell{margin:0 0 12px !important;}
+/* Step 2 services: no ring around logos; same 40px height as the genre pills; selected = kinari outline. */
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"]{height:40px !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] .svc-row{height:38px !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] .svc-art,[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_"] .svc-art img{border:none !important;box-shadow:none !important;
+    outline:none !important;background:none !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-svc_tile_on_"]{border:1px solid var(--kinari) !important;}
+/* Ready page: four posters the same size and border, evenly overlapped. */
+html body .ready-posters img{transform:none !important;border:2px solid var(--surface) !important;outline:none !important;}
+html body .ready-posters img + img{margin-left:-.9rem !important;}
+/* "Liked it?" at the bottom of a card: one compact row. */
+[data-testid="stApp"][data-test-script-state] [class*="st-key-card_rate_"]{display:flex !important;flex-direction:row !important;align-items:center !important;gap:6px !important;
+    margin:8px 0 0 !important;padding:0 !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-card_rate_"] > div{width:auto !important;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-card_rate_"] .rate-ask{font-family:var(--ui-font);font-size:.82rem;font-weight:600;color:var(--kinari);margin:0 4px 0 0;}
+[data-testid="stApp"][data-test-script-state] [class*="st-key-card_rate_"] button{width:32px !important;height:32px !important;min-height:32px !important;padding:0 !important;border-radius:999px !important;}
+/* Your Services list: rank pills line up on the right. */
+html body .sf-movie{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+html body .sf-chance{min-width:3rem;text-align:center;}
+/* "Liked it?" stays in the card's own flow at the bottom: it no longer floats over the art or shifts the card. */
+[data-testid="stApp"][data-test-script-state] [class*="st-key-card_rate_"]{position:static !important;top:auto !important;left:auto !important;}
+/* Card details: the where-to-watch line keeps one line, so Save and Seen line up across a row. */
+
+html body .card-text .watch-availability{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}
+/* Shared with you (Home) and Share (Tonight's Show). */
+html body .home-shared{display:flex;flex-direction:column;gap:4px;max-width:34rem;margin:0 0 16px;padding:14px 16px;border:1px solid var(--border);
+    border-radius:16px;background:rgba(243,240,234,.04);font-family:var(--ui-font);}
+html body .home-shared-k{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);}
+html body .home-shared-t{font-size:1.02rem;font-weight:700;color:var(--kinari);}
+html body .home-shared-n{font-size:.84rem;color:var(--muted);}
+[data-testid="stApp"][data-test-script-state] .st-key-tonight_share button{height:40px !important;min-height:40px !important;border-radius:999px !important;}

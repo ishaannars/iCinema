@@ -2,7 +2,21 @@
 
 [![Tests](https://github.com/ishaannars/iCinema/actions/workflows/tests.yml/badge.svg)](https://github.com/ishaannars/iCinema/actions/workflows/tests.yml)
 
-**Your next favorite movie, on any service.** iCinema ranks movies across every streaming app by how likely you are to love them, and gets sharper with every save and skip. Ten tested recommendation models, a calibrated model for the odds, and a service-fit model that shows which of your services carry the movies you'd love most. First pick loved 48% more often than the most popular movie, and 39% more loved movies in each row, on 3,000 movie fans the models never saw. No account needed.
+**Always know what to watch next.** iCinema learns what you love and finds your best match across every streaming service you have. Ten tested recommendation models, a calibrated model for the odds, and a service-fit model that shows which of your services carry the movies you'd love most. First pick loved 48% more often than the most popular movie, and 39% more loved movies in each row, on 3,000 movie fans the models never saw. No account needed.
+
+**Mission:** speed up the shift from searching app by app to one guide that already knows what you love, with every recommendation showing its work.
+
+**The Tesla logic, applied to iCinema**
+
+| Tesla | iCinema | Where it stands |
+|---|---|---|
+| The mission | Speed up the shift from searching app by app to one guide that knows what you love and shows its work | Stated above; every pick shows its chance and the models behind it |
+| The "true enemy" (gasoline cars) | The default habit: the 12-minute scroll, app by app. Other guides (JustWatch, Letterboxd, Reelgood) are allies: iCinema uses JustWatch's data and imports Letterboxd ratings | Home names the scroll; the guides are credited where they're used |
+| The Roadster's job: people use it and talk about it | People use iCinema on a real movie night and send a pick to a friend | Share on Tonight's Show sends a link; the friend lands on that movie, then gets their own picks in two steps |
+| The talk-worthy fact | A true, checkable number: the most popular movie was the next favorite for 54 in 1,000 test viewers; iCinema's first pick for 80 in 1,000 (+48%), on 3,000 fans it never saw | On Home and in [Results](#results); rerun with `python reproduce.py` |
+| Proof that pulls others (sales numbers) | Usage: visits, the share of first visits that end in a Save, and shared links opened. Counted only if you allow it, with a random ID and never names, titles, or email | Counting from launch; reported here once real people use it |
+| Only then: open the patents | Only then: an open license for the code and the benchmark, so others can build on it | The code and every test are public to read now; the license follows real use |
+| Down-market | Movies, then shows (built), then more countries, then a separate service-planning product on the same engine | Shows are live; the rest follows the proof |
 
 I built iCinema because I had this recurring problem of spending too much time deciding what to watch. Every model in it was tested on viewers it had never seen before it shipped, and the ones that didn't beat a simple baseline are reported below too.
 
@@ -336,4 +350,4 @@ iCinema's own opted-in data, a privacy policy and terms, and a lawyer's review.
 - **JustWatch** supplies where-to-watch data, through TMDB.
 - **OMDb** supplies IMDb and Rotten Tomatoes scores.
 
-iCinema is a free, non-commercial project. © 2026 Ishaan Narasimhan. All rights reserved.
+**Check it yourself.** Every result can be rerun: `python reproduce.py`, and `training/benchmark_ml20m.ipynb` (the standard MovieLens-20M test). The code is public to read; an open license comes once real people use iCinema. © 2026 Ishaan Narasimhan. All rights reserved.

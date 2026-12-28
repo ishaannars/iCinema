@@ -76,6 +76,14 @@ def render_home(ctx):
                 '<div class="hero-subtitle">Skip the 12-minute scroll. iCinema learns what you love and finds your '
                 'best match across every streaming service you have.</div>',
                 unsafe_allow_html=True)
+    _sp = st.session_state.get("shared_pick")
+    if _sp:
+        # Someone sent this movie: the visitor sees it, then gets their own picks after two quick steps.
+        _yr = f' ({_sp["year"]})' if _sp.get("year") else ""
+        st.markdown(f'<div class="home-shared"><span class="home-shared-k">Shared with you</span>'
+                    f'<span class="home-shared-t">{html.escape(_sp["title"])}{_yr}</span>'
+                    f'<span class="home-shared-n">A friend thinks you’ll like this. Two quick steps, and iCinema picks yours too.</span></div>',
+                    unsafe_allow_html=True)
     st.button("Start Personalizing →", type="primary", key="start_personalizing", on_click=ctx["go"], args=("shelf",))
     st.markdown('<div class="home-free">' + "".join(f'<span class="home-free-pill">{t}</span>'
                 for t in ("Free", "No account", "Nothing personal stored")) + '</div>', unsafe_allow_html=True)

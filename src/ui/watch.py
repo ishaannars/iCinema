@@ -134,13 +134,23 @@ def watch_line_html(availability, title, services=None):
         key = _provider_key(name)
         if key.startswith(("kanopy", "hoopla")):
             return f"{name} (library)"
-        return {"amazonprimevideo": "Prime Video", "max": "HBO Max", "appletvplus": "Apple TV"}.get(key, name)
+        # The same names as the service pills everywhere else in iCinema (Paramount+, not "Paramount Plus").
+        names = {"amazonprimevideo": "Prime Video", "max": "HBO Max", "hbomax": "HBO Max", "appletvplus": "Apple TV",
+                 "appletv": "Apple TV", "paramountplus": "Paramount+", "disneyplus": "Disney+", "amazonvideo": "Amazon",
+                 "peacockpremium": "Peacock", "peacockpremiumplus": "Peacock", "paramountplusessential": "Paramount+",
+                 "paramountpluspremium": "Paramount+", "netflixstandardwithads": "Netflix", "netflixbasicwithads": "Netflix"}
+        return names.get(key, name)
 
     def _links(opts):
+        seen_labels, uniq = set(), []
+        for o in opts:                    # two plans of one service (Paramount+ Essential and Premium) show once
+            if _label(o[1]) not in seen_labels:
+                seen_labels.add(_label(o[1]))
+                uniq.append(o)
         return " · ".join(
             (f'<a class="watch-link" href="{html.escape(_safe_url(url), quote=True)}" target="_blank" rel="noopener">{html.escape(_label(name))}</a>'
              if _safe_url(url) else html.escape(_label(name)))
-            for _, name, url in opts
+            for _, name, url in uniq
         )
     total = len(unique_providers(availability.get("providers") if verb == "Streaming" else availability.get("rent_providers")))
     extra = max(0, total - len(options))

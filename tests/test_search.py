@@ -345,7 +345,7 @@ def test_value_proposition_is_on_every_surface():
     home = (ROOT / "src" / "screens" / "home.py").read_text()
     assert "Always know" in home and "every streaming service" in home
     readme = (ROOT / "README.md").read_text()
-    assert "**Your next favorite movie, on any service.**" in readme and "**Recurring?**" in readme
+    assert "**Always know what to watch next.**" in readme and "**Recurring?**" in readme
     assert "pf-readout" in _app_src()      # what it has learned from you: "Based on …" in Your Likes
 
 
